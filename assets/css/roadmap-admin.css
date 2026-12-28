@@ -403,6 +403,7 @@
 /* Consistent icon + label alignment for every action button in the roadmap admin.
    Buttons carry a leading dashicon; without this they render the icon low-left of
    the label. inline-flex + centered gap keeps icon and text on one baseline. */
+.roadmap-settings-wrap .button:has(> .dashicons),
 .roadmap-settings-wrap .products-header-actions .button,
 .roadmap-settings-wrap .roadmap-empty-state .button {
     display: inline-flex;
@@ -412,6 +413,7 @@
 }
 
 .roadmap-product-card .product-actions .button .dashicons,
+.roadmap-settings-wrap .button > .dashicons,
 .roadmap-settings-wrap .products-header-actions .button .dashicons,
 .roadmap-settings-wrap .roadmap-empty-state .button .dashicons {
     width: 18px;
@@ -552,6 +554,12 @@
     padding: 8px 12px;
     transition: all 0.2s ease;
     font-size: 14px;
+}
+
+/* WordPress draws the arrow in the last 24px of a select; keep the text out of it. */
+.roadmap-settings-wrap select,
+.roadmap-modal-content select {
+    padding-inline-end: 32px;
 }
 
 /* Text fields and selects share one height (WordPress gives selects a taller line-height). */
@@ -1641,22 +1649,6 @@
     animation: fadeIn 0.4s ease-in;
 }
 
-/* Pro Version Premium Touch */
-.roadmap-nav-item[href*="templates"],
-.roadmap-nav-item[href*="import_export"],
-.roadmap-nav-item[href*="advanced"] {
-    position: relative;
-}
-
-.roadmap-nav-item[href*="templates"] .dashicons::after,
-.roadmap-nav-item[href*="import_export"] .dashicons::after,
-.roadmap-nav-item[href*="advanced"] .dashicons::after {
-    content: '✨';
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    font-size: 10px;
-}
 /* Wide tables and fixed-width form controls stay inside the card on narrow screens. */
 .roadmap-settings-wrap .roadmap-table-scroll {
     overflow-x: auto;

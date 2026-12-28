@@ -1542,7 +1542,7 @@ class Roadmap_Settings {
 
 					<p style="margin-top: 20px;">
 						<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=changelog_type&post_type=roadmap_changelog' ) ); ?>" class="button">
-							<span class="dashicons dashicons-plus-alt2" style="vertical-align: middle;"></span>
+							<span class="dashicons dashicons-plus-alt2"></span>
 							<?php esc_html_e( 'Manage All Types', 'product-roadmap' ); ?>
 						</a>
 					</p>

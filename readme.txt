@@ -136,6 +136,10 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Five board columns fit a full-width page; narrower boards show a fade while more columns wait to the side.
 * Fix      - Timeline periods name a single month once, and idea dates read 1 week ago and 1 month ago.
 * Fix      - The Changelog menu opens the changelog list on servers without output buffering.
+* Fix      - Settings menu tabs no longer show stray sparkle marks at their right edge.
+* Fix      - Settings dropdowns keep their text clear of the arrow.
+* Fix      - Icons sit centred in the Manage All Types, Add Item and Remove buttons.
+* Fix      - The unfilled part of the progress bar in the item window is visible in dark mode.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 

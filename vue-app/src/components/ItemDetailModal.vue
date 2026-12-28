@@ -302,7 +302,8 @@ const handleCommentAdded = () => {
     flex: 1;
     max-width: 300px;
     height: 10px;
-    background: var(--rm-border-soft);
+    // Mixed from the text colour: the soft border equals the dialog in dark mode.
+    background: color-mix(in srgb, var(--rm-text) 20%, transparent);
     border-radius: 5px;
     overflow: hidden;
     

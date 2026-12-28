@@ -570,7 +570,7 @@ class Roadmap_Changelog {
 
 			<p>
 				<button type="button" class="button button-secondary" id="add-changelog-item">
-					<span class="dashicons dashicons-plus-alt2" style="vertical-align: middle;"></span>
+					<span class="dashicons dashicons-plus-alt2"></span>
 					<?php esc_html_e( 'Add Item', 'product-roadmap' ); ?>
 				</button>
 			</p>
@@ -719,6 +719,8 @@ class Roadmap_Changelog {
             .roadmap-changelog-items-table .sort-handle { text-align: center; }
             .roadmap-changelog-items-table td { vertical-align: middle; }
             .roadmap-changelog-items-table .remove-changelog-item { color: #b32d2e; display: flex; align-items: center; justify-content: center; min-height: 30px; }
+            #add-changelog-item { display: inline-flex; align-items: center; gap: 6px; }
+            .roadmap-changelog-items-wrapper .button .dashicons { line-height: 1; }
             .roadmap-changelog-items-table .remove-changelog-item:hover { color: #dc3232; }
             .changelog-type-select { min-width: 120px; }
             @media (max-width: 782px) { .roadmap-changelog-items-table select, .roadmap-changelog-items-table input[type=text], .roadmap-changelog-items-table .remove-changelog-item { height: 40px; min-height: 40px; box-sizing: border-box; } .roadmap-changelog-items-table .remove-changelog-item { margin: 0; } }
