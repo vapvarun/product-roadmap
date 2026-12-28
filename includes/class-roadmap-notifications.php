@@ -278,7 +278,6 @@ class Roadmap_Notifications {
 
         /**
          * Fires when a roadmap item's status taxonomy term changes.
-         * Fired BEFORE emails so pro addon can set template context.
          *
          * @param int    $object_id       The roadmap item post ID.
          * @param string $new_status_name The new status term name.
@@ -286,10 +285,22 @@ class Roadmap_Notifications {
          */
         do_action('roadmap_status_changed', $object_id, $new_status_name, $old_status_name);
 
+        /**
+         * Filter the status-change email before it is queued. The unsubscribe line is added when it is sent.
+         *
+         * @since 1.8.3
+         *
+         * @param array  $email           subject and message.
+         * @param int    $object_id       The roadmap item post ID.
+         * @param string $new_status_name The new status term name.
+         * @param string $old_status_name The old status term name.
+         */
+        $email = apply_filters('roadmap_status_email', compact('subject', 'message'), $object_id, $new_status_name, $old_status_name);
+
         // Queued, not sent inline - see queue_status_emails(). This hook fires
         // from wp_set_object_terms(), which runs inside the admin's save and
         // inside the REST suggest path, so a popular item used to block both.
-        $this->queue_status_emails($users_to_notify, $subject, $message);
+        $this->queue_status_emails($users_to_notify, $email['subject'], $email['message']);
     }
 
     /**

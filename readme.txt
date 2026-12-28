@@ -141,6 +141,7 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Icons sit centred in the Manage All Types, Add Item and Remove buttons.
 * Fix      - The unfilled part of the progress bar in the item window is visible in dark mode.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
+* Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
 = 1.8.2 - November 2026 =
