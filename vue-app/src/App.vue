@@ -364,7 +364,10 @@ const filteredItems = computed(() => {
 })
 
 const apiCall = async (endpoint, options = {}) => {
-  const url = `${props.config.api_url}${endpoint}`
+  // On Plain permalinks the base is already index.php?rest_route=..., so the
+  // endpoint's own query string continues with & instead of ?.
+  const base = props.config.api_url
+  const url = base + (base.includes('?') ? endpoint.replace('?', '&') : endpoint)
   const defaultOptions = {
     headers: {
       'X-WP-Nonce': props.config.nonce,

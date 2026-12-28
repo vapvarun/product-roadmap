@@ -65,12 +65,12 @@ while (have_posts()) : the_post();
         <!-- Breadcrumb Navigation -->
         <?php if ($product): ?>
         <nav class="roadmap-single-breadcrumb">
-            <a href="<?php echo esc_url(home_url('/roadmap/')); ?>">
+            <a href="<?php echo esc_url(Roadmap_CPT::archive_url('roadmap')); ?>">
                 <span class="dashicons dashicons-chart-line"></span>
                 <?php esc_html_e('Roadmap', 'product-roadmap'); ?>
             </a>
             <span class="separator">/</span>
-            <a href="<?php echo esc_url(home_url('/roadmap/' . $product->slug . '/')); ?>">
+            <a href="<?php echo esc_url(Roadmap_CPT::archive_url('roadmap', $product->slug)); ?>">
                 <?php echo esc_html($product->name); ?>
             </a>
         </nav>
@@ -174,7 +174,7 @@ while (have_posts()) : the_post();
                     <?php if ($product): ?>
                     <div class="roadmap-single-product">
                         <span class="dashicons dashicons-portfolio"></span>
-                        <a href="<?php echo esc_url(home_url('/roadmap/' . $product->slug . '/')); ?>">
+                        <a href="<?php echo esc_url(Roadmap_CPT::archive_url('roadmap', $product->slug)); ?>">
                             <?php echo esc_html($product->name); ?>
                         </a>
                     </div>

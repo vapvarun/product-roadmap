@@ -946,7 +946,7 @@ class Roadmap_Changelog {
 	 * Generate custom permalink for changelog with product
 	 */
 	public function changelog_permalink( $permalink, $post ) {
-		if ( $post->post_type !== 'roadmap_changelog' ) {
+		if ( $post->post_type !== 'roadmap_changelog' || ! get_option( 'permalink_structure' ) ) {
 			return $permalink;
 		}
 

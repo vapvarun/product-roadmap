@@ -1,0 +1,61 @@
+<?php
+/**
+ * Link check: roadmap and changelog addresses follow the site's permalink setting.
+ *
+ * Run from the site root:  wp eval-file wp-content/plugins/product-roadmap/bin/check-links.php
+ * Exits non-zero on any failure. Changes no setting: the permalink option is
+ * overridden for this process only.
+ *
+ * @package product-roadmap
+ */
+
+if ( ! defined( 'ABSPATH' ) || ! class_exists( 'Roadmap_CPT' ) ) {
+	fwrite( STDERR, "Run with: wp eval-file <this file>\n" );
+	exit( 1 );
+}
+
+$failures = 0;
+$report   = function ( $label, $ok, $detail = '' ) use ( &$failures ) {
+	if ( ! $ok ) {
+		++$failures;
+	}
+	printf( "%s  %s%s\n", $ok ? 'PASS' : 'FAIL', $label, $ok ? '' : "  ($detail)" );
+};
+
+$ids = array();
+foreach ( array( 'roadmap_item', 'roadmap_changelog' ) as $type ) {
+	$ids[ $type ] = wp_insert_post( array( 'post_type' => $type, 'post_status' => 'publish', 'post_title' => 'Link check', 'post_content' => 'Link check.' ) );
+	wp_set_object_terms( $ids[ $type ], 'main', 'roadmap_product' );
+}
+$home      = home_url( '/' );
+$structure = '';
+add_filter( 'pre_option_permalink_structure', function () use ( &$structure ) {
+	return $structure;
+} );
+
+foreach ( array( '' => 'Plain', '/%postname%/' => 'pretty' ) as $structure => $name ) {
+	$GLOBALS['wp_rewrite']->init();
+	// Every address the pages print: the item, the entry, and both archives.
+	$links = array(
+		'item'              => get_permalink( $ids['roadmap_item'] ),
+		'changelog entry'   => get_permalink( $ids['roadmap_changelog'] ),
+		'roadmap'           => Roadmap_CPT::archive_url( 'roadmap' ),
+		'product roadmap'   => Roadmap_CPT::archive_url( 'roadmap', 'main' ),
+		'changelog'         => Roadmap_CPT::archive_url( 'changelog' ),
+		'product changelog' => Roadmap_CPT::archive_url( 'changelog', 'main' ),
+	);
+	foreach ( $links as $label => $link ) {
+		$query = 0 === strpos( $link, $home . '?' );
+		$report( "$name permalinks: $label", '' === $structure ? $query : ! $query && '/' === substr( $link, -1 ), $link );
+	}
+}
+
+// The templates must not build these addresses themselves.
+foreach ( glob( ROADMAP_PLUGIN_PATH . 'templates/*.php' ) as $file ) {
+	$report( basename( $file ) . ' uses archive_url()', ! preg_match( "#home_url\(\s*'/(roadmap|changelog)#", file_get_contents( $file ) ) );
+}
+
+array_map( fn( $id ) => wp_delete_post( $id, true ), $ids );
+
+printf( "\n%s: %d failure(s)\n", $failures ? 'FAILED' : 'OK', $failures );
+exit( $failures ? 1 : 0 );

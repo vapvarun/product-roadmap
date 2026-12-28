@@ -143,14 +143,14 @@ if ( $current_product_term && ! is_wp_error( $current_product_term ) ) {
 				<select id="roadmap-changelog-product-select" class="roadmap-plugin-select2">
 					<option value=""><?php esc_html_e( 'Search products...', 'product-roadmap' ); ?></option>
 					<?php foreach ( $products as $product ) : ?>
-						<option value="<?php echo esc_url( home_url( '/changelog/' . $product->slug . '/' ) ); ?>" data-count="<?php echo esc_attr( $product->count ); ?>">
+						<option value="<?php echo esc_url( Roadmap_CPT::archive_url( 'changelog', $product->slug ) ); ?>" data-count="<?php echo esc_attr( $product->count ); ?>">
 							<?php echo esc_html( $product->name ); ?>
 						</option>
 					<?php endforeach; ?>
 				</select>
 			</div>
 		<?php elseif ( $current_product_term ) : ?>
-			<a href="<?php echo esc_url( home_url( '/changelog/' ) ); ?>" class="changelog-back-link">
+			<a href="<?php echo esc_url( Roadmap_CPT::archive_url( 'changelog' ) ); ?>" class="changelog-back-link">
 				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 					<line x1="19" y1="12" x2="5" y2="12"></line>
 					<polyline points="12 19 5 12 12 5"></polyline>

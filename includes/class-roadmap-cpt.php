@@ -873,10 +873,33 @@ class Roadmap_CPT {
 	}
 
 	/**
+	 * Address of the public roadmap or changelog, for one product or all.
+	 *
+	 * Every link to these pages goes through here: the /roadmap/ and /changelog/
+	 * addresses only exist when the site uses pretty permalinks.
+	 *
+	 * @param string $base         'roadmap' or 'changelog'.
+	 * @param string $product_slug Product slug, or '' for all products.
+	 * @return string
+	 */
+	public static function archive_url( $base, $product_slug = '' ) {
+		if ( get_option( 'permalink_structure' ) ) {
+			return home_url( '/' . $base . '/' . ( $product_slug ? $product_slug . '/' : '' ) );
+		}
+
+		$args = array( 'post_type' => 'changelog' === $base ? 'roadmap_changelog' : 'roadmap_item' );
+		if ( $product_slug ) {
+			$args[ 'changelog' === $base ? 'changelog_product' : 'roadmap_product' ] = $product_slug;
+		}
+
+		return add_query_arg( $args, home_url( '/' ) );
+	}
+
+	/**
 	 * Customize permalinks for roadmap items
 	 */
 	public function custom_roadmap_permalinks( $permalink, $post ) {
-		if ( ! ( $post instanceof WP_Post ) || 'roadmap_item' !== $post->post_type ) {
+		if ( ! ( $post instanceof WP_Post ) || 'roadmap_item' !== $post->post_type || ! get_option( 'permalink_structure' ) ) {
 			return $permalink;
 		}
 
