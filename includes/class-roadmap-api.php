@@ -1022,7 +1022,7 @@ class Roadmap_API {
 		global $wpdb;
 		$table = $wpdb->prefix . 'roadmap_votes';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Statistics endpoint, caching not needed
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Statistics endpoint, table name is safe
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Statistics endpoint; the table name and the vote rule are constants
 		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE " . self::active_vote_sql() );
 	}
 
