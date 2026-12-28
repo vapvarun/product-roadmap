@@ -295,6 +295,17 @@ class Roadmap_API {
 				'methods'             => 'GET',
 				'callback'            => array( $this, 'get_item_comments' ),
 				'permission_callback' => '__return_true',
+				'args'                => array(
+					'page'     => array(
+						'default'           => 1,
+						'sanitize_callback' => 'absint',
+					),
+					'per_page' => array(
+						'default'           => 100,
+						'sanitize_callback' => 'absint',
+						'validate_callback' => array( __CLASS__, 'validate_per_page' ),
+					),
+				),
 			)
 		);
 
@@ -615,6 +626,10 @@ class Roadmap_API {
 		$limit = $this->rate_limit_check( 'vote', 30, MINUTE_IN_SECONDS );
 		if ( is_wp_error( $limit ) ) {
 			return $limit;
+		}
+
+		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
+			return $this->invalid_item_error();
 		}
 
 		global $wpdb;
@@ -1340,15 +1355,22 @@ class Roadmap_API {
 		return new WP_REST_Response( array( 'success' => true ), 200 );
 	}
 
+	/**
+	 * The one answer for an item that does not exist or this reader may not see.
+	 *
+	 * @return WP_Error
+	 */
+	private function invalid_item_error() {
+		return new WP_Error( 'invalid_item', __( 'Invalid roadmap item', 'product-roadmap' ), array( 'status' => 404 ) );
+	}
+
 	// Comment methods
 	public function submit_comment( $request ) {
 		$item_id = $request->get_param( 'item_id' );
 		$content = $request->get_param( 'content' );
 
-		// Verify the roadmap item exists
-		$post = get_post( $item_id );
-		if ( ! $post || $post->post_type !== 'roadmap_item' ) {
-			return new WP_Error( 'invalid_item', __( 'Invalid roadmap item', 'product-roadmap' ), array( 'status' => 404 ) );
+		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
+			return $this->invalid_item_error();
 		}
 
 		// Create the comment
@@ -1390,14 +1412,23 @@ class Roadmap_API {
 	public function get_item_comments( $request ) {
 		$item_id = $request->get_param( 'id' );
 
-		$comments = get_comments(
+		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
+			return $this->invalid_item_error();
+		}
+
+		$per_page = (int) $request->get_param( 'per_page' );
+		$query    = new WP_Comment_Query(
 			array(
-				'post_id' => $item_id,
-				'status'  => 'approve',
-				'orderby' => 'comment_date',
-				'order'   => 'DESC',
+				'post_id'       => $item_id,
+				'status'        => 'approve',
+				'orderby'       => 'comment_date',
+				'order'         => 'DESC',
+				'number'        => $per_page,
+				'paged'         => max( 1, (int) $request->get_param( 'page' ) ),
+				'no_found_rows' => false,
 			)
 		);
+		$comments = $query->comments;
 
 		$formatted_comments = array();
 		foreach ( $comments as $comment ) {
@@ -1412,7 +1443,12 @@ class Roadmap_API {
 			);
 		}
 
-		return new WP_REST_Response( $formatted_comments, 200 );
+		// The body stays a plain list, so totals go in WordPress's own headers.
+		$response = new WP_REST_Response( $formatted_comments, 200 );
+		$response->header( 'X-WP-Total', (string) $query->found_comments );
+		$response->header( 'X-WP-TotalPages', (string) $query->max_num_pages );
+
+		return $response;
 	}
 
 	// Changelog API methods
@@ -1482,7 +1518,7 @@ class Roadmap_API {
 		$id   = $request->get_param( 'id' );
 		$post = get_post( $id );
 
-		if ( ! $post || $post->post_type !== 'roadmap_changelog' ) {
+		if ( ! Roadmap_Permissions::can_read_item( $id, 'roadmap_changelog' ) ) {
 			return new WP_Error( 'not_found', __( 'Changelog not found', 'product-roadmap' ), array( 'status' => 404 ) );
 		}
 

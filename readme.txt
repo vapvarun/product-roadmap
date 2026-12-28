@@ -124,6 +124,8 @@ Multiple product roadmaps are available in the Pro version. Free version support
 
 Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
 
+* Improve  - The comments API returns up to 100 comments per request, with page and per_page arguments and totals in the X-WP-Total headers.
+* Fix      - Roadmap items and changelog entries that are not published stay out of comments, votes and the public API for people who cannot edit them.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
 = 1.8.2 - November 2026 =
