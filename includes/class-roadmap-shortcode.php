@@ -926,9 +926,9 @@ class Roadmap_Shortcode {
 				__( 'No %s found', 'product-roadmap' ),
 				strtolower( $item_plural )
 			),
-			'vote'                 => __( 'Vote', 'product-roadmap' ),
+			'vote'                 => __( 'vote', 'product-roadmap' ),
 			'votes'                => __( 'votes', 'product-roadmap' ),
-			'comment'              => __( 'Comment', 'product-roadmap' ),
+			'comment'              => __( 'comment', 'product-roadmap' ),
 			'comments'             => __( 'comments', 'product-roadmap' ),
 			'suggest'              => sprintf(
 				/* translators: %s: Item singular label */
@@ -1073,9 +1073,6 @@ class Roadmap_Shortcode {
 			'completed' => __( 'completed', 'product-roadmap' ),
 			'total_items' => __( 'total items', 'product-roadmap' ),
 			'no_items_in' => __( 'No items in', 'product-roadmap' ),
-			'no_items_in_progress' => __( 'No items in progress', 'product-roadmap' ),
-			'no_upcoming_items' => __( 'No upcoming items', 'product-roadmap' ),
-			'no_items_in_backlog' => __( 'No items in backlog', 'product-roadmap' ),
 			'drag_items_hint' => __( 'Drag items here or create new ones', 'product-roadmap' ),
 			'items_appear_hint' => __( 'Items will appear here when added', 'product-roadmap' ),
 			'show_completed_items' => __( 'Show completed items', 'product-roadmap' ),

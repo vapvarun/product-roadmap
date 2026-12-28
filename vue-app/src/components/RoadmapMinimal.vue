@@ -81,7 +81,7 @@
                   v-if="item.target_date" 
                   class="roadmap-minimal-date"
                 >
-                  📅 {{ formatDate(item.target_date) }}
+                  📅 {{ item.target_date_label }}
                 </div>
               </div>
               <div v-if="mode === 'manage' && canEdit" class="roadmap-minimal-item-actions">
@@ -287,13 +287,6 @@ const getPriorityIcon = (priority) => {
   }
 }
 
-const formatDate = (date) => {
-  return date ? new Date(date).toLocaleDateString('en-US', { 
-    month: 'short', 
-    day: 'numeric', 
-    year: 'numeric' 
-  }) : ''
-}
 </script>
 
 <style lang="scss" scoped>

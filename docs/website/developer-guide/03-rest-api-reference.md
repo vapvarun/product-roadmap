@@ -40,6 +40,8 @@ POST /items
 
 Requires the capability to create roadmap items. Body includes `title`, `content`, `status`, `categories`, `priority`, `progress`, and the other [item detail fields](../admin-guide/01-managing-roadmap-items.md#roadmap-item-details-fields).
 
+A title with nothing in it is refused with status 400, also when updating or suggesting.
+
 ### Update an item
 
 ```

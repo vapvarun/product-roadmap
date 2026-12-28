@@ -208,6 +208,7 @@
       :statuses="statuses"
       :categories="categories"
       :is-pro="config.is_pro"
+      :saving="savingItem"
       @save="saveItem"
       @close="closeItemModal"
     />
@@ -308,6 +309,7 @@ const pageSize = computed(() => boardLimit || props.config.settings?.items_per_p
 // Modal State
 const showItemModal = ref(false)
 const editingItem = ref(null)
+const savingItem = ref(false)
 const showCommentModal = ref(false)
 const commentingItem = ref(null)
 const showSuggestionModal = ref(false)
@@ -521,6 +523,8 @@ const deleteItem = async (itemId) => {
 }
 
 const saveItem = async (itemData) => {
+  if (savingItem.value) return
+  savingItem.value = true
   try {
     // Add current product to item data
     const dataToSave = {
@@ -552,6 +556,8 @@ const saveItem = async (itemData) => {
     closeItemModal()
   } catch (err) {
     showNotification(err.message || props.config.i18n.error, 'error')
+  } finally {
+    savingItem.value = false
   }
 }
 

@@ -52,6 +52,27 @@ for (const [title, shown] of [['Late now', true], ['Late long ago', true], ['Due
 report('timeline marks overdue items only', timeline.split('roadmap-timeline-overdue').length - 1 === 3)
 const cards = timeline.match(/<div[^>]*roadmap-timeline-item[ "][^>]*>/g) || []
 report('timeline names a single month once', !/>\s*(\w+) - \1 \d{4}/.test(timeline))
+
+// Timeline: an item sits under the month it is due, whatever its status; one without a date comes last.
+const month = (offset, d = 1) => {
+  const t = new Date(new Date().getFullYear(), new Date().getMonth() + offset, d)
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-01`
+}
+const boxes = async (span) => {
+  const html = await render('RoadmapTimeline', { statuses, proFeatures: { timeline_default_view: span }, items: [
+    item('No date', 'in-progress'),
+    item('Third month', 'planned', { target_date: month(2) }),
+    item('Second month', 'under-review', { target_date: month(1), start_date: day(-3), end_date: day(3) }),
+    item('Late one', 'under-review', { target_date: day(-3) }),
+    item('Shipped', 'completed', { target_date: month(1) })
+  ] })
+  return html.split(/roadmap-timeline-section[" ]/).slice(1).map((s) => (s.match(/<h4[^>]*>\s*([^<]*?)\s*</g) || []).map((t) => t.replace(/<h4[^>]*>\s*|\s*<$/g, '')).join('|'))
+}
+for (const span of ['current', 'all']) {
+  const got = await boxes(span)
+  report(`timeline (${span}) fills the boxes by due month`, JSON.stringify(got) === '["Late one","Second month","Third month|No date","Shipped"]', JSON.stringify(got))
+}
+
 report('timeline cards are in the tab order with a name', cards.length === 4 && cards.every((c) => c.includes('tabindex="0"') && c.includes('aria-label=')))
 
 // Ideas: one week and one month read as singular.
@@ -66,6 +87,20 @@ report('header offers Add Item in manage mode', (await header({})).includes('Add
 report('header hides Add Item in view mode', !(await header({ mode: 'view' })).includes('Add Item'))
 report('header hides Add Item without permission', !(await header({ canAdd: false })).includes('Add Item'))
 report('search has a name', /type="search"[^>]*aria-label=/.test(await header({})))
+
+// Cards: one comment and one vote read as singular, and dates are the ones PHP sent.
+for (const name of ['RoadmapItem', 'ItemDetailModal']) {
+  const html = await render(name, { item: item('One', 'planned', { votes: 1, comment_count: 1, target_date: '2031-02-01', target_date_label: '1. Februar 2031' }) }, { i18n: { vote: 'vote', votes: 'votes', comment: 'comment', comments: 'comments' } })
+  const text = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+  report(`${name}: "1 vote", "1 comment"`, text.includes('1 vote ') && text.includes('1 comment ') && !/1 (votes|comments)/.test(text), text)
+  report(`${name}: date as sent`, text.includes('1. Februar 2031'))
+}
+
+// Add Item: Save is the form's own button, so the required marks work, and it waits while saving.
+const adding = await render('ItemModal', { statuses, categories: [], saving: true })
+const save = (adding.match(/<button[^>]*type="submit"[^>]*>/) || [''])[0]
+report('ItemModal: Save submits the form', !!save && adding.includes(`<form id="${(save.match(/form="([^"]+)"/) || [])[1]}"`))
+report('ItemModal: Save waits while saving', save.includes('disabled'))
 
 // Dialogs: every visible label belongs to a field.
 for (const [name, props, config] of [

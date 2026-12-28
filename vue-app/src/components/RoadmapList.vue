@@ -96,7 +96,7 @@
                     <i>💬</i> {{ item.comment_count || 0 }}
                   </div>
                   <div v-if="item.target_date" class="roadmap-list-stat">
-                    <i>📅</i> {{ formatDate(item.target_date) }}
+                    <i>📅</i> {{ item.target_date_label }}
                   </div>
                 </div>
               </div>
@@ -249,13 +249,6 @@ const toggleGroup = (groupKey) => {
   }
 }
 
-const formatDate = (date) => {
-  return date ? new Date(date).toLocaleDateString('en-US', { 
-    month: 'short', 
-    day: 'numeric', 
-    year: 'numeric' 
-  }) : ''
-}
 </script>
 
 <style lang="scss" scoped>
@@ -412,20 +405,6 @@ const formatDate = (date) => {
   display: flex;
   align-items: center;
   gap: 10px;
-
-  .roadmap-progress {
-    flex: 1;
-    height: 6px;
-    background: var(--rm-border);
-    border-radius: 3px;
-    overflow: hidden;
-
-    .roadmap-progress-bar {
-      height: 100%;
-      background: var(--rm-done);
-      transition: width 0.3s;
-    }
-  }
 
   .roadmap-progress-text {
     font-size: 12px;

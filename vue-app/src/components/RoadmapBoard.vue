@@ -139,11 +139,11 @@ const handleDrop = (event, newStatus) => {
     // them into rows as soon as the container was narrower than
     // columns x 300px, which on a typical sidebar theme (~800px) turned five
     // statuses into a three-row grid that no longer reads as a board.
-    // Scroll horizontally instead of wrapping. 210px lets the five default
-    // statuses fit the 1200px container without a cut column.
+    // Scroll horizontally instead of wrapping. At 200px the five
+    // default statuses fit the 1100px a 1140px theme page leaves; wider pages share the rest.
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(210px, 1fr);
+    grid-auto-columns: minmax(200px, 1fr);
     gap: 20px;
     margin-top: 30px;
     overflow-x: auto;

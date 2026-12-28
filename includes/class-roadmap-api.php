@@ -476,7 +476,7 @@ class Roadmap_API {
 			'date'            => $post->post_date,
 			'modified'        => $post->post_modified,
 			'votes'           => (int) get_post_meta( $post->ID, '_roadmap_votes', true ),
-			'comment_count'   => $post->comment_count,
+			'comment_count'   => (int) $post->comment_count,
 			'priority'        => get_post_meta( $post->ID, '_roadmap_priority', true ),
 			'progress'        => (int) get_post_meta( $post->ID, '_roadmap_progress', true ),
 			'completion_notes' => get_post_meta( $post->ID, '_roadmap_completion_notes', true ),
@@ -491,6 +491,10 @@ class Roadmap_API {
 			'user_voted'      => $user_voted,
 			'product'         => $this->get_item_terms( $post->ID, 'roadmap_product' ),
 			'link'            => get_permalink( $post->ID ),
+			'date_label'      => self::date_label( $post->post_date ),
+			'target_date_label' => self::date_label( get_post_meta( $post->ID, '_roadmap_target_date', true ) ),
+			'start_date_label' => self::date_label( get_post_meta( $post->ID, '_roadmap_start_date', true ) ),
+			'end_date_label'  => self::date_label( get_post_meta( $post->ID, '_roadmap_end_date', true ) ),
 			'is_suggestion'   => ( 'suggestion' === get_post_meta( $post->ID, '_roadmap_source', true ) ),
 		);
 
@@ -818,6 +822,11 @@ class Roadmap_API {
 			return rest_ensure_response( array( 'success' => true, 'id' => 0 ) );
 		}
 
+		$error = $this->empty_title_error( $request );
+		if ( $error ) {
+			return $error;
+		}
+
 		// Throttle suggestion spam (per user, or per IP for guests).
 		$limit = $this->rate_limit_check( 'suggestion', 5, HOUR_IN_SECONDS );
 		if ( is_wp_error( $limit ) ) {
@@ -1135,7 +1144,26 @@ class Roadmap_API {
 		return $args;
 	}
 
+	/**
+	 * Refuse a title with nothing to read in it.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_Error|null
+	 */
+	private function empty_title_error( $request ) {
+		$title = $request->get_param( 'title' );
+		if ( null === $title || preg_match( '/[^\p{Z}\p{C}]/u', $title ) ) {
+			return null;
+		}
+		return new WP_Error( 'empty_title', __( 'Please enter a title.', 'product-roadmap' ), array( 'status' => 400 ) );
+	}
+
 	public function create_item( $request ) {
+		$error = $this->empty_title_error( $request );
+		if ( $error ) {
+			return $error;
+		}
+
 		// Never hardcode 'publish': a Contributor holds edit_posts but not
 		// publish_posts, and publishing on their behalf is an escalation.
 		$post_data = array(
@@ -1198,16 +1226,20 @@ class Roadmap_API {
 
 	public function update_item( $request ) {
 		$post_id = $request->get_param( 'id' );
+		$error   = $this->empty_title_error( $request );
+		if ( $error ) {
+			return $error;
+		}
 
 		$post_data = array(
 			'ID' => $post_id,
 		);
 
-		if ( $request->get_param( 'title' ) ) {
+		if ( null !== $request->get_param( 'title' ) ) {
 			$post_data['post_title'] = $request->get_param( 'title' );
 		}
 
-		if ( $request->get_param( 'content' ) ) {
+		if ( null !== $request->get_param( 'content' ) ) {
 			$post_data['post_content'] = $request->get_param( 'content' );
 		}
 
@@ -1397,6 +1429,7 @@ class Roadmap_API {
 	/**
 	 * The one answer for an item that does not exist or this reader may not see.
 	 *
+	 * @param int $item_id Item ID.
 	 * @return WP_Error
 	 */
 	private function invalid_item_error( $item_id ) {
@@ -1482,7 +1515,7 @@ class Roadmap_API {
 				'author_name'    => get_comment_author( $comment ),
 				'author_avatar'  => get_avatar_url( $comment->user_id ?: $comment->comment_author_email ),
 				'date'           => $comment->comment_date,
-				'formatted_date' => get_comment_date( 'M j, Y', $comment ),
+				'formatted_date' => get_comment_date( '', $comment ),
 			);
 		}
 

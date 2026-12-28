@@ -7,7 +7,7 @@
       </div>
       
       <div class="roadmap-modal-body">
-        <form @submit.prevent="handleSubmit">
+        <form :id="`${titleId}-form`" @submit.prevent="handleSubmit">
           <div class="roadmap-form-group">
             <label class="roadmap-form-label" :for="`${titleId}-title`">{{ i18n.title || 'Title' }}</label>
             <input :id="`${titleId}-title`"
@@ -154,7 +154,7 @@
         <button @click="$emit('close')" class="roadmap-btn roadmap-btn-secondary">
           {{ i18n.cancel || 'Cancel' }}
         </button>
-        <button @click="handleSubmit" class="roadmap-btn roadmap-btn-primary">
+        <button type="submit" :form="`${titleId}-form`" :disabled="saving" class="roadmap-btn roadmap-btn-primary">
           {{ i18n.save || 'Save' }}
         </button>
       </div>
@@ -173,7 +173,8 @@ const props = defineProps({
   item: Object,
   statuses: Array,
   categories: Array,
-  isPro: Boolean
+  isPro: Boolean,
+  saving: Boolean
 })
 
 const emit = defineEmits(['save', 'close'])

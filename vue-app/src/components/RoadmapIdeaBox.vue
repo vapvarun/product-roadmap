@@ -41,7 +41,7 @@
             </svg>
           </button>
           <span class="roadmap-ideabox-vote-count">{{ item.votes || 0 }}</span>
-          <span class="roadmap-ideabox-vote-label">{{ i18n.votes || 'votes' }}</span>
+          <span class="roadmap-ideabox-vote-label">{{ item.votes === 1 ? (i18n.vote || 'vote') : (i18n.votes || 'votes') }}</span>
         </div>
 
         <!-- Content Section (Middle) -->
@@ -83,7 +83,7 @@
                 <path fill="currentColor" d="M10 2c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8zM10 16.5c-3.59 0-6.5-2.91-6.5-6.5s2.91-6.5 6.5-6.5 6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5z"/>
                 <path fill="currentColor" d="M10.25 5h-1.5v5.5l4.5 2.75.75-1.25-3.75-2.25z"/>
               </svg>
-              {{ formatDate(item.date) }}
+              {{ formatDate(item) }}
             </span>
             <span class="roadmap-ideabox-meta-item">
               <svg viewBox="0 0 20 20" width="14" height="14">
@@ -217,9 +217,9 @@ const truncateContent = (content, length) => {
   return stripped.substring(0, length) + '...'
 }
 
-const formatDate = (date) => {
-  if (!date) return ''
-  const d = new Date(date)
+const formatDate = (item) => {
+  if (!item.date) return ''
+  const d = new Date(item.date)
   const now = new Date()
   const diff = now - d
   const days = Math.floor(diff / (1000 * 60 * 60 * 24))
@@ -231,7 +231,7 @@ const formatDate = (date) => {
   if (days < 30) return `${Math.floor(days / 7)} ${i18n.weeks_ago || 'weeks ago'}`
   if (days < 60) return i18n.one_month_ago || '1 month ago'
   if (days < 365) return `${Math.floor(days / 30)} ${i18n.months_ago || 'months ago'}`
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  return item.date_label
 }
 </script>
 

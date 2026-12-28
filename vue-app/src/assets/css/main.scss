@@ -123,6 +123,29 @@
   }
 }
 
+// Progress bar, on every view and in the item window.
+.roadmap-progress {
+  flex: 1;
+  height: 6px;
+  // Mixed from the text colour: the soft border equals the card in dark mode.
+  background: color-mix(in srgb, var(--rm-text) 20%, transparent);
+  border-radius: 3px;
+  overflow: hidden;
+
+  // Two classes, so Pro's stylesheet cannot repaint the filled part.
+  .roadmap-progress-bar {
+    height: 100%;
+    background: var(--rm-done);
+    transition: width 0.3s ease;
+  }
+}
+
+.roadmap-progress-text {
+  font-size: 12px;
+  color: var(--rm-muted);
+  font-weight: 500;
+}
+
 // Forms
 .roadmap-form {
   &-group {

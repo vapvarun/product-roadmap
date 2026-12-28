@@ -38,7 +38,7 @@
           
           <div v-if="item.target_date" class="roadmap-detail-date">
             <strong>{{ i18n.target_date || 'Target Date' }}:</strong>
-            {{ formatDate(item.target_date) }}
+            {{ item.target_date_label }}
           </div>
         </div>
         
@@ -103,13 +103,13 @@
           <div class="roadmap-stat-item">
             <span class="roadmap-stat-icon">👍</span>
             <span class="roadmap-stat-value">{{ item.votes || 0 }}</span>
-            <span class="roadmap-stat-label">{{ i18n.votes || 'Votes' }}</span>
+            <span class="roadmap-stat-label">{{ item.votes === 1 ? (i18n.vote || 'vote') : (i18n.votes || 'votes') }}</span>
           </div>
           
           <div class="roadmap-stat-item">
             <span class="roadmap-stat-icon">💬</span>
             <span class="roadmap-stat-value">{{ commentCount }}</span>
-            <span class="roadmap-stat-label">{{ i18n.comments || 'Comments' }}</span>
+            <span class="roadmap-stat-label">{{ commentCount === 1 ? (i18n.comment || 'comment') : (i18n.comments || 'comments') }}</span>
           </div>
           
           <div v-if="item.view_count" class="roadmap-stat-item">
@@ -182,14 +182,6 @@ const canVote = computed(() => {
 const canComment = computed(() => config.user?.can_comment && config.settings?.enable_comments)
 
 // Methods
-const formatDate = (date) => {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-}
-
 const handleCommentAdded = () => {
   commentCount.value++
 }
@@ -299,21 +291,11 @@ const handleCommentAdded = () => {
   gap: 15px;
   
   .roadmap-progress {
-    flex: 1;
     max-width: 300px;
     height: 10px;
-    // Mixed from the text colour: the soft border equals the dialog in dark mode.
-    background: color-mix(in srgb, var(--rm-text) 20%, transparent);
     border-radius: 5px;
-    overflow: hidden;
-    
-    &-bar {
-      height: 100%;
-      background: var(--rm-done);
-      transition: width 0.3s ease;
-    }
   }
-  
+
   .roadmap-progress-text {
     font-size: 16px;
     font-weight: 600;
