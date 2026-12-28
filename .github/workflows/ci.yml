@@ -57,21 +57,24 @@ jobs:
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=2G
 
   wpcs:
-    name: WordPress Coding Standards
+    name: WordPress Coding Standards (changed lines)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          tools: composer, cs2pr
+          tools: composer
 
       - name: Install WPCS
-        run: composer require --dev wp-coding-standards/wpcs:"^3.0" --no-interaction 2>/dev/null || true
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress wp-coding-standards/wpcs:"^3.0"
 
-      - name: Run PHPCS with WordPress-Extra standard
-        run: vendor/bin/phpcs --standard=WordPress-Extra --extensions=php --ignore=vendor,node_modules,build,assets/js/min -n . 2>/dev/null || echo "WPCS completed with warnings"
+      - name: Check the changed lines
+        run: PHPCS="$(composer global config bin-dir --absolute -q)/phpcs" bash bin/check-coding-standards.sh ${{ github.event_name == 'push' && github.event.before || format('origin/{0}', github.base_ref) }}
