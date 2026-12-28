@@ -41,7 +41,9 @@ See `audit/AUDIT_SUMMARY.md`. Top real items: AJAX/nonce+cap on `roadmap_vote` (
 
 ## CI / tooling state
 - `.github/workflows/ci.yml` present (PHP Lint + PHPStan + WPCS).
-- No local `phpstan.neon` / `phpcs.xml` / `docs/qa/` yet. Not onboarded to the full local-CI + journey gate.
+- PHPStan (level 5) fails the build; run it with `composer install && vendor/bin/phpstan analyse --memory-limit=2G`.
+- Checks: `wp eval-file bin/check-*.php` on a test site, `node check-views.mjs` in `vue-app/`.
+- Not onboarded to the full local-CI + journey gate.
 
 ## Refresh
 Re-run `/wp-plugin-onboard --refresh` after non-trivial changes. Because of the registry blind spot, verify REST/CPT/shortcode counts by grep, not the generator.
