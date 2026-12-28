@@ -350,6 +350,32 @@ class Roadmap_API {
 	}
 
 	/**
+	 * A stored or imported date as YYYY-MM-DD. Reads 12/31/2026 and 31/12/2026 too; a date that can be
+	 * read two ways (03/04/2026) or not at all gives an empty string. Pro's CSV import calls it.
+	 *
+	 * @since 1.8.3
+	 * @param mixed $value Date.
+	 * @return string
+	 */
+	public static function read_date( $value ) {
+		$value = trim( (string) $value );
+		if ( preg_match( '/^(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/', $value, $m ) ) {
+			list( , $year, $month, $day ) = $m;
+		} elseif ( preg_match( '#^(\d{1,2})([/.-])(\d{1,2})\2(\d{4})$#', $value, $m ) ) {
+			list( , $month, , $day, $year ) = $m;
+			if ( $month <= 12 && $day <= 12 && (int) $month !== (int) $day ) {
+				return '';
+			}
+			if ( $month > 12 ) {
+				list( $month, $day ) = array( $day, $month );
+			}
+		} else {
+			return '';
+		}
+		return checkdate( (int) $month, (int) $day, (int) $year ) ? sprintf( '%04d-%02d-%02d', $year, $month, $day ) : '';
+	}
+
+	/**
 	 * A day that exists, as YYYY-MM-DD. Empty clears the date.
 	 *
 	 * @param mixed           $value   Date.
@@ -545,10 +571,10 @@ class Roadmap_API {
 			'priority'        => get_post_meta( $post->ID, '_roadmap_priority', true ),
 			'progress'        => (int) get_post_meta( $post->ID, '_roadmap_progress', true ),
 			'completion_notes' => get_post_meta( $post->ID, '_roadmap_completion_notes', true ),
-			'target_date'     => get_post_meta( $post->ID, '_roadmap_target_date', true ),
+			'target_date'     => self::read_date( get_post_meta( $post->ID, '_roadmap_target_date', true ) ),
 			'external_link'   => get_post_meta( $post->ID, '_roadmap_external_link', true ),
-			'start_date'      => get_post_meta( $post->ID, '_roadmap_start_date', true ),
-			'end_date'        => get_post_meta( $post->ID, '_roadmap_end_date', true ),
+			'start_date'      => self::read_date( get_post_meta( $post->ID, '_roadmap_start_date', true ) ),
+			'end_date'        => self::read_date( get_post_meta( $post->ID, '_roadmap_end_date', true ) ),
 			'effort_estimate' => get_post_meta( $post->ID, '_roadmap_effort_estimate', true ),
 			'github_issue'    => get_post_meta( $post->ID, '_roadmap_github_issue', true ),
 			'status'          => $this->get_item_terms( $post->ID, 'roadmap_status' ),
@@ -557,9 +583,9 @@ class Roadmap_API {
 			'product'         => $this->get_item_terms( $post->ID, 'roadmap_product' ),
 			'link'            => get_permalink( $post->ID ),
 			'date_label'      => self::date_label( $post->post_date ),
-			'target_date_label' => self::date_label( get_post_meta( $post->ID, '_roadmap_target_date', true ) ),
-			'start_date_label' => self::date_label( get_post_meta( $post->ID, '_roadmap_start_date', true ) ),
-			'end_date_label'  => self::date_label( get_post_meta( $post->ID, '_roadmap_end_date', true ) ),
+			'target_date_label' => self::date_label( self::read_date( get_post_meta( $post->ID, '_roadmap_target_date', true ) ) ),
+			'start_date_label' => self::date_label( self::read_date( get_post_meta( $post->ID, '_roadmap_start_date', true ) ) ),
+			'end_date_label'  => self::date_label( self::read_date( get_post_meta( $post->ID, '_roadmap_end_date', true ) ) ),
 			'is_suggestion'   => ( 'suggestion' === get_post_meta( $post->ID, '_roadmap_source', true ) ),
 		);
 
@@ -997,7 +1023,7 @@ class Roadmap_API {
 		$table = $wpdb->prefix . 'roadmap_votes';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Statistics endpoint, caching not needed
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Statistics endpoint, table name is safe
-		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE " . self::active_vote_sql() );
 	}
 
 	private function get_total_comments() {
@@ -1005,8 +1031,8 @@ class Roadmap_API {
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Statistics endpoint, caching not needed
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM $wpdb->comments WHERE comment_post_ID IN (
-                SELECT ID FROM $wpdb->posts WHERE post_type = %s
+				"SELECT COUNT(*) FROM $wpdb->comments WHERE comment_approved = '1' AND comment_post_ID IN (
+                SELECT ID FROM $wpdb->posts WHERE post_type = %s AND post_status = 'publish'
             )",
 				'roadmap_item'
 			)

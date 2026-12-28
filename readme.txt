@@ -149,6 +149,8 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - The steps of the setup wizard no longer run off the screen on phones.
 * Fix      - Add Item on a board starts at your Default Status instead of always Planned. With Pro, a product's own Default Status comes first.
 * Fix      - Settings saved shows only after saving.
+* Fix      - An item whose stored date cannot be read shows on the timeline without a date and can be saved again.
+* Fix      - The site totals leave out votes that were taken back and comments that are not approved.
 * Fix      - The REST API and AI actions refuse a date that does not exist, such as 2027-02-30.
 * Fix      - The setup wizard keeps its page title after setup is complete, and its Copy button is readable.
 * Fix      - The assigned person's name stays inside the card on narrow board columns.
