@@ -111,7 +111,7 @@ class Roadmap_Abilities {
 		$input = array(
 			'type'                 => 'object',
 			'additionalProperties' => false,
-			'properties'           => $properties,
+			'properties'           => $properties ? $properties : new \ArrayObject(), // {} in JSON: AI tools refuse an empty list here.
 		);
 		if ( empty( $row['required'] ) ) {
 			// Called with no input at all, core checks this instead of null.
