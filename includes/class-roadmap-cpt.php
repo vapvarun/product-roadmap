@@ -18,6 +18,8 @@ class Roadmap_CPT {
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_post_types' ) );
 		add_action( 'init', array( $this, 'register_taxonomies' ) );
+		add_filter( 'get_terms_defaults', array( $this, 'default_status_order' ), 10, 2 );
+		add_filter( 'get_terms_orderby', array( $this, 'status_order_sql' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'save_post_roadmap_item', array( $this, 'save_meta_boxes' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_editor_assets' ) );
@@ -257,6 +259,41 @@ class Roadmap_CPT {
 
 		// Insert default terms only on activation or version upgrade (not every page load)
 		$this->maybe_insert_default_terms();
+	}
+
+	/**
+	 * List statuses in workflow order wherever no other order is asked for.
+	 *
+	 * @param array      $defaults   Default get_terms() arguments.
+	 * @param array|null $taxonomies Queried taxonomies.
+	 * @return array
+	 */
+	public function default_status_order( $defaults, $taxonomies ) {
+		if ( array( 'roadmap_status' ) === array_values( (array) $taxonomies ) ) {
+			$defaults['orderby'] = 'roadmap_workflow';
+		}
+		return $defaults;
+	}
+
+	/**
+	 * SQL for the workflow order. Custom statuses sit after the active ones, by name.
+	 *
+	 * @param string $orderby ORDER BY clause.
+	 * @param array  $args    Term query arguments.
+	 * @return string
+	 */
+	public function status_order_sql( $orderby, $args ) {
+		if ( 'roadmap_workflow' !== ( $args['orderby'] ?? '' ) ) {
+			return $orderby;
+		}
+		return "CASE
+			WHEN t.slug = 'under-review' THEN 1
+			WHEN t.slug = 'planned' THEN 2
+			WHEN t.slug = 'in-progress' THEN 3
+			WHEN t.slug = 'on-hold' THEN 5
+			WHEN t.slug IN ('completed','released','done','shipped') THEN 6
+			WHEN t.slug = 'cancelled' THEN 7
+			ELSE 4 END, t.name";
 	}
 
 	/**
