@@ -3,7 +3,7 @@ Contributors: wbcomdesigns, vapvarun
 Tags: roadmap, feature requests, user feedback, changelog, feature voting
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.8.2
+Stable tag: 1.8.3
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -119,6 +119,12 @@ Multiple product roadmaps are available in the Pro version. Free version support
 8. Settings for product name, item labels, display defaults, notifications and changelog types.
 
 == Changelog ==
+
+= 1.8.3 - December 2026 =
+
+Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
+
+* Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
 = 1.8.2 - November 2026 =
 
