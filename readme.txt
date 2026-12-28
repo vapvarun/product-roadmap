@@ -120,7 +120,7 @@ Multiple product roadmaps are available in the Pro version. Free version support
 
 == Changelog ==
 
-= 1.8.3 - December 2026 =
+= 1.8.3 - January 2027 =
 
 Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
 
