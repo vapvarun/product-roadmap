@@ -125,12 +125,12 @@ const handleDrop = (event, newStatus) => {
 
 <style lang="scss" scoped>
 @keyframes roadmap-board-more {
-  0%, 90% { mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
-  100% { mask-image: linear-gradient(to right, #000 100%, transparent); }
+  0%, 90% { mask-image: linear-gradient(to right, black calc(100% - 56px), transparent); }
+  100% { mask-image: linear-gradient(to right, black 100%, transparent); }
 }
 @keyframes roadmap-board-more-rtl {
-  0%, 90% { mask-image: linear-gradient(to left, #000 calc(100% - 56px), transparent); }
-  100% { mask-image: linear-gradient(to left, #000 100%, transparent); }
+  0%, 90% { mask-image: linear-gradient(to left, black calc(100% - 56px), transparent); }
+  100% { mask-image: linear-gradient(to left, black 100%, transparent); }
 }
 
 .roadmap-board {

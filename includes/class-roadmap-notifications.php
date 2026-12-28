@@ -248,7 +248,7 @@ class Roadmap_Notifications {
         $new_status_name = '';
         if (!empty($tt_ids)) {
             $new_term = get_term_by('term_taxonomy_id', (int) reset($tt_ids));
-            if ($new_term && !is_wp_error($new_term)) {
+            if ($new_term) {
                 $new_status_name = $new_term->name;
             }
         }

@@ -1087,7 +1087,6 @@ class Roadmap_Shortcode {
 			'add_new_item' => __( 'Add New Item', 'product-roadmap' ),
 			'categories' => __( 'Categories', 'product-roadmap' ),
 			'none' => __( 'None', 'product-roadmap' ),
-			'close' => __( 'Close', 'product-roadmap' ),
 			'views' => __( 'Views', 'product-roadmap' ),
 			'assigned_to' => __( 'Assigned To', 'product-roadmap' ),
 			'what_was_delivered' => __( 'What was delivered', 'product-roadmap' ),
