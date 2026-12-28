@@ -349,6 +349,7 @@ class Roadmap_Shortcode {
 				'enable_comments'    => $global_settings['enable_comments'] && 'hide' !== $atts['show_comments'],
 				'enable_suggestions' => (bool) $global_settings['enable_suggestions'],
 				'items_per_page'     => (int) $global_settings['items_per_page'],
+				'default_status'     => (string) $global_settings['default_status'],
 			),
 			'user'                => $this->get_user_data(),
 			'i18n'                => $this->get_translations(),

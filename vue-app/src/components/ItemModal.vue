@@ -180,10 +180,16 @@ const props = defineProps({
 const emit = defineEmits(['save', 'close'])
 const { dialogRef, titleId } = useDialog(() => emit('close'))
 
+// The owner's Default Status, unless it was deleted since.
+const defaultStatus = () => {
+  const slug = config.settings?.default_status
+  return props.statuses?.some(status => status.slug === slug) ? slug : props.statuses?.[0]?.slug
+}
+
 const form = reactive({
   title: '',
   content: '',
-  status: 'planned',
+  status: '',
   categories: [],
   priority: '',
   progress: 0,
@@ -199,7 +205,7 @@ watch(() => props.item, (newItem) => {
   if (newItem) {
     form.title = newItem.title || ''
     form.content = newItem.content || ''
-    form.status = newItem.status?.[0]?.slug || 'planned'
+    form.status = newItem.status?.[0]?.slug || defaultStatus()
     form.categories = newItem.categories?.map(cat => cat.id) || []
     form.priority = newItem.priority || ''
     form.progress = newItem.progress || 0
@@ -213,7 +219,7 @@ watch(() => props.item, (newItem) => {
     // Reset form for new item
     form.title = ''
     form.content = ''
-    form.status = 'planned'
+    form.status = defaultStatus()
     form.categories = []
     form.priority = ''
     form.progress = 0

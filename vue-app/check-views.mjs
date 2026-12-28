@@ -102,6 +102,13 @@ const save = (adding.match(/<button[^>]*type="submit"[^>]*>/) || [''])[0]
 report('ItemModal: Save submits the form', !!save && adding.includes(`<form id="${(save.match(/form="([^"]+)"/) || [])[1]}"`))
 report('ItemModal: Save waits while saving', save.includes('disabled'))
 
+// Add Item: starts at the owner's Default Status, or the first status when that one is gone.
+const chosen = async (props, default_status) =>
+  ((await render('ItemModal', { statuses, categories: [], ...props }, { settings: { default_status } })).match(/<option value="([^"]+)"[^>]* selected/) || [])[1]
+report('ItemModal: a new item starts at Default Status', (await chosen({}, 'in-progress')) === 'in-progress')
+report('ItemModal: a deleted Default Status falls back to the first one', (await chosen({}, 'gone')) === 'under-review')
+report('ItemModal: an item keeps its own status', (await chosen({ item: item('Delta', 'completed') }, 'in-progress')) === 'completed')
+
 // Dialogs: every visible label belongs to a field.
 for (const [name, props, config] of [
   ['SuggestionModal', { categories: [] }, { is_pro: true, settings: { enable_guest_suggestions: true } }],
