@@ -71,15 +71,17 @@ class Roadmap_Changelog {
 	 */
 	public function add_changelog_menu() {
 		// Add main Changelog menu
-		add_menu_page(
+		$hook = add_menu_page(
 			__( 'Changelog', 'product-roadmap' ),
 			__( 'Changelog', 'product-roadmap' ),
 			'edit_posts',
 			'roadmap-changelog',
-			array( $this, 'redirect_to_changelogs' ),
+			'__return_null',
 			'dashicons-list-view',
 			26
 		);
+		// On the load hook, before the page prints anything, so the redirect is clean.
+		add_action( "load-$hook", array( $this, 'redirect_to_changelogs' ) );
 
 		// Add All Changelogs submenu
 		add_submenu_page(

@@ -55,6 +55,12 @@ foreach ( glob( ROADMAP_PLUGIN_PATH . 'templates/*.php' ) as $file ) {
 	$report( basename( $file ) . ' uses archive_url()', ! preg_match( "#home_url\(\s*'/(roadmap|changelog)#", file_get_contents( $file ) ) );
 }
 
+// The Changelog menu item redirects before the page prints anything.
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );
+Roadmap_Changelog::get_instance()->add_changelog_menu();
+$report( 'Changelog menu redirects on its load hook', (bool) has_action( 'load-toplevel_page_roadmap-changelog' ) );
+
 array_map( fn( $id ) => wp_delete_post( $id, true ), $ids );
 
 printf( "\n%s: %d failure(s)\n", $failures ? 'FAILED' : 'OK', $failures );
