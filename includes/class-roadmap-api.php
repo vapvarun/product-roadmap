@@ -1220,12 +1220,8 @@ class Roadmap_API {
 		$post_id = wp_insert_post( $post_data, true );
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
-			// Get default status from settings
-			$global_settings = Roadmap_Settings::get();
-			$default_status  = $global_settings['default_status'] ?? 'planned';
-
 			// Set taxonomies
-			$status = $request->get_param( 'status' ) ?: $default_status;
+			$status = $request->get_param( 'status' ) ?: Roadmap_Settings::default_status( $request->get_param( 'product' ) );
 			wp_set_object_terms( $post_id, $status, 'roadmap_status' );
 
 			if ( $request->get_param( 'categories' ) ) {

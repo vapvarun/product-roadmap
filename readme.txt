@@ -147,7 +147,8 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Dates on boards use the date format from the WordPress settings, and counts read 1 comment and 1 vote.
 * Fix      - Items made over the REST API get your Default Status, and a status or product that does not exist is refused instead of being created.
 * Fix      - The steps of the setup wizard no longer run off the screen on phones.
-* Fix      - Add Item on a board starts at your Default Status instead of always Planned.
+* Fix      - Add Item on a board starts at your Default Status instead of always Planned. With Pro, a product's own Default Status comes first.
+* Fix      - Settings saved shows only after saving.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.

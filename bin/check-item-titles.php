@@ -57,5 +57,16 @@ foreach ( get_posts( array( 'post_type' => 'roadmap_item', 'post_status' => 'any
 }
 wp_delete_post( $id, true );
 
+// A new item starts at its product's own Default Status (Pro), else the one from Settings.
+$term = wp_insert_term( 'Status check', 'roadmap_product' );
+update_term_meta( $term['term_id'], 'roadmap_product_settings', array( 'default_status' => 'on-hold' ) );
+$pro  = defined( 'ROADMAP_PRO_ACTIVE' ) && ROADMAP_PRO_ACTIVE;
+$made = $call( 'POST', '/items', array( 'title' => 'Status check', 'content' => '', 'product' => 'status-check' ) )->get_data();
+$got  = wp_get_post_terms( $made['id'], 'roadmap_status', array( 'fields' => 'slugs' ) );
+$want = $pro ? 'on-hold' : Roadmap_Settings::get( 'default_status' );
+$report( "a new item of that product is $want", array( $want ) === $got, $got );
+wp_delete_post( $made['id'], true );
+wp_delete_term( $term['term_id'], 'roadmap_product' );
+
 printf( "\n%s: %d failure(s)\n", $failures ? 'FAILED' : 'OK', $failures );
 exit( $failures ? 1 : 0 );

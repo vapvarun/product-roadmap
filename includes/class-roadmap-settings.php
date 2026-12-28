@@ -307,7 +307,7 @@ class Roadmap_Settings {
 
 	private function get_default_product_settings() {
 		return array(
-			'default_status'   => 'planned',
+			'default_status'   => self::default_status(),
 			'show_in_nav_menu' => true,
 			'custom_slug'      => '',
 			'theme_color'      => '#2271b1',
@@ -563,9 +563,11 @@ class Roadmap_Settings {
 						?>
 						<div class="roadmap-settings-footer">
 							<?php submit_button( __( 'Save Settings', 'product-roadmap' ), 'primary', 'submit', false ); ?>
+							<?php if ( isset( $_GET['settings-updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message. ?>
 							<span class="roadmap-settings-saved" style="display: none;">
 								<i class="dashicons dashicons-yes-alt"></i> <?php esc_html_e( 'Settings saved', 'product-roadmap' ); ?>
 							</span>
+							<?php endif; ?>
 						</div>
 						
 						<?php
@@ -1152,6 +1154,25 @@ class Roadmap_Settings {
 		update_term_meta( $product_id, 'roadmap_product_settings', $settings );
 
 		wp_send_json_success();
+	}
+
+	/**
+	 * The status a new item starts with: the product's own Default Status, else the one from Settings.
+	 *
+	 * @since 1.8.3
+	 *
+	 * @param string|int $product Product slug or term ID.
+	 * @return string Status slug.
+	 */
+	public static function default_status( $product = '' ) {
+		if ( $product && defined( 'ROADMAP_PRO_ACTIVE' ) && ROADMAP_PRO_ACTIVE ) {
+			$term     = term_exists( $product, 'roadmap_product' );
+			$settings = $term ? get_term_meta( (int) $term['term_id'], 'roadmap_product_settings', true ) : array();
+			if ( ! empty( $settings['default_status'] ) && term_exists( $settings['default_status'], 'roadmap_status' ) ) {
+				return $settings['default_status'];
+			}
+		}
+		return (string) self::get( 'default_status' );
 	}
 
 	public function get_product_settings( $product_id ) {
