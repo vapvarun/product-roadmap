@@ -28,6 +28,8 @@ the contract audit both pass. Treat the older ⚠️ warnings as historical.
 - Voting: `includes/class-roadmap-voting.php` + AJAX `roadmap_vote` (+ `nopriv` guest path)
 - Reading rules: `Roadmap_Permissions::can_read_item()` (status and password) and `needs_password()`; any new reader of item or changelog text asks one of them
 - Notifications: `includes/class-roadmap-notifications.php` (fires `roadmap_status_changed`)
+- AI actions: `includes/Abilities/class-roadmap-abilities.php` (Pro adds rows through `roadmap_abilities`). A new setting needs a row in `includes/class-roadmap-settings-registry.php`; `bin/check-abilities.php` fails when a settings field has none
+- Setup and demo: `includes/class-roadmap-setup.php`, `includes/Demo/class-roadmap-demo.php`, texts in `content/demo/` (every demo row carries `_roadmap_demo`)
 - Settings/admin: `includes/class-roadmap-settings.php`, `class-roadmap-admin.php`
 - Frontend: `vue-app/` (Vue SPA) + `templates/`
 

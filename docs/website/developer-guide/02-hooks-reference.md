@@ -46,6 +46,8 @@ Every hook Product Roadmap fires is prefixed `roadmap_`. This is the current, co
 | `roadmap_settings_group` | Change the `settings_fields()` group for a given tab | `$settings_group, $active_tab` |
 | `roadmap_tab_setting_keys` | Register which option keys a custom settings tab owns, so saving one tab doesn't wipe another's values | `$tab_setting_keys` |
 
+The filters of the AI actions, their settings and the demo content are on [AI Actions](05-ai-actions.md).
+
 ## Example: adding a custom item meta field
 
 ```php

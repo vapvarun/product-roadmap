@@ -124,6 +124,8 @@ Multiple product roadmaps are available in the Pro version. Free version support
 
 Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
 
+* New      - AI assistants can set up and run the roadmap through the WordPress Abilities API (WordPress 6.9+), for administrators only, with a dry run for every change.
+* New      - Remove the demo content with one click under Settings > General. It now has 12 items and 4 changelog entries.
 * Improve  - The comments API returns up to 100 comments per request, with page and per_page arguments and totals in the X-WP-Total headers.
 * Improve  - Statuses are listed in workflow order, from Under Review to Completed, on boards, filters, settings and reports.
 * Fix      - Roadmap items and changelog entries that are not published stay out of comments, votes and the public API for people who cannot edit them.
@@ -143,9 +145,12 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - An item needs a title to be saved, and two quick clicks on Save add it once.
 * Fix      - Timeline view puts every item under the month it is due; items without a date come last.
 * Fix      - Dates on boards use the date format from the WordPress settings, and counts read 1 comment and 1 vote.
+* Fix      - Items made over the REST API get your Default Status, and a status or product that does not exist is refused instead of being created.
+* Fix      - The steps of the setup wizard no longer run off the screen on phones.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.
+* Dev      - REST route GET /items/{id} for a single item, and the command wp product-roadmap demo.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
 = 1.8.2 - November 2026 =

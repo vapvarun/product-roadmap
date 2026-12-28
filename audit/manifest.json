@@ -2093,6 +2093,7 @@
       {
         "route": "/roadmap/v1/items/(?P<id>\\d+)",
         "methods": [
+          "GET",
           "PUT",
           "DELETE",
           "POST"
@@ -2472,6 +2473,36 @@
       "hook": "roadmap_plugin_loaded",
       "type": "action",
       "file": "product-roadmap.php:87"
+    },
+    {
+      "hook": "roadmap_abilities",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "roadmap_ability_public",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "roadmap_describe",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "roadmap_site_overview",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "wbcom_demo_content",
+      "type": "filter",
+      "file": "includes/Demo/class-roadmap-demo.php"
+    },
+    {
+      "hook": "roadmap_settings_registry",
+      "type": "filter",
+      "file": "includes/class-roadmap-settings-registry.php"
     }
   ],
   "cron": [
@@ -2671,5 +2702,163 @@
         "detail": "docs/ present"
       }
     ]
-  }
+  },
+  "cli": [
+    {
+      "command": "wp product-roadmap demo <state|seed|remove>",
+      "file": "includes/Demo/class-roadmap-demo.php"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "product-roadmap/describe",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-settings",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/update-settings",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-setup-state",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/run-setup",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-demo-state",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/seed-demo",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/remove-demo",
+      "method": "DELETE",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-site-overview",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-items",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-item",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/update-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/delete-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-pending-items",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/publish-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-statuses",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-status",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-categories",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-category",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-changelogs",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-changelog",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-changelog",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/update-changelog",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/delete-changelog",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    }
+  ]
 }

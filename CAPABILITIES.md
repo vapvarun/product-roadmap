@@ -44,7 +44,8 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Email voters/commenters when an item's status changes | YES | `class-roadmap-notifications.php`; live voters and approved commenters, once per real status change, honours the master switch; per-type toggles + unsubscribe link |
 | Manage items in wp-admin (statuses, categories, drag-drop) | YES | admin menu + board manage mode |
 | Roles / capability control | YES | `class-roadmap-permissions.php` |
-| Setup wizard + demo import | YES | `class-roadmap-setup-wizard.php`, `class-roadmap-demo-import.php` |
+| Setup wizard + removable demo content | YES | `class-roadmap-setup-wizard.php`, `class-roadmap-setup.php`, `Demo/class-roadmap-demo.php` |
+| AI actions (Abilities API, administrators only) | YES | `Abilities/class-roadmap-abilities.php`, `class-roadmap-settings-registry.php` |
 
 ## Platform
 

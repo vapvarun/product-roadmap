@@ -16,3 +16,25 @@ define( 'ROADMAP_PLUGIN_PATH', __DIR__ . '/' );
 define( 'ROADMAP_PLUGIN_URL', 'https://example.test/' );
 define( 'ROADMAP_PLUGIN_BASENAME', 'product-roadmap/product-roadmap.php' );
 define( 'ROADMAP_PRO_ACTIVE', true );
+
+// The WP-CLI calls the plugin makes. WP-CLI is only there on the command line.
+class WP_CLI {
+	/**
+	 * @param string   $name
+	 * @param callable $callable
+	 * @return bool
+	 */
+	public static function add_command( $name, $callable ) {
+		return true;
+	}
+	/**
+	 * @param string $message
+	 * @return void
+	 */
+	public static function line( $message ) {}
+	/**
+	 * @param string|WP_Error $message
+	 * @return void
+	 */
+	public static function error( $message ) {}
+}

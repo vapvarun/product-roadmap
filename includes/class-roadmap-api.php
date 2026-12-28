@@ -156,6 +156,11 @@ class Roadmap_API {
 			'/items/(?P<id>\d+)',
 			array(
 				array(
+					'methods'             => 'GET',
+					'callback'            => array( $this, 'get_item' ),
+					'permission_callback' => '__return_true',
+				),
+				array(
 					'methods'             => 'PUT',
 					'callback'            => array( $this, 'update_item' ),
 					'permission_callback' => array( $this, 'can_edit_this_item' ),
@@ -167,6 +172,7 @@ class Roadmap_API {
 							'sanitize_callback' => 'sanitize_textarea_field',
 						),
 						'status'      => array(
+							'validate_callback' => self::validate_term( 'roadmap_status' ),
 							'sanitize_callback' => 'sanitize_text_field',
 						),
 						'category'    => array(
@@ -204,8 +210,9 @@ class Roadmap_API {
 						'required'          => true,
 						'sanitize_callback' => 'sanitize_textarea_field',
 					),
+					// No default here: create_item() uses the owner's Default Status.
 					'status'      => array(
-						'default'           => 'planned',
+						'validate_callback' => self::validate_term( 'roadmap_status' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					),
 					'category'    => array(
@@ -222,7 +229,7 @@ class Roadmap_API {
 					// rejected instead of reaching wp_set_object_terms() unsanitized.
 					'product'     => array(
 						'type'              => 'string',
-						'validate_callback' => 'rest_validate_request_arg',
+						'validate_callback' => self::validate_term( 'roadmap_product' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					),
 				),
@@ -311,6 +318,43 @@ class Roadmap_API {
 
 		// Allow pro addon to register additional routes
 		do_action( 'roadmap_register_api_routes', $this->namespace );
+	}
+
+	/**
+	 * Check that a request names a term that exists. wp_set_object_terms() makes missing terms, so a
+	 * typing mistake in a status became a new column on the board.
+	 *
+	 * @param string $taxonomy Taxonomy.
+	 * @return callable
+	 */
+	private static function validate_term( $taxonomy ) {
+		return static function ( $value, $request, $param ) use ( $taxonomy ) {
+			if ( is_string( $value ) && ( '' === $value || term_exists( $value, $taxonomy ) ) ) {
+				return true;
+			}
+			return new WP_Error(
+				'rest_invalid_param',
+				sprintf(
+					/* translators: 1: field name, 2: list of values */
+					__( '%1$s must be one of: %2$s.', 'product-roadmap' ),
+					$param,
+					implode( ', ', get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false, 'fields' => 'slugs' ) ) )
+				)
+			);
+		};
+	}
+
+	/**
+	 * One roadmap item.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_item( $request ) {
+		if ( ! Roadmap_Permissions::can_read_item( $request['id'] ) ) {
+			return $this->invalid_item_error( $request['id'] );
+		}
+		return new WP_REST_Response( $this->format_item( get_post( $request['id'] ) ), 200 );
 	}
 
 	public function get_items( $request ) {
@@ -1673,6 +1717,7 @@ class Roadmap_API {
 			'content'        => $protected ? self::password_notice() : html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
 			'version'        => $version,
 			'release_date'   => $release_date,
+			'release_type'   => (string) get_post_meta( $post->ID, '_changelog_release_type', true ),
 			'formatted_date' => $release_date ? date_i18n( get_option( 'date_format' ), strtotime( $release_date ) ) : '',
 			'items'          => $protected ? array() : $formatted_items,
 			'products'       => $product_data,

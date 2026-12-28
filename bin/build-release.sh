@@ -172,6 +172,7 @@ mkdir -p "$FREE_DIR"
 # Copy files for free version
 echo "Copying plugin files..."
 cp -r assets "$FREE_DIR/"
+cp -r content "$FREE_DIR/"
 cp -r includes "$FREE_DIR/"
 cp -r languages "$FREE_DIR/"
 cp -r templates "$FREE_DIR/"

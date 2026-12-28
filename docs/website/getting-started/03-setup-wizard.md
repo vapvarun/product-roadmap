@@ -21,9 +21,9 @@ These match the toggles on the Settings screen, so you can change any of them la
 
 ## Step 3: Import demo content (optional)
 
-Demo content includes 10 sample roadmap items across different statuses, various priority levels and categories, and example votes and comments. It's a quick way to see how a populated roadmap looks before you add real items.
+Demo content includes 12 sample roadmap items across different statuses, 4 changelog entries, various priority levels and categories, and example votes and comments. It's a quick way to see how a populated roadmap looks before you add real items.
 
-- Leave the checkbox ticked and click **Import & Continue** to add the demo content.
+- Leave the checkbox ticked and click **Import & Continue** to add the demo content. You can remove it later with one click under **Roadmap > Settings > General > Demo Content**.
 - Click **Skip** to move on without it.
 
 If a roadmap page already exists, the wizard reuses it instead of creating a duplicate. Otherwise, finishing the wizard creates a page titled "{Your Product} Roadmap" with the `[roadmap]` shortcode already added.

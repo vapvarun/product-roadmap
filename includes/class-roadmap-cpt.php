@@ -314,9 +314,9 @@ class Roadmap_CPT {
 	/**
 	 * Insert default taxonomy terms
 	 *
-	 * Called during activation or version upgrade only.
+	 * Called during activation, version upgrade and setup only.
 	 */
-	private function insert_default_terms() {
+	public function insert_default_terms() {
 		$default_statuses = array(
 			'planned'      => __( 'Planned', 'product-roadmap' ),
 			'in-progress'  => __( 'In Progress', 'product-roadmap' ),

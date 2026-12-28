@@ -62,10 +62,14 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-notifications.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-migration.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-admin.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-setup.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/Demo/class-roadmap-demo.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-demo-import.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-setup-wizard.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-template.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-changelog.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-settings-registry.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/Abilities/class-roadmap-abilities.php';
         }
         
         private function define_hooks() {
@@ -93,6 +97,11 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
             Roadmap_Admin::get_instance();
             Roadmap_Template::get_instance();
             Roadmap_Changelog::get_instance();
+            Roadmap_Abilities::get_instance();
+
+            if ( defined( 'WP_CLI' ) && WP_CLI ) {
+                WP_CLI::add_command( 'product-roadmap demo', array( 'Roadmap_Demo', 'cli' ) );
+            }
 
             // Pro addon hooks
             do_action('roadmap_plugin_loaded');

@@ -774,6 +774,45 @@ class Roadmap_Settings {
 					<?php endif; ?>
 				</div>
 			</div>
+
+			<!-- Demo Content Card -->
+			<?php
+			$demo     = Roadmap_Demo::state();
+			$has_demo = $demo['present'];
+			?>
+			<div class="roadmap-settings-card">
+				<div class="card-header">
+					<h3><i class="dashicons dashicons-welcome-view-site"></i> <?php esc_html_e( 'Demo Content', 'product-roadmap' ); ?></h3>
+				</div>
+				<div class="card-body">
+					<?php settings_errors( 'roadmap_demo' ); ?>
+					<p>
+						<?php
+						if ( $demo['notes'] ) {
+							echo esc_html( $demo['notes'][0] . ' ' . __( 'Then mark it as deleted here to be able to add the new demo.', 'product-roadmap' ) );
+						} elseif ( $has_demo ) {
+							esc_html_e( 'Demo content is on this site. Removing it deletes the demo items and changelog entries for good, also the ones you edited, with every vote and comment on them. Your own content stays.', 'product-roadmap' );
+						} else {
+							esc_html_e( 'Add sample roadmap items with votes and comments, and changelog entries, to see how a busy roadmap looks. You can remove them again here. No emails are sent.', 'product-roadmap' );
+						}
+						?>
+					</p>
+					<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=roadmap_demo&task=' . ( $has_demo ? 'remove' : 'seed' ) ), 'roadmap_demo' ) ); ?>"
+						<?php if ( $has_demo && ! $demo['notes'] ) : ?>
+							data-roadmap-confirm="<?php esc_attr_e( 'This cannot be undone.', 'product-roadmap' ); ?>"
+							data-roadmap-confirm-label="<?php esc_attr_e( 'Click again to remove', 'product-roadmap' ); ?>"
+						<?php endif; ?>
+					>
+						<?php
+						if ( $demo['notes'] ) {
+							esc_html_e( 'Mark as Deleted', 'product-roadmap' );
+						} else {
+							echo esc_html( $has_demo ? __( 'Remove Demo Content', 'product-roadmap' ) : __( 'Add Demo Content', 'product-roadmap' ) );
+						}
+						?>
+					</a>
+				</div>
+			</div>
 		</div>
 		<?php
 	}

@@ -43,6 +43,10 @@ When **User Suggestions** is on, two more options appear:
 
 For the full workflow (how a vote is cast, how a suggestion gets reviewed, guest behavior, and spam defenses), see [Voting, Comments, and Suggestions](../admin-guide/03-voting-comments-and-suggestions.md).
 
+## Demo Content
+
+The last card adds sample roadmap items and changelog entries, so you can see a full board. When demo content is on the site, the button removes it: every demo item and changelog entry is deleted for good with its votes and comments, also the ones you edited. Your own content stays. Demo items added by version 1.8.2 or older are not marked, so you delete those yourself under **Roadmap > All Items**.
+
 ## Next steps
 
 - [Notifications](02-notifications.md)

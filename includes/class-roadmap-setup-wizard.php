@@ -141,6 +141,8 @@ class Roadmap_Setup_Wizard {
                 }
                 .roadmap-setup-steps {
                     display: flex;
+                    flex-wrap: wrap;
+                    row-gap: 10px;
                     justify-content: center;
                     margin-bottom: 40px;
                     padding: 0;
@@ -388,10 +390,14 @@ class Roadmap_Setup_Wizard {
             <div style="background: #f9f9f9; padding: 20px; margin: 20px 0;">
                 <h3 style="margin-top: 0;"><?php esc_html_e('Demo content includes:', 'product-roadmap'); ?></h3>
                 <ul style="list-style: disc; margin-left: 20px;">
-                    <li><?php esc_html_e('10 sample roadmap items with different statuses', 'product-roadmap'); ?></li>
+                    <li><?php
+                    /* translators: 1: number of roadmap items, 2: number of changelog entries */
+                    printf(esc_html__('%1$d sample roadmap items with different statuses, and %2$d changelog entries', 'product-roadmap'), (int) Roadmap_Demo::KINDS['items'][0], (int) Roadmap_Demo::KINDS['changelogs'][0]);
+                    ?></li>
                     <li><?php esc_html_e('Various priority levels and categories', 'product-roadmap'); ?></li>
                     <li><?php esc_html_e('Example votes and comments', 'product-roadmap'); ?></li>
                 </ul>
+                <p><?php esc_html_e('You can remove it again with one click under Roadmap > Settings > General.', 'product-roadmap'); ?></p>
                 <label>
                     <input type="checkbox" name="import_demo" value="yes" checked />
                     <strong><?php esc_html_e('Yes, import demo content', 'product-roadmap'); ?></strong>
@@ -575,75 +581,15 @@ class Roadmap_Setup_Wizard {
                 
                 // Import demo content if requested
                 if (isset($_POST['import_demo']) && sanitize_text_field(wp_unslash($_POST['import_demo'])) === 'yes') {
-                    // Ensure CPT and taxonomies are loaded
-                    Roadmap_CPT::get_instance();
-                    
-                    require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-demo-import.php';
-                    $demo_import = new Roadmap_Demo_Import();
-                    $demo_import->import_demo_content_direct();
+                    Roadmap_Demo::seed();
                 }
                 
                 // Always create a roadmap page
-                $this->create_roadmap_page();
+                Roadmap_Setup::ensure_page();
                 
                 wp_redirect(admin_url('admin.php?page=roadmap-setup-wizard&step=4'));
                 exit;
         }
-    }
-    
-    /**
-     * Create roadmap page with shortcode
-     */
-    private function create_roadmap_page() {
-        // Check if page already exists
-        $existing_page_id = get_option('roadmap_page_id');
-        if ($existing_page_id) {
-            $existing_page = get_post($existing_page_id);
-            // Verify the page still exists and is published
-            if ($existing_page && $existing_page->post_status === 'publish') {
-                return $existing_page_id;
-            }
-        }
-        
-        // Also check if a page with roadmap shortcode already exists
-        $args = array(
-            'post_type' => 'page',
-            'post_status' => 'publish',
-            's' => '[roadmap]',
-            'posts_per_page' => 1
-        );
-        $existing_pages = get_posts($args);
-        
-        if (!empty($existing_pages)) {
-            $existing_page_id = $existing_pages[0]->ID;
-            update_option('roadmap_page_id', $existing_page_id);
-            return $existing_page_id;
-        }
-        
-        $product_name = get_option('roadmap_product_name', 'Product');
-        
-        // Create a new page with the roadmap shortcode
-        $page_data = array(
-            'post_title' => sprintf(
-                /* translators: %s: Product name */
-                __('%s Roadmap', 'product-roadmap'),
-                $product_name
-            ),
-            'post_content' => '[roadmap product="main"]',
-            'post_status' => 'publish',
-            'post_type' => 'page',
-            'post_author' => get_current_user_id(),
-            'comment_status' => 'closed'
-        );
-        
-        $page_id = wp_insert_post($page_data, true);
-
-        if ($page_id && !is_wp_error($page_id)) {
-            update_option('roadmap_page_id', $page_id);
-            return $page_id;
-        }
-        
-        return false;
     }
     
     /**
