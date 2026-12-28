@@ -493,7 +493,7 @@ class Roadmap_Shortcode {
 				$version      = get_post_meta( $post_id, '_changelog_version', true );
 				$release_date = get_post_meta( $post_id, '_changelog_release_date', true );
 				$release_type = get_post_meta( $post_id, '_changelog_release_type', true );
-				$items        = get_post_meta( $post_id, '_changelog_items', true );
+				$items        = post_password_required() ? array() : get_post_meta( $post_id, '_changelog_items', true );
 
 				$version_class = 'roadmap-changelog-version';
 				if ( $release_type ) {

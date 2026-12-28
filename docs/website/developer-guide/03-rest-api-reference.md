@@ -22,6 +22,10 @@ GET /items
 | `page` | integer | Default `1`. |
 | `per_page` | integer | Default `100`. Capped by the `roadmap_max_per_page` filter (default ceiling: 200) - this route is public, so page size can't be raised without limit by the caller. |
 
+Items carry their dates twice: as saved (`target_date`) and ready to show in the site's own date format (`target_date_label`, also for `date`, `start_date` and `end_date`).
+
+An item or changelog entry with a WordPress password has `protected: true` and a short notice in place of its text, until the reader has entered the password on its page. People who can edit it get the text.
+
 ### Get a single item
 
 ```

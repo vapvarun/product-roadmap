@@ -389,6 +389,10 @@ class Roadmap_API {
 		// not just the page the client happens to have loaded.
 		if ( ! empty( $params['search'] ) ) {
 			$args['s'] = $params['search'];
+			// As WordPress's own search: no match on text the reader cannot open.
+			if ( ! Roadmap_Permissions::can_edit_items() ) {
+				$args['has_password'] = false;
+			}
 		}
 
 		$args = $this->apply_sort_args( $args, $params['sort'] ?? '' );
@@ -490,7 +494,42 @@ class Roadmap_API {
 			'is_suggestion'   => ( 'suggestion' === get_post_meta( $post->ID, '_roadmap_source', true ) ),
 		);
 
-		return apply_filters( 'roadmap_api_format_item', $item, $post );
+		$item = apply_filters( 'roadmap_api_format_item', $item, $post );
+
+		// After the filter, so fields added by other code are covered too.
+		$item['protected'] = Roadmap_Permissions::needs_password( $post );
+		if ( $item['protected'] ) {
+			$item['content'] = self::password_notice();
+			$item['excerpt'] = $item['content'];
+			foreach ( array( 'completion_notes', 'external_link', 'github_issue' ) as $key ) {
+				$item[ $key ] = '';
+			}
+			foreach ( array_keys( $item['custom_fields'] ?? array() ) as $key ) {
+				$item['custom_fields'][ $key ]['value'] = '';
+			}
+		}
+
+		return $item;
+	}
+
+	/**
+	 * What readers get in place of protected text.
+	 *
+	 * @return string
+	 */
+	private static function password_notice() {
+		return __( 'This content is protected by a password. Open its page to enter the password.', 'product-roadmap' );
+	}
+
+	/**
+	 * A saved date in the site's own date format.
+	 *
+	 * @param string $date Date, with or without a time.
+	 * @return string
+	 */
+	private static function date_label( $date ) {
+		$time = $date ? strtotime( $date ) : false;
+		return $time ? date_i18n( get_option( 'date_format' ), $time ) : '';
 	}
 
 	private function get_item_terms( $post_id, $taxonomy ) {
@@ -629,7 +668,7 @@ class Roadmap_API {
 		}
 
 		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
-			return $this->invalid_item_error();
+			return $this->invalid_item_error( $item_id );
 		}
 
 		global $wpdb;
@@ -1360,7 +1399,11 @@ class Roadmap_API {
 	 *
 	 * @return WP_Error
 	 */
-	private function invalid_item_error() {
+	private function invalid_item_error( $item_id ) {
+		$post = get_post( $item_id );
+		if ( $post && 'roadmap_item' === $post->post_type && 'publish' === $post->post_status ) {
+			return new WP_Error( 'password_required', self::password_notice(), array( 'status' => 403 ) );
+		}
 		return new WP_Error( 'invalid_item', __( 'Invalid roadmap item', 'product-roadmap' ), array( 'status' => 404 ) );
 	}
 
@@ -1370,7 +1413,7 @@ class Roadmap_API {
 		$content = $request->get_param( 'content' );
 
 		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
-			return $this->invalid_item_error();
+			return $this->invalid_item_error( $item_id );
 		}
 
 		// Create the comment
@@ -1413,7 +1456,7 @@ class Roadmap_API {
 		$item_id = $request->get_param( 'id' );
 
 		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
-			return $this->invalid_item_error();
+			return $this->invalid_item_error( $item_id );
 		}
 
 		$per_page = (int) $request->get_param( 'per_page' );
@@ -1588,14 +1631,17 @@ class Roadmap_API {
 			}
 		}
 
+		$protected = Roadmap_Permissions::needs_password( $post );
+
 		return array(
 			'id'             => $post->ID,
 			'title'          => html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ),
-			'content'        => html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
+			'protected'      => $protected,
+			'content'        => $protected ? self::password_notice() : html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
 			'version'        => $version,
 			'release_date'   => $release_date,
 			'formatted_date' => $release_date ? date_i18n( get_option( 'date_format' ), strtotime( $release_date ) ) : '',
-			'items'          => $formatted_items,
+			'items'          => $protected ? array() : $formatted_items,
 			'products'       => $product_data,
 			'date'           => $post->post_date,
 			'link'           => get_permalink( $post->ID ),

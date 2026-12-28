@@ -95,10 +95,10 @@ while (have_posts()) :
                 </div>
             </header>
 
-            <?php if (!empty($changelog['content']) || has_excerpt()): ?>
+            <?php if (!empty($changelog['content']) || has_excerpt() || post_password_required()): ?>
                 <div class="changelog-description">
                     <?php
-                    if (has_excerpt()) {
+                    if (has_excerpt() && !post_password_required()) {
                         the_excerpt();
                     } else {
                         the_content();

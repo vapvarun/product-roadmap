@@ -24,6 +24,7 @@ class Roadmap_Changelog {
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'init', array( $this, 'register_post_meta' ) );
+		add_filter( 'rest_prepare_roadmap_changelog', array( $this, 'protect_rest_items' ), 10, 2 );
 		add_action( 'init', array( $this, 'register_taxonomies' ) );
 		add_action( 'init', array( $this, 'add_rewrite_rules' ), 25 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
@@ -235,6 +236,22 @@ class Roadmap_Changelog {
 		$args = apply_filters( 'roadmap_changelog_post_type_args', $args );
 
 		register_post_type( 'roadmap_changelog', $args );
+	}
+
+	/**
+	 * WordPress's own route holds back protected text but not meta, where the list of changes is.
+	 *
+	 * @param WP_REST_Response $response Response.
+	 * @param WP_Post          $post     Changelog entry.
+	 * @return WP_REST_Response
+	 */
+	public function protect_rest_items( $response, $post ) {
+		$data = $response->get_data();
+		if ( isset( $data['meta']['_changelog_items'] ) && Roadmap_Permissions::needs_password( $post ) ) {
+			$data['meta']['_changelog_items'] = array();
+			$response->set_data( $data );
+		}
+		return $response;
 	}
 
 	/**
@@ -818,6 +835,12 @@ class Roadmap_Changelog {
 		$items = get_post_meta( $post_id, '_changelog_items', true );
 		$types = self::get_change_types();
 
+		// The templates print the password form through the_content().
+		$protected = post_password_required( $post );
+		if ( $protected ) {
+			$items = array();
+		}
+
 		// Enhance items with type data
 		if ( is_array( $items ) ) {
 			foreach ( $items as &$item ) {
@@ -830,7 +853,7 @@ class Roadmap_Changelog {
 		return array(
 			'id'           => $post_id,
 			'title'        => $post->post_title,
-			'content'      => $post->post_content,
+			'content'      => $protected ? '' : $post->post_content,
 			'version'      => get_post_meta( $post_id, '_changelog_version', true ),
 			'release_date' => get_post_meta( $post_id, '_changelog_release_date', true ),
 			'release_type' => get_post_meta( $post_id, '_changelog_release_type', true ),

@@ -139,7 +139,11 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Settings menu tabs no longer show stray sparkle marks at their right edge.
 * Fix      - Settings dropdowns keep their text clear of the arrow.
 * Fix      - Icons sit centred in the Manage All Types, Add Item and Remove buttons.
-* Fix      - The unfilled part of the progress bar in the item window is visible in dark mode.
+* Fix      - The unfilled part of progress bars is visible in dark mode, on every view and in the item window.
+* Fix      - An item needs a title to be saved, and two quick clicks on Save add it once.
+* Fix      - Timeline view puts every item under the month it is due; items without a date come last.
+* Fix      - Dates on boards use the date format from the WordPress settings, and counts read 1 comment and 1 vote.
+* Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.

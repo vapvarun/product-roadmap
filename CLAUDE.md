@@ -26,6 +26,7 @@ the contract audit both pass. Treat the older ⚠️ warnings as historical.
 - REST API: `includes/class-roadmap-api.php` (namespace `roadmap/v1`)
 - CPTs/taxonomies: `includes/class-roadmap-cpt.php` (roadmap_item, roadmap_product, roadmap_changelog)
 - Voting: `includes/class-roadmap-voting.php` + AJAX `roadmap_vote` (+ `nopriv` guest path)
+- Reading rules: `Roadmap_Permissions::can_read_item()` (status and password) and `needs_password()`; any new reader of item or changelog text asks one of them
 - Notifications: `includes/class-roadmap-notifications.php` (fires `roadmap_status_changed`)
 - Settings/admin: `includes/class-roadmap-settings.php`, `class-roadmap-admin.php`
 - Frontend: `vue-app/` (Vue SPA) + `templates/`

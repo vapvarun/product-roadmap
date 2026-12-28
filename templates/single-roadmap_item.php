@@ -155,7 +155,7 @@ while (have_posts()) : the_post();
                 <!-- Completion Notes (for completed items) -->
                 <?php
                 $completion_notes = get_post_meta($item_id, '_roadmap_completion_notes', true);
-                if (!empty($completion_notes)):
+                if (!empty($completion_notes) && !post_password_required()):
                 ?>
                 <div class="roadmap-completion-notes">
                     <h3>
