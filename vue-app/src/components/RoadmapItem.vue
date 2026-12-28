@@ -305,7 +305,8 @@ const handleItemClick = (event) => {
   
   &-stats {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
   
   &-vote,
@@ -315,6 +316,7 @@ const handleItemClick = (event) => {
     gap: 4px;
     padding: 4px 8px;
     font-size: 13px;
+    white-space: nowrap;
     // Set, not inherited: themes paint bare buttons with their own colour.
     color: var(--rm-text);
     background: transparent;

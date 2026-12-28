@@ -6,7 +6,7 @@
     <div class="roadmap-timeline-header">
       <h2 class="roadmap-timeline-title">{{ i18n.roadmap_timeline || 'Product Roadmap Timeline' }}</h2>
       <div class="roadmap-timeline-filters">
-        <select v-model="currentView" class="roadmap-select">
+        <select v-model="currentView" class="roadmap-select" :aria-label="i18n.time_period || 'Time period'">
           <option value="current">{{ i18n.current_quarter || 'Current Quarter' }}</option>
           <option value="6months">{{ i18n.next_6_months || 'Next 6 Months' }}</option>
           <option value="year">{{ i18n.next_year || 'Next Year' }}</option>
@@ -38,6 +38,11 @@
               :key="item.id"
               class="roadmap-timeline-item"
               :class="`roadmap-status-${getStatusSlug(item)}`"
+              tabindex="0"
+              role="group"
+              :aria-label="item.title"
+              @keydown.enter.self="$emit('item-click', item)"
+              @keydown.space.self.prevent="$emit('item-click', item)"
               @click="$emit('item-click', item)"
             >
               <div class="roadmap-timeline-item-content">
@@ -55,6 +60,7 @@
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status" :class="`roadmap-status-${getStatusSlug(item)}`">{{ getStatusName(item) }}</span>
+                    <span v-if="isOverdue(item)" class="roadmap-timeline-overdue">{{ i18n.overdue || 'Overdue' }}</span>
                     <span v-if="item.progress" class="roadmap-timeline-progress">
                       <div class="roadmap-progress-bar">
                         <div class="roadmap-progress-fill" :style="{ width: item.progress + '%' }"></div>
@@ -121,6 +127,11 @@
               :key="item.id"
               class="roadmap-timeline-item"
               :class="`roadmap-status-${getStatusSlug(item)}`"
+              tabindex="0"
+              role="group"
+              :aria-label="item.title"
+              @keydown.enter.self="$emit('item-click', item)"
+              @keydown.space.self.prevent="$emit('item-click', item)"
               @click="$emit('item-click', item)"
             >
               <div class="roadmap-timeline-item-content">
@@ -138,6 +149,7 @@
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status" :class="`roadmap-status-${getStatusSlug(item)}`">{{ getStatusName(item) }}</span>
+                    <span v-if="isOverdue(item)" class="roadmap-timeline-overdue">{{ i18n.overdue || 'Overdue' }}</span>
                     <span v-if="item.categories && item.categories.length" class="roadmap-timeline-category">
                       {{ item.categories[0].name }}
                     </span>
@@ -201,6 +213,11 @@
               :key="item.id"
               class="roadmap-timeline-item"
               :class="`roadmap-status-${getStatusSlug(item)}`"
+              tabindex="0"
+              role="group"
+              :aria-label="item.title"
+              @keydown.enter.self="$emit('item-click', item)"
+              @keydown.space.self.prevent="$emit('item-click', item)"
               @click="$emit('item-click', item)"
             >
               <div class="roadmap-timeline-item-content">
@@ -218,6 +235,7 @@
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status" :class="`roadmap-status-${getStatusSlug(item)}`">{{ getStatusName(item) }}</span>
+                    <span v-if="isOverdue(item)" class="roadmap-timeline-overdue">{{ i18n.overdue || 'Overdue' }}</span>
                     <span v-if="item.categories && item.categories.length" class="roadmap-timeline-category">
                       {{ item.categories[0].name }}
                     </span>
@@ -265,6 +283,11 @@
               v-for="item in completedItems"
               :key="item.id"
               class="roadmap-timeline-item roadmap-status-completed"
+              tabindex="0"
+              role="group"
+              :aria-label="item.title"
+              @keydown.enter.self="$emit('item-click', item)"
+              @keydown.space.self.prevent="$emit('item-click', item)"
               @click="$emit('item-click', item)"
             >
               <div class="roadmap-timeline-item-content">
@@ -422,10 +445,13 @@ const monthLabel = (date) => {
   return months[date.getMonth()]
 }
 
-const addMonths = (date, count) => {
-  const d = new Date(date)
-  d.setMonth(d.getMonth() + count)
-  return d
+// First of the month: adding a month to the 31st would skip a short one.
+const addMonths = (date, count) => new Date(date.getFullYear(), date.getMonth() + count, 1)
+
+// "November 2026" for one month, "November - January 2027" for more.
+const periodLabel = (start, end) => {
+  const last = `${monthLabel(end)} ${end.getFullYear()}`
+  return start.getTime() === end.getTime() ? last : `${monthLabel(start)} - ${last}`
 }
 
 const currentPeriod = computed(() => {
@@ -433,8 +459,7 @@ const currentPeriod = computed(() => {
     return i18n.all_time || 'All Time'
   }
   const chunk = Math.max(1, Math.round(viewSpanMonths.value / 3))
-  const end = addMonths(now, chunk - 1)
-  return `${monthLabel(now)} - ${monthLabel(end)} ${end.getFullYear()}`
+  return periodLabel(addMonths(now, 0), addMonths(now, chunk - 1))
 })
 
 const nextPeriod = computed(() => {
@@ -442,9 +467,7 @@ const nextPeriod = computed(() => {
     return i18n.all_time || 'All Time'
   }
   const chunk = Math.max(1, Math.round(viewSpanMonths.value / 3))
-  const start = addMonths(now, chunk)
-  const end = addMonths(now, chunk * 2 - 1)
-  return `${monthLabel(start)} - ${monthLabel(end)} ${end.getFullYear()}`
+  return periodLabel(addMonths(now, chunk), addMonths(now, chunk * 2 - 1))
 })
 
 const futurePeriod = computed(() => {
@@ -456,14 +479,25 @@ const futurePeriod = computed(() => {
   return `${monthLabel(start)} ${start.getFullYear()} ${i18n.and_beyond || '& Beyond'}`
 })
 
+const completedStatuses = ['completed', 'released', 'done', 'shipped']
+
+const itemDate = (item) => item.target_date || item.start_date || item.end_date
+
+// Past its target or end date and not finished. A date counts as past once the day is over.
+const isOverdue = (item) => {
+  const due = item.target_date || item.end_date
+  return !!due && !completedStatuses.includes(item.status?.[0]?.slug) && new Date(`${due.slice(0, 10)}T23:59:59`) < now
+}
+
 // Filter items based on selected time period
 const getDateFilteredItems = () => {
   if (currentView.value === 'all') {
     return props.items
   }
 
-  const now = new Date()
-  let endDate = new Date()
+  // Every period starts at the beginning of this quarter, so its elapsed days count too.
+  const startDate = new Date(now.getFullYear(), Math.floor(now.getMonth() / 3) * 3, 1)
+  const endDate = new Date()
 
   switch (currentView.value) {
     case 'current':
@@ -479,11 +513,11 @@ const getDateFilteredItems = () => {
   }
 
   return props.items.filter(item => {
-    const itemDate = item.target_date || item.start_date || item.end_date
-    if (!itemDate) return true // Include items without dates
+    if (!itemDate(item)) return true // Include items without dates
 
-    const targetDate = new Date(itemDate)
-    return targetDate >= now && targetDate <= endDate
+    // An overdue item stays visible however long ago it was due.
+    const targetDate = new Date(itemDate(item))
+    return isOverdue(item) || (targetDate >= startDate && targetDate <= endDate)
   })
 }
 
@@ -520,7 +554,6 @@ const upcomingItems = computed(() => {
 
 const futureItems = computed(() => {
   const futureStatuses = ['idea', 'under-review', 'considering', 'backlog']
-  const completedStatuses = ['completed', 'released', 'done', 'shipped']
   const futureDate = new Date()
   futureDate.setMonth(futureDate.getMonth() + 3)
   const filteredItems = getDateFilteredItems()
@@ -536,13 +569,12 @@ const futureItems = computed(() => {
     // on the view was inflated.
     if (inProgressStatuses.includes(statusSlug)) return false
     if (upcomingStatuses.includes(statusSlug)) return false
-    return futureStatuses.includes(statusSlug) ||
+    return futureStatuses.includes(statusSlug) || isOverdue(item) ||
            (!item.start_date || (item.start_date && new Date(item.start_date) > futureDate))
   })
 })
 
 const completedItems = computed(() => {
-  const completedStatuses = ['completed', 'released', 'done', 'shipped']
   const filteredItems = getDateFilteredItems()
 
   return filteredItems.filter(item => {
@@ -784,6 +816,15 @@ const formatDate = (date) => {
         border-radius: 20px;
         background: var(--rm-status-tint);
         color: var(--rm-status);
+        font-weight: 500;
+      }
+
+      .roadmap-timeline-overdue {
+        font-size: 12px;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        background: var(--rm-cancelled-tint);
+        color: var(--rm-cancelled);
         font-weight: 500;
       }
 

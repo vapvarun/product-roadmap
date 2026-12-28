@@ -9,8 +9,8 @@
       <div class="roadmap-modal-body">
         <form @submit.prevent="handleSubmit">
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.title || 'Title' }}</label>
-            <input
+            <label class="roadmap-form-label" :for="`${titleId}-title`">{{ i18n.title || 'Title' }}</label>
+            <input :id="`${titleId}-title`"
               v-model="form.title"
               type="text"
               class="roadmap-form-control"
@@ -19,8 +19,8 @@
           </div>
 
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.description || 'Description' }}</label>
-            <textarea
+            <label class="roadmap-form-label" :for="`${titleId}-content`">{{ i18n.description || 'Description' }}</label>
+            <textarea :id="`${titleId}-content`"
               v-model="form.content"
               class="roadmap-form-control"
               rows="4"
@@ -29,8 +29,8 @@
           </div>
 
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.status || 'Status' }}</label>
-            <select v-model="form.status" class="roadmap-form-control">
+            <label class="roadmap-form-label" :for="`${titleId}-status`">{{ i18n.status || 'Status' }}</label>
+            <select :id="`${titleId}-status`" v-model="form.status" class="roadmap-form-control">
               <option 
                 v-for="status in statuses"
                 :key="status.id"
@@ -42,8 +42,8 @@
           </div>
           
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.categories || 'Categories' }}</label>
-            <div class="roadmap-checkbox-group">
+            <div class="roadmap-form-label" :id="`${titleId}-categories`">{{ i18n.categories || 'Categories' }}</div>
+            <div class="roadmap-checkbox-group" role="group" :aria-labelledby="`${titleId}-categories`">
               <label 
                 v-for="category in categories"
                 :key="category.id"
@@ -60,8 +60,8 @@
           </div>
           
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.priority || 'Priority' }}</label>
-            <select v-model="form.priority" class="roadmap-form-control">
+            <label class="roadmap-form-label" :for="`${titleId}-priority`">{{ i18n.priority || 'Priority' }}</label>
+            <select :id="`${titleId}-priority`" v-model="form.priority" class="roadmap-form-control">
               <option value="">{{ i18n.none || 'None' }}</option>
               <option value="low">{{ i18n.low || 'Low' }}</option>
               <option value="medium">{{ i18n.medium || 'Medium' }}</option>
@@ -71,9 +71,9 @@
           </div>
 
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.progress || 'Progress' }} (%)</label>
+            <label class="roadmap-form-label" :for="`${titleId}-progress`">{{ i18n.progress || 'Progress' }} (%)</label>
             <div class="roadmap-range-wrapper">
-              <input 
+              <input :id="`${titleId}-progress`" 
                 v-model="form.progress"
                 type="range"
                 min="0"
@@ -87,8 +87,8 @@
           </div>
           
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.target_date || 'Target Date' }}</label>
-            <input
+            <label class="roadmap-form-label" :for="`${titleId}-target_date`">{{ i18n.target_date || 'Target Date' }}</label>
+            <input :id="`${titleId}-target_date`"
               v-model="form.target_date"
               type="date"
               class="roadmap-form-control"
@@ -96,8 +96,8 @@
           </div>
 
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.external_link || 'External Link' }}</label>
-            <input 
+            <label class="roadmap-form-label" :for="`${titleId}-external_link`">{{ i18n.external_link || 'External Link' }}</label>
+            <input :id="`${titleId}-external_link`" 
               v-model="form.external_link"
               type="url"
               class="roadmap-form-control"
@@ -107,8 +107,8 @@
           
           <div v-if="isPro" class="roadmap-form-row">
             <div class="roadmap-form-group">
-              <label class="roadmap-form-label">{{ i18n.start_date || 'Start Date' }}</label>
-              <input
+              <label class="roadmap-form-label" :for="`${titleId}-start_date`">{{ i18n.start_date || 'Start Date' }}</label>
+              <input :id="`${titleId}-start_date`"
                 v-model="form.start_date"
                 type="date"
                 class="roadmap-form-control"
@@ -116,8 +116,8 @@
             </div>
 
             <div class="roadmap-form-group">
-              <label class="roadmap-form-label">{{ i18n.end_date || 'End Date' }}</label>
-              <input
+              <label class="roadmap-form-label" :for="`${titleId}-end_date`">{{ i18n.end_date || 'End Date' }}</label>
+              <input :id="`${titleId}-end_date`"
                 v-model="form.end_date"
                 type="date"
                 class="roadmap-form-control"
@@ -126,8 +126,8 @@
           </div>
 
           <div v-if="isPro" class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.effort_estimate || 'Effort Estimate' }}</label>
-            <select v-model="form.effort_estimate" class="roadmap-form-control">
+            <label class="roadmap-form-label" :for="`${titleId}-effort_estimate`">{{ i18n.effort_estimate || 'Effort Estimate' }}</label>
+            <select :id="`${titleId}-effort_estimate`" v-model="form.effort_estimate" class="roadmap-form-control">
               <option value="">{{ i18n.select_effort || '-- Select Effort --' }}</option>
               <option value="xs">{{ i18n.effort_xs || 'XS - Very Small (1-2 days)' }}</option>
               <option value="s">{{ i18n.effort_s || 'S - Small (3-5 days)' }}</option>
@@ -139,8 +139,8 @@
           </div>
 
           <div v-if="isPro" class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.github_issue_url || 'GitHub Issue URL' }}</label>
-            <input 
+            <label class="roadmap-form-label" :for="`${titleId}-github_issue`">{{ i18n.github_issue_url || 'GitHub Issue URL' }}</label>
+            <input :id="`${titleId}-github_issue`" 
               v-model="form.github_issue"
               type="url"
               class="roadmap-form-control"

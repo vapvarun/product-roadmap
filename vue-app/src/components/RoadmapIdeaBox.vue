@@ -227,7 +227,9 @@ const formatDate = (date) => {
   if (days === 0) return i18n.today || 'Today'
   if (days === 1) return i18n.yesterday || 'Yesterday'
   if (days < 7) return `${days} ${i18n.days_ago || 'days ago'}`
+  if (days < 14) return i18n.one_week_ago || '1 week ago'
   if (days < 30) return `${Math.floor(days / 7)} ${i18n.weeks_ago || 'weeks ago'}`
+  if (days < 60) return i18n.one_month_ago || '1 month ago'
   if (days < 365) return `${Math.floor(days / 30)} ${i18n.months_ago || 'months ago'}`
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }

@@ -6,6 +6,8 @@
         v-model:mode="currentMode"
         v-model:search="searchQuery"
         :can-manage="canManage"
+        :can-add="config.user?.can_add"
+        @add-item="openItemModal()"
         :can-suggest="canSuggest"
         :enable-suggestions="config.settings.enable_suggestions"
         :pro-features="config.pro_features"
@@ -165,7 +167,7 @@
         <div v-else-if="filteredItems.length === 0" class="roadmap-empty">
           <p>{{ config.i18n.no_items }}</p>
           <button
-            v-if="canEdit && currentMode === 'manage'"
+            v-if="config.user?.can_add && currentMode === 'manage'"
             @click="openItemModal()"
             class="roadmap-btn roadmap-btn-primary"
           >
@@ -544,6 +546,7 @@ const saveItem = async (itemData) => {
         body: JSON.stringify(dataToSave)
       })
       items.value.unshift(response)
+      totalItems.value++
       showNotification(props.config.i18n.item_added)
     }
     closeItemModal()

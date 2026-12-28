@@ -905,6 +905,8 @@ class Roadmap_Shortcode {
 			'can_comment' => $this->can_user_comment(),
 			'can_suggest' => $this->can_user_suggest(),
 			'can_edit'    => current_user_can( 'edit_posts' ),
+			// The API's own rule, so the Add button never leads to a refusal.
+			'can_add'     => Roadmap_API::get_instance()->can_create_item(),
 			'can_manage'  => current_user_can( 'manage_options' ),
 		);
 	}
@@ -1014,6 +1016,7 @@ class Roadmap_Shortcode {
 			'remove_vote'          => __( 'Remove Vote', 'product-roadmap' ),
 			'vote_for_this'        => __( 'Vote for This', 'product-roadmap' ),
 			'search_roadmap'       => __( 'Search roadmap...', 'product-roadmap' ),
+			'search_label'         => __( 'Search roadmap', 'product-roadmap' ),
 			'all_items'            => __( 'All Items', 'product-roadmap' ),
 			'other'                => __( 'Other', 'product-roadmap' ),
 			'unknown'              => __( 'Unknown', 'product-roadmap' ),
@@ -1063,6 +1066,8 @@ class Roadmap_Shortcode {
 			'later' => __( 'Later', 'product-roadmap' ),
 			'done' => __( 'Done', 'product-roadmap' ),
 			'past' => __( 'Past', 'product-roadmap' ),
+			'overdue' => __( 'Overdue', 'product-roadmap' ),
+			'time_period' => __( 'Time period', 'product-roadmap' ),
 			'and_beyond' => __( '& Beyond', 'product-roadmap' ),
 			'in_progress' => __( 'in progress', 'product-roadmap' ),
 			'completed' => __( 'completed', 'product-roadmap' ),
@@ -1116,8 +1121,12 @@ class Roadmap_Shortcode {
 			'today' => __( 'Today', 'product-roadmap' ),
 			'yesterday' => __( 'Yesterday', 'product-roadmap' ),
 			'days_ago' => __( 'days ago', 'product-roadmap' ),
+			'one_week_ago' => __( '1 week ago', 'product-roadmap' ),
+			'one_month_ago' => __( '1 month ago', 'product-roadmap' ),
 			'weeks_ago' => __( 'weeks ago', 'product-roadmap' ),
 			'months_ago' => __( 'months ago', 'product-roadmap' ),
+			'board_label' => __( 'Roadmap board', 'product-roadmap' ),
+			'group_by' => __( 'Group by', 'product-roadmap' ),
 			'group_by_status' => __( 'Group by Status', 'product-roadmap' ),
 			'group_by_category' => __( 'Group by Category', 'product-roadmap' ),
 			'group_by_priority' => __( 'Group by Priority', 'product-roadmap' ),

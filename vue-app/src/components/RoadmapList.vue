@@ -2,7 +2,7 @@
   <div class="roadmap-template-list roadmap-list">
     <div class="roadmap-list-header">
       <div class="roadmap-list-controls">
-        <select v-model="groupBy" class="roadmap-form-control">
+        <select v-model="groupBy" class="roadmap-form-control" :aria-label="i18n.group_by || 'Group by'">
           <option value="status">{{ i18n.group_by_status || 'Group by Status' }}</option>
           <option value="category">{{ i18n.group_by_category || 'Group by Category' }}</option>
           <option value="priority">{{ i18n.group_by_priority || 'Group by Priority' }}</option>
@@ -21,14 +21,14 @@
           class="roadmap-list-group-header"
           role="button"
           tabindex="0"
-          :aria-expanded="expandedGroups.includes(group.key) ? 'true' : 'false'"
+          :aria-expanded="isOpen(group.key) ? 'true' : 'false'"
           @click="toggleGroup(group.key)"
           @keydown.enter.self.prevent="toggleGroup(group.key)"
           @keydown.space.self.prevent="toggleGroup(group.key)"
         >
           <h3>
             <span class="roadmap-list-toggle">
-              {{ expandedGroups.includes(group.key) ? '▼' : '▶' }}
+              {{ isOpen(group.key) ? '▼' : '▶' }}
             </span>
             {{ group.name }}
             <span class="roadmap-list-count">({{ group.items.length }})</span>
@@ -37,7 +37,7 @@
         
         <Transition name="list">
           <div 
-            v-show="expandedGroups.includes(group.key)"
+            v-show="isOpen(group.key)"
             class="roadmap-list-items"
           >
             <div 
@@ -139,7 +139,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, inject } from 'vue'
+import { ref, computed, inject } from 'vue'
 
 const config = inject('$roadmapConfig', {})
 const i18n = config?.i18n || {}
@@ -181,7 +181,10 @@ const showComments = computed(() => config.settings?.enable_comments !== false)
 const groupBy = ref('status')
 // No local sort: items arrive in the board's sort (the owner's setting, or the
 // Sort filter), applied by the server across all items, not just this page.
-const expandedGroups = ref([])
+// Groups start open. Items load after this component mounts, so remember what the
+// visitor closed instead of a list of open groups made too early.
+const collapsedGroups = ref([])
+const isOpen = (groupKey) => !collapsedGroups.value.includes(groupKey)
 
 const groupedItems = computed(() => {
   if (groupBy.value === 'none') {
@@ -225,11 +228,10 @@ const groupedItems = computed(() => {
   })
   
   return Object.values(groups).sort((a, b) => {
-    // Custom ordering for status groups
+    // Same status order as the board
     if (groupBy.value === 'status') {
-      const statusOrder = ['in-progress', 'planned', 'completed', 'cancelled', 'other']
-      const aIndex = statusOrder.indexOf(a.key)
-      const bIndex = statusOrder.indexOf(b.key)
+      const aIndex = props.statuses.findIndex(status => status.slug === a.key)
+      const bIndex = props.statuses.findIndex(status => status.slug === b.key)
       if (aIndex !== -1 && bIndex !== -1) {
         return aIndex - bIndex
       }
@@ -239,11 +241,11 @@ const groupedItems = computed(() => {
 })
 
 const toggleGroup = (groupKey) => {
-  const index = expandedGroups.value.indexOf(groupKey)
+  const index = collapsedGroups.value.indexOf(groupKey)
   if (index > -1) {
-    expandedGroups.value.splice(index, 1)
+    collapsedGroups.value.splice(index, 1)
   } else {
-    expandedGroups.value.push(groupKey)
+    collapsedGroups.value.push(groupKey)
   }
 }
 
@@ -254,11 +256,6 @@ const formatDate = (date) => {
     year: 'numeric' 
   }) : ''
 }
-
-onMounted(() => {
-  // Expand all groups by default
-  expandedGroups.value = groupedItems.value.map(group => group.key)
-})
 </script>
 
 <style lang="scss" scoped>

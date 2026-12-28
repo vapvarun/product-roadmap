@@ -10,8 +10,8 @@
         <h4>{{ item.title }}</h4>
         <form @submit.prevent="handleSubmit">
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.your_comment || 'Your Comment' }}</label>
-            <textarea
+            <label class="roadmap-form-label" :for="`${titleId}-comment`">{{ i18n.your_comment || 'Your Comment' }}</label>
+            <textarea :id="`${titleId}-comment`"
               v-model="comment"
               class="roadmap-form-control"
               rows="4"
