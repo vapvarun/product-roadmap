@@ -110,6 +110,8 @@ class Roadmap_Setup_Wizard {
      * notices print, so late-added notices are caught too.
      */
     public function suppress_admin_notices() {
+        // Once setup is done the page has no menu entry, so WordPress finds no title for it.
+        $GLOBALS['title'] = __( 'Setup Wizard', 'product-roadmap' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
         add_action( 'in_admin_header', array( $this, 'remove_admin_notices' ), 1000 );
     }
 
@@ -471,7 +473,7 @@ class Roadmap_Setup_Wizard {
                 <p><?php esc_html_e('Add this shortcode to any page or post to display your roadmap:', 'product-roadmap'); ?></p>
                 <div class="shortcode-wrapper" style="display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px; border: 1px solid #ddd;">
                     <code class="shortcode-text" style="font-size: 18px; font-family: monospace; flex: 1;">[roadmap product="main"]</code>
-                    <button type="button" class="button button-primary copy-shortcode"
+                    <button type="button" class="button button-small copy-shortcode"
                             data-shortcode='[roadmap product="main"]'
                             title="<?php esc_attr_e('Copy to clipboard', 'product-roadmap'); ?>">
                         <span class="dashicons dashicons-clipboard"></span>
@@ -507,7 +509,7 @@ class Roadmap_Setup_Wizard {
             </a>
             <?php if ($was_completed): ?>
                 <p style="margin-top: 20px; color: #666;">
-                    <?php esc_html_e('You can access this setup wizard anytime from the Roadmap menu.', 'product-roadmap'); ?>
+                    <?php esc_html_e('You can change these choices anytime under Roadmap > Settings.', 'product-roadmap'); ?>
                 </p>
             <?php endif; ?>
         </div>

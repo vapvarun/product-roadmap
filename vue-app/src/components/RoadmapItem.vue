@@ -293,6 +293,8 @@ const handleItemClick = (event) => {
   
   &-footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
     padding-top: 12px;
@@ -377,8 +379,10 @@ const handleItemClick = (event) => {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
     font-size: 13px;
     color: var(--rm-muted);
+    overflow-wrap: anywhere;
   }
   
   &-progress {

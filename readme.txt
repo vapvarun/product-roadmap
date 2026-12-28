@@ -149,6 +149,9 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - The steps of the setup wizard no longer run off the screen on phones.
 * Fix      - Add Item on a board starts at your Default Status instead of always Planned. With Pro, a product's own Default Status comes first.
 * Fix      - Settings saved shows only after saving.
+* Fix      - The REST API and AI actions refuse a date that does not exist, such as 2027-02-30.
+* Fix      - The setup wizard keeps its page title after setup is complete, and its Copy button is readable.
+* Fix      - The assigned person's name stays inside the card on narrow board columns.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.

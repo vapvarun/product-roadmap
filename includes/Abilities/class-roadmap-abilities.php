@@ -307,6 +307,11 @@ class Roadmap_Abilities {
 			}
 		}
 
+		$valid = Roadmap_API::validate_date( $input['release_date'] ?? '', null, 'release_date' );
+		if ( is_wp_error( $valid ) ) {
+			return $valid;
+		}
+
 		$params = array_intersect_key( $input, array_flip( array( 'title', 'content' ) ) );
 		foreach ( array( 'version', 'release_date', 'release_type', 'items' ) as $key ) {
 			if ( isset( $input[ $key ] ) ) {

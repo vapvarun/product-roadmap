@@ -255,6 +255,10 @@ $report( 'run-setup keeps what the owner set', array() === $answer['data']['chan
 // Items.
 $answer = $run( 'create-item', array( 'title' => 'Ability item', 'content' => 'Text', 'status' => 'no-such-status' ) );
 $report( 'an unknown status: 400, and no new status', 400 === $answer['code'] && ! term_exists( 'no-such-status', 'roadmap_status' ), $answer );
+$answer = $run( 'create-item', array( 'title' => 'Ability item', 'content' => 'Text', 'target_date' => '2027-02-30' ) );
+$report( 'an item with a day that does not exist: 400', 400 === $answer['code'], $answer );
+$answer = $run( 'create-changelog', array( 'title' => 'Ability entry', 'release_date' => '2027-13-45', 'dry_run' => true ) );
+$report( 'a changelog entry with a day that does not exist: 400', 400 === $answer['code'], $answer );
 $answer = $run( 'create-item', array( 'title' => 'Ability item', 'content' => 'Text', 'dry_run' => true ) );
 $report( 'create-item, dry run', 200 === $answer['code'] && null === $answer['data']['item'], $answer );
 $item  = $run( 'create-item', array( 'title' => 'Ability item', 'content' => 'Text', 'priority' => 'high', 'progress' => 10, 'target_date' => '2027-02-01' ) );

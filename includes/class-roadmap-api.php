@@ -150,6 +150,11 @@ class Roadmap_API {
 			)
 		);
 
+		$date = array(
+			'validate_callback' => array( __CLASS__, 'validate_date' ),
+			'sanitize_callback' => 'sanitize_text_field',
+		);
+
 		// Frontend management endpoints
 		register_rest_route(
 			$this->namespace,
@@ -181,9 +186,9 @@ class Roadmap_API {
 						'priority'    => array(
 							'sanitize_callback' => 'sanitize_text_field',
 						),
-						'target_date' => array(
-							'sanitize_callback' => 'sanitize_text_field',
-						),
+						'target_date' => $date,
+						'start_date'  => $date,
+						'end_date'    => $date,
 					),
 				),
 				array(
@@ -222,9 +227,9 @@ class Roadmap_API {
 						'default'           => 'medium',
 						'sanitize_callback' => 'sanitize_text_field',
 					),
-					'target_date' => array(
-						'sanitize_callback' => 'sanitize_text_field',
-					),
+					'target_date' => $date,
+					'start_date'  => $date,
+					'end_date'    => $date,
 					// One product slug. Declared so an array of products is
 					// rejected instead of reaching wp_set_object_terms() unsanitized.
 					'product'     => array(
@@ -342,6 +347,22 @@ class Roadmap_API {
 				)
 			);
 		};
+	}
+
+	/**
+	 * A day that exists, as YYYY-MM-DD. Empty clears the date.
+	 *
+	 * @param mixed           $value   Date.
+	 * @param WP_REST_Request $request Request.
+	 * @param string          $param   Field name.
+	 * @return true|WP_Error
+	 */
+	public static function validate_date( $value, $request, $param ) {
+		if ( '' === $value || ( is_string( $value ) && preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) ) {
+			return true;
+		}
+		/* translators: %s: field name */
+		return new WP_Error( 'rest_invalid_param', sprintf( __( '%s is not a valid date. Use YYYY-MM-DD.', 'product-roadmap' ), $param ), array( 'status' => 400 ) );
 	}
 
 	/**
