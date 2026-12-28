@@ -125,8 +125,16 @@ Multiple product roadmaps are available in the Pro version. Free version support
 Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
 
 * Improve  - The comments API returns up to 100 comments per request, with page and per_page arguments and totals in the X-WP-Total headers.
+* Improve  - Statuses are listed in workflow order, from Under Review to Completed, on boards, filters, settings and reports.
 * Fix      - Roadmap items and changelog entries that are not published stay out of comments, votes and the public API for people who cannot edit them.
 * Fix      - Boards load, and roadmap, product and changelog links open, on sites that use Plain permalinks.
+* Fix      - Timeline view keeps overdue items and the elapsed days of the current quarter, and marks overdue items.
+* Fix      - List view groups are open when the board loads.
+* Fix      - Timeline cards and the board columns can be reached and used with the keyboard.
+* Fix      - Manage mode offers the Add button in the board header at all times.
+* Fix      - Every field in the suggestion, item and comment dialogs has a label that screen readers announce.
+* Fix      - Five board columns fit a full-width page; narrower boards show a fade while more columns wait to the side.
+* Fix      - Timeline periods name a single month once, and idea dates read 1 week ago and 1 month ago.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
