@@ -1579,6 +1579,7 @@ class Roadmap_Settings {
 													class="changelog-type-color"
 													value="<?php echo esc_attr( $color ); ?>"
 													data-term-id="<?php echo esc_attr( (string) $type->term_id ); ?>"
+													aria-label="<?php /* translators: %s: changelog type, e.g. Fix. */ echo esc_attr( sprintf( __( '%s: text color', 'product-roadmap' ), $type->name ) ); ?>"
 													data-field="color">
 										</td>
 										<td>
@@ -1586,6 +1587,7 @@ class Roadmap_Settings {
 													class="changelog-type-background"
 													value="<?php echo esc_attr( $background ); ?>"
 													data-term-id="<?php echo esc_attr( (string) $type->term_id ); ?>"
+													aria-label="<?php /* translators: %s: changelog type, e.g. Fix. */ echo esc_attr( sprintf( __( '%s: background color', 'product-roadmap' ), $type->name ) ); ?>"
 													data-field="background">
 										</td>
 										<td>

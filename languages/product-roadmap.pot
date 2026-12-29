@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T01:44:09+00:00\n"
+"POT-Creation-Date: 2026-12-29T01:59:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-roadmap\n"
@@ -874,7 +874,7 @@ msgid "Type"
 msgstr ""
 
 #: includes/class-roadmap-changelog.php:573
-#: includes/class-roadmap-settings.php:1634
+#: includes/class-roadmap-settings.php:1636
 #: includes/class-roadmap-shortcode.php:993
 msgid "Description"
 msgstr ""
@@ -2132,73 +2132,85 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1593
+#. translators: %s: changelog type, e.g. Fix.
+#: includes/class-roadmap-settings.php:1582
+#, php-format
+msgid "%s: text color"
+msgstr ""
+
+#. translators: %s: changelog type, e.g. Fix.
+#: includes/class-roadmap-settings.php:1590
+#, php-format
+msgid "%s: background color"
+msgstr ""
+
+#: includes/class-roadmap-settings.php:1595
 #: includes/class-roadmap-shortcode.php:1013
 msgid "Edit"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1602
+#: includes/class-roadmap-settings.php:1604
 msgid "No changelog types found. They will be created automatically when you add your first changelog."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1608
+#: includes/class-roadmap-settings.php:1610
 msgid "Manage All Types"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1617
+#: includes/class-roadmap-settings.php:1619
 msgid "How to Use Changelogs"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1620
+#: includes/class-roadmap-settings.php:1622
 msgid "To display your changelog on your site, use this shortcode:"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1625
+#: includes/class-roadmap-settings.php:1627
 #: includes/class-roadmap-setup-wizard.php:483
 msgid "Copy"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1629
+#: includes/class-roadmap-settings.php:1631
 msgid "Shortcode Options"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1633
+#: includes/class-roadmap-settings.php:1635
 msgid "Attribute"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1635
+#: includes/class-roadmap-settings.php:1637
 msgid "Example"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1641
+#: includes/class-roadmap-settings.php:1643
 msgid "Number of changelog entries to show"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1646
+#: includes/class-roadmap-settings.php:1648
 msgid "Filter by product slug (Pro)"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1651
+#: includes/class-roadmap-settings.php:1653
 msgid "Make versions expandable"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1724
+#: includes/class-roadmap-settings.php:1726
 msgid "Roadmap Submissions:"
 msgstr ""
 
 #. translators: %s: Number of pending submissions
-#: includes/class-roadmap-settings.php:1729
+#: includes/class-roadmap-settings.php:1731
 #, php-format
 msgid "You have %s pending submission awaiting review."
 msgid_plural "You have %s pending submissions awaiting review."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-roadmap-settings.php:1740
+#: includes/class-roadmap-settings.php:1742
 msgid "Review Now"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1767
+#: includes/class-roadmap-settings.php:1769
 msgid "You are not allowed to do that."
 msgstr ""
 

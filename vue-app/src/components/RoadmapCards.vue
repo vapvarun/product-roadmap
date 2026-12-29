@@ -386,7 +386,7 @@ const columns = ref('auto')
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--roadmap-accent);
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
     display: flex;
     align-items: center;

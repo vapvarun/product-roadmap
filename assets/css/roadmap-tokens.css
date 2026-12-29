@@ -30,6 +30,8 @@
 	--rm-accent-text-mix: 85%;
 	--rm-accent-text-l-min: 0;
 	--rm-accent-text-l-max: 0.5;
+	--rm-accent-fill-mix: 100%;
+	--rm-accent-fill-l-max: 1;
 
 	/* Shape. Follow Reign's Global Border Radius / Form Radius when Reign is
 	   active (it declares them on :root); plain values elsewhere. */
@@ -86,6 +88,8 @@ body.reign-ld-dark-theme,
 	--rm-accent-text-mix: 100%;
 	--rm-accent-text-l-min: 0.8;
 	--rm-accent-text-l-max: 1;
+	--rm-accent-fill-mix: 65%;
+	--rm-accent-fill-l-max: 0.5;
 
 	--rm-app-bg: #23282d;
 	--rm-surface: #30373e;
@@ -130,9 +134,12 @@ body.wb-reign-theme {
 .roadmap-changelog-wrapper,
 .roadmap-changelog-archive-wrapper,
 .roadmap-fw {
-	--roadmap-accent-hover: color-mix(in srgb, var(--roadmap-accent) 85%, #000);
+	/* Accent BACKGROUND under text (buttons, active filters): the accent itself, and in dark mode a deeper
+	   shade of it, so the text on it is white. */
+	--roadmap-accent-fill: color-mix(in srgb, var(--roadmap-accent) var(--rm-accent-fill-mix), #000);
+	--roadmap-accent-hover: color-mix(in srgb, var(--roadmap-accent-fill) 85%, #000);
 	--roadmap-accent-tint: color-mix(in srgb, var(--roadmap-accent) var(--rm-accent-tint-mix), var(--rm-accent-tint-base));
-	/* Text/icons ON an accent background. */
+	/* Text/icons ON --roadmap-accent-fill. */
 	--roadmap-accent-contrast: #fff;
 	/* Accent-coloured TEXT on a surface or tint. */
 	--roadmap-accent-text: color-mix(in srgb, var(--roadmap-accent) var(--rm-accent-text-mix), #000);
@@ -148,7 +155,8 @@ body.wb-reign-theme {
 		/* Black on light accents, white on dark ones. The switch sits near where
 		   black and white give equal contrast (OKLCH lightness ~0.6), so each
 		   accent gets whichever reads better. */
-		--roadmap-accent-contrast: oklch(from var(--roadmap-accent) clamp(0, (0.6 - l) * 1000, 1) 0 0);
+		--roadmap-accent-fill: oklch(from var(--roadmap-accent) min(l, var(--rm-accent-fill-l-max)) c h);
+		--roadmap-accent-contrast: oklch(from var(--roadmap-accent-fill) clamp(0, (0.6 - l) * 1000, 1) 0 0);
 		/* Keep the hue; clamp lightness so it reads on the current mode's surfaces. */
 		--roadmap-accent-text: oklch(from var(--roadmap-accent) clamp(var(--rm-accent-text-l-min), l, var(--rm-accent-text-l-max)) c h);
 	}

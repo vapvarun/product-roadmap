@@ -273,7 +273,7 @@ const formatDate = (item) => {
   }
 
   &.active {
-    background: var(--roadmap-accent);
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
   }
 }
@@ -304,9 +304,9 @@ const formatDate = (item) => {
 
   &.roadmap-ideabox-item-voted {
     .roadmap-ideabox-vote-btn {
-      background: var(--roadmap-accent);
+      background: var(--roadmap-accent-fill);
       color: var(--roadmap-accent-contrast);
-      border-color: var(--roadmap-accent);
+      border-color: var(--roadmap-accent-fill);
       padding: 0;
     }
   }

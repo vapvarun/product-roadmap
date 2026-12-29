@@ -205,7 +205,7 @@ class Roadmap_Notifications {
                 __('You are receiving this because you voted on or commented on this item. Unsubscribe: %s', 'product-roadmap'),
                 $this->get_unsubscribe_url((int) $uid)
             );
-            wp_mail($user_email, $subject, $body);
+            wp_mail($user_email, wp_specialchars_decode($subject, ENT_QUOTES), wp_specialchars_decode($body, ENT_QUOTES));
         }
     }
 
@@ -399,12 +399,12 @@ class Roadmap_Notifications {
 
         $headers = [
             'Content-Type: text/plain; charset=UTF-8',
-            'From: ' . get_bloginfo('name') . ' <' . get_option('admin_email') . '>',
+            'From: ' . wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES) . ' <' . get_option('admin_email') . '>',
         ];
 
         // Send to all recipients
         foreach ($emails as $to) {
-            wp_mail($to, $subject, $message, $headers);
+            wp_mail($to, wp_specialchars_decode($subject, ENT_QUOTES), wp_specialchars_decode($message, ENT_QUOTES), $headers);
         }
     }
 }

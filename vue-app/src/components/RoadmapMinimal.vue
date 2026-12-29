@@ -352,9 +352,9 @@ const getPriorityIcon = (priority) => {
 
   &.active,
   &.active:hover {
-    background: var(--roadmap-accent);
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
-    border-color: var(--roadmap-accent);
+    border-color: var(--roadmap-accent-fill);
   }
 }
 

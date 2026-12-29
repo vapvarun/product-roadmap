@@ -560,7 +560,7 @@ const getStatusName = (item) => {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 2rem;
-  background: linear-gradient(135deg, var(--roadmap-accent) 0%, var(--roadmap-accent-hover) 100%);
+  background: linear-gradient(135deg, var(--roadmap-accent-fill) 0%, var(--roadmap-accent-hover) 100%);
   color: var(--roadmap-accent-contrast);
 
   .roadmap-timeline-title {
@@ -586,7 +586,7 @@ const getStatusName = (item) => {
     cursor: pointer;
 
     option {
-      background: var(--roadmap-accent);
+      background: var(--roadmap-accent-fill);
       color: var(--roadmap-accent-contrast);
     }
   }

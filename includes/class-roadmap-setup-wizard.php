@@ -162,7 +162,7 @@ class Roadmap_Setup_Wizard {
                     color: #fff;
                 }
                 .roadmap-setup-steps li.completed {
-                    background: #00a32a;
+                    background: #007017;
                     color: #fff;
                 }
                 .roadmap-setup-content {
@@ -457,7 +457,7 @@ class Roadmap_Setup_Wizard {
         
         <?php if ($roadmap_page_id): ?>
             <div style="background: #d4f4dd; border: 1px solid #00a32a; padding: 20px; margin: 20px 0; text-align: center;">
-                <h3 style="margin-top: 0; color: #00a32a;"><?php esc_html_e('Your Roadmap Page is Ready!', 'product-roadmap'); ?></h3>
+                <h3 style="margin-top: 0; color: #007017;"><?php esc_html_e('Your Roadmap Page is Ready!', 'product-roadmap'); ?></h3>
                 <p><?php esc_html_e('This page shows your roadmap to visitors:', 'product-roadmap'); ?></p>
                 <p>
                     <a href="<?php echo esc_url(get_permalink($roadmap_page_id)); ?>" class="button button-primary button-hero" target="_blank">

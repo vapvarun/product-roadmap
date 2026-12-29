@@ -157,6 +157,8 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - The setup wizard does not advertise Pro when Pro is active, and asks for a new page only when no page shows the roadmap.
 * Fix      - Button text on the Products cards is no longer cut off, light grey text is easier to read, and changelog and wizard fields have names for screen readers.
 * Fix      - The setup wizard keeps its page title after setup is complete, and its Copy button is readable.
+* Fix      - Dark mode: buttons and active filters have white text on a deeper shade of your color.
+* Fix      - Emails show "&" in titles and in the site name as typed.
 * Fix      - The assigned person's name stays inside the card on narrow board columns.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
