@@ -59,6 +59,38 @@ $codes  = $call( 'PUT', "/items/$id", array( 'content' => 'Use &lt;b&gt; here' )
 $report( 'typed codes for a tag are not lost by saving', 'Use &lt;b&gt; here' === $codes, $codes );
 $report( 'the comment count is a number', 1 === $edited['comment_count'], $edited['comment_count'] );
 
+// Text made in the WordPress editor keeps its formatting when a board or an app sends it back.
+$html = '<!-- wp:paragraph {"placeholder":"a\u0022b"} --><p>Hello <strong>crew</strong>, see the <a href="https://example.test/map">map</a>.</p><!-- /wp:paragraph -->';
+wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => $html ) ) );
+$call( 'PUT', "/items/$id", array( 'content' => $html ) );
+$report( 'formatted text sent back is stored the same', $html === get_post( $id )->post_content, get_post( $id )->post_content );
+$call( 'PUT', "/items/$id", array( 'content' => str_replace( 'Hello', 'Hi<script>x()</script><img src=x onerror=y()>', $html ) ) );
+$kept = get_post( $id )->post_content;
+$report( 'changed formatted text keeps its link and loses scripts', str_contains( $kept, '<a href="https://example.test/map">' ) && str_contains( $kept, 'Hi' ) && ! preg_match( '/<script|onerror/', $kept ), $kept );
+wp_update_post( array( 'ID' => $id, 'post_content' => 'Plain' ) );
+$call( 'PUT', "/items/$id", array( 'content' => 'Plain <b>text</b>' ) );
+$report( 'plain text stays plain', 'Plain text' === get_post( $id )->post_content, get_post( $id )->post_content );
+
+foreach ( array( 'spaces' => "  \n ", 'a tag' => '<b></b>' ) as $label => $comment ) {
+	$got = $call( 'POST', '/comment', array( 'item_id' => $id, 'content' => $comment ) );
+	$report( "a comment of only $label: 400, nothing stored", 400 === $got->get_status() && 1 === (int) get_comments( array( 'post_id' => $id, 'count' => true ) ), $got->get_data() );
+}
+
+// The numbers on the status buttons cover the whole board, not one page.
+$board = wp_insert_term( 'Count check', 'roadmap_product' )['term_id'];
+$made  = array();
+foreach ( array( 'completed', 'completed', 'completed', 'planned', 'draft' ) as $slug ) {
+	$made[] = $one = wp_insert_post( array( 'post_type' => 'roadmap_item', 'post_status' => 'draft' === $slug ? 'draft' : 'publish', 'post_title' => "Count $slug" ) );
+	wp_set_object_terms( $one, $board, 'roadmap_product' );
+	wp_set_object_terms( $one, 'draft' === $slug ? 'completed' : $slug, 'roadmap_status' );
+}
+$got = $call( 'GET', '/items', array( 'product' => 'count-check', 'per_page' => 1, 'status_counts' => 1 ) )->get_data();
+$report( 'status numbers cover all pages and leave drafts out', 4 === $got['total'] && array( 'completed' => 3, 'planned' => 1 ) == array_filter( $got['status_counts'] ?? array() ), $got['status_counts'] ?? null ); // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- any order.
+$got = $call( 'GET', '/items', array( 'product' => 'count-check', 'search' => 'planned', 'status_counts' => 1 ) )->get_data();
+$report( 'and follow the search', array( 'planned' => 1 ) === array_filter( $got['status_counts'] ?? array() ), $got['status_counts'] ?? null );
+array_map( static fn( $one ) => wp_delete_post( $one, true ), $made );
+wp_delete_term( $board, 'roadmap_product' );
+
 foreach ( get_posts( array( 'post_type' => 'roadmap_item', 'post_status' => 'any', 'numberposts' => 50, 'fields' => 'ids', 'post__not_in' => array( $id ), 'date_query' => array( array( 'after' => '1 minute ago' ) ) ) ) as $extra ) {
 	if ( ! preg_match( '/[^\p{Z}\p{C}]/u', get_post( $extra )->post_title ) ) {
 		wp_delete_post( $extra, true );

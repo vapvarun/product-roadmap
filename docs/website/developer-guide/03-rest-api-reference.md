@@ -19,6 +19,7 @@ GET /items
 | `category` | string | Optional category slug filter. |
 | `search` | string | Free-text search across title and content. |
 | `sort` | string | One of `votes`, `recent`, `comments`, `priority`, `title`. |
+| `status_counts` | boolean | Adds `status_counts` to the answer: the number of matching items per status, over all pages. |
 | `page` | integer | Default `1`. |
 | `per_page` | integer | Default `100`. Capped by the `roadmap_max_per_page` filter (default ceiling: 200) - this route is public, so page size can't be raised without limit by the caller. |
 
@@ -53,6 +54,8 @@ PUT /items/{id}
 ```
 
 Permission is checked against that specific post (via `Roadmap_Permissions::can_edit_item()`), not a blanket `edit_posts` capability - this is what lets a member edit their own submitted item without being able to edit anyone else's.
+
+`content` is saved as plain text. An item that already has formatting from the WordPress editor keeps it, with the HTML that WordPress allows in posts. Leave `content` out to keep the text as it is.
 
 ### Delete an item
 

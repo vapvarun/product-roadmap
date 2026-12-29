@@ -201,10 +201,13 @@ const form = reactive({
   github_issue: ''
 })
 
+// The description as the box first showed it.
+let shownContent = ''
+
 watch(() => props.item, (newItem) => {
   if (newItem) {
     form.title = newItem.title || ''
-    form.content = newItem.content_text ?? newItem.content ?? ''
+    form.content = shownContent = newItem.content_text ?? newItem.content ?? ''
     form.status = newItem.status?.[0]?.slug || defaultStatus()
     form.categories = newItem.categories?.map(cat => cat.id) || []
     form.priority = newItem.priority || ''
@@ -236,6 +239,8 @@ const handleSubmit = () => {
   const data = { ...form }
   if (props.item?.id) {
     data.id = props.item.id
+    // Not touched, not sent: saving must not rewrite text made in the WordPress editor.
+    if (data.content === shownContent) delete data.content
   }
   emit('save', data)
 }

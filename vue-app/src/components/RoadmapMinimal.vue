@@ -16,6 +16,7 @@
     </div>
 
     <div class="roadmap-minimal-timeline">
+      <p v-if="!loading && !filteredGroups.length" class="roadmap-empty">{{ i18n.no_items || 'No roadmap items found' }}</p>
       <div 
         v-for="group in filteredGroups" 
         :key="group.key"
@@ -166,19 +167,31 @@ const props = defineProps({
   showComments: {
     type: Boolean,
     default: true
+  },
+  // Nothing to say about an empty list yet.
+  loading: Boolean,
+  // { total, statuses } from the server when the board has more items than are loaded.
+  counts: {
+    type: Object,
+    default: null
   }
 })
 
 defineEmits(['item-click', 'update-item', 'edit-item', 'delete-item'])
 
-const activeFilter = ref('all')
+const activeFilter = defineModel('filter', { default: 'all' })
 const showCompleted = ref(true)
 
 const filters = computed(() => {
-  const all = { key: 'all', name: i18n.all || 'All', count: props.items.length }
+  const all = { key: 'all', name: i18n.all || 'All', count: totalItems.value }
   const byStatus = {}
 
-  props.items.forEach(item => {
+  if (props.counts) {
+    props.statuses.forEach(({ slug, name }) => {
+      const count = props.counts.statuses[slug]
+      if (count) byStatus[slug] = { key: slug, name, count }
+    })
+  } else props.items.forEach(item => {
     const statusSlug = getStatusSlug(item)
     if (!byStatus[statusSlug]) {
       byStatus[statusSlug] = {
@@ -275,19 +288,12 @@ const filteredGroups = computed(() => {
   return Object.values(groups).filter(group => group.items.length > 0)
 })
 
-const totalItems = computed(() => props.items.length)
-const inProgressItems = computed(() => {
-  return props.items.filter(item => {
-    const statusSlug = getStatusSlug(item)
-    return ['in-progress', 'development', 'testing'].includes(statusSlug)
-  }).length
-})
-const completedItems = computed(() => {
-  return props.items.filter(item => {
-    const statusSlug = getStatusSlug(item)
-    return ['completed', 'released'].includes(statusSlug)
-  }).length
-})
+const countOf = (slugs) => props.counts
+  ? slugs.reduce((sum, slug) => sum + (props.counts.statuses[slug] || 0), 0)
+  : props.items.filter(item => slugs.includes(getStatusSlug(item))).length
+const totalItems = computed(() => props.counts ? props.counts.total : props.items.length)
+const inProgressItems = computed(() => countOf(['in-progress', 'development', 'testing']))
+const completedItems = computed(() => countOf(['completed', 'released']))
 
 const getStatusSlug = (item) => {
   return item.status?.[0]?.slug || 'unknown'

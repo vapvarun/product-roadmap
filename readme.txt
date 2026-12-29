@@ -152,6 +152,11 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - An item whose stored date cannot be read shows on the timeline without a date and can be saved again.
 * Fix      - The site totals leave out votes that were taken back and comments that are not approved.
 * Fix      - The REST API and AI actions refuse a date that does not exist, such as 2027-02-30.
+* Fix      - Saving an item on a board keeps the bold text, links and images made in the WordPress editor.
+* Fix      - The Edit window on a board shows a description as it was typed, without codes such as &lt;.
+* Fix      - The status buttons and totals of the default view count the whole board and find every item, on boards with more than one page.
+* Fix      - The default and list views say so when a search or filter finds nothing.
+* Fix      - The REST API refuses a comment without text.
 * Fix      - The default view puts every item under the quarter it is due and finished items under Done; its status buttons follow workflow order and work with the keyboard.
 * Fix      - The product name from the setup wizard shows on the board and under Products. A product you renamed yourself keeps its name.
 * Fix      - The setup wizard does not advertise Pro when Pro is active, and asks for a new page only when no page shows the roadmap.

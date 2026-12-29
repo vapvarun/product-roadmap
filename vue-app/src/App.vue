@@ -42,7 +42,7 @@
         <!-- Error State -->
         <div v-else-if="error" class="roadmap-error">
           <p>{{ error }}</p>
-          <button @click="fetchItems" class="roadmap-btn roadmap-btn-primary">
+          <button @click="fetchItems()" class="roadmap-btn roadmap-btn-primary">
             {{ config.i18n.retry || 'Retry' }}
           </button>
         </div>
@@ -57,6 +57,10 @@
           :pro-features="config.pro_features"
           :show-votes="config.settings.enable_voting !== false"
           :show-comments="config.settings.enable_comments !== false"
+          :loading="loading || Boolean(error)"
+          :counts="statusCounts"
+          :filter="activeFilter"
+          @update:filter="chooseStatus"
           @update-item="updateItem"
           @delete-item="deleteItem"
           @vote="submitVote"
@@ -133,6 +137,7 @@
           v-else-if="viewMode === 'ideabox' && config.is_pro"
           v-model:sort="selectedSort"
           :items="filteredItems"
+          :filtered="Boolean(searchQuery || selectedStatus || selectedCategory)"
           :statuses="statuses"
           :categories="categories"
           :mode="currentMode"
@@ -155,6 +160,10 @@
           :pro-features="config.pro_features"
           :show-votes="config.settings.enable_voting !== false"
           :show-comments="config.settings.enable_comments !== false"
+          :loading="loading || Boolean(error)"
+          :counts="statusCounts"
+          :filter="activeFilter"
+          @update:filter="chooseStatus"
           @update-item="updateItem"
           @delete-item="deleteItem"
           @vote="submitVote"
@@ -163,8 +172,11 @@
           @edit-item="openItemModal"
         />
         
-        <!-- No Items -->
-        <div v-else-if="filteredItems.length === 0" class="roadmap-empty">
+        <!-- No Items (the other views have their own message) -->
+        <div
+          v-if="!loading && !error && !filteredItems.length && config.is_pro && !['minimal', 'board', 'timeline', 'cards', 'ideabox'].includes(viewMode)"
+          class="roadmap-empty"
+        >
           <p>{{ config.i18n.no_items }}</p>
           <button
             v-if="config.user?.can_add && currentMode === 'manage'"
@@ -293,6 +305,12 @@ const statuses = ref([])
 const categories = ref([])
 const products = ref([])
 
+// Default view: its status buttons. A board with more items than one page asks
+// the server for the numbers and for the items of the pressed button.
+const activeFilter = ref('all')
+const pressedStatus = ref('')
+const statusCounts = ref(null)
+
 // UI State
 const currentMode = ref(props.config.mode || 'view')
 const viewMode = ref(props.config.template || 'minimal')
@@ -403,7 +421,7 @@ const apiCall = async (endpoint, options = {}) => {
 }
 
 // Methods
-const fetchItemsPage = async (page) => {
+const fetchItemsPage = async (page, status = selectedStatus.value, extra = {}) => {
   // Filters and sort go to the server. Filtering the loaded page in the browser
   // silently produced partial results on any board larger than one page - a
   // "Completed" filter showed only the completed items that happened to be in
@@ -411,9 +429,10 @@ const fetchItemsPage = async (page) => {
   const params = new URLSearchParams({
     product: selectedProduct.value || props.config.product,
     per_page: pageSize.value,
-    page: page
+    page: page,
+    ...extra
   })
-  if (selectedStatus.value) params.set('status', selectedStatus.value)
+  if (status) params.set('status', status)
   if (selectedCategory.value) params.set('category', selectedCategory.value)
   if (searchQuery.value) params.set('search', searchQuery.value)
   if (selectedSort.value) params.set('sort', selectedSort.value)
@@ -424,18 +443,45 @@ const fetchItemsPage = async (page) => {
   return await apiCall(`/items?${params}`)
 }
 
-const fetchItems = async () => {
+const refreshCounts = async () => {
+  const gen = fetchGeneration.value
+  try {
+    const response = await fetchItemsPage(1, selectedStatus.value, { per_page: 1, status_counts: 1 })
+    if (gen === fetchGeneration.value) statusCounts.value = { total: response.total, statuses: response.status_counts }
+  } catch (err) {
+    // The numbers are an extra: without them the view counts what is loaded.
+    if (gen === fetchGeneration.value) statusCounts.value = null
+  }
+}
+
+const chooseStatus = (key) => {
+  activeFilter.value = key
+  if (statusCounts.value) fetchItems(key === 'all' ? '' : key)
+}
+
+const fetchItems = async (status = '') => {
+  pressedStatus.value = status
   loading.value = true
   error.value = null
   currentPage.value = 1
   const gen = ++fetchGeneration.value
 
   try {
-    const response = await fetchItemsPage(1)
+    const response = await fetchItemsPage(1, status || selectedStatus.value)
     if (gen !== fetchGeneration.value) return // superseded by a newer fetch
     items.value = response.items || []
     totalItems.value = response.total ?? items.value.length
     totalPages.value = response.pages ?? 1
+    if (!status) {
+      const isDefaultView = viewMode.value === 'minimal' || !props.config.is_pro
+      if (statusCounts.value) activeFilter.value = 'all' // The pressed button may have no items now.
+      if (isDefaultView && !boardLimit && totalItems.value > items.value.length) {
+        activeFilter.value = 'all'
+        await refreshCounts()
+      } else {
+        statusCounts.value = null
+      }
+    }
   } catch (err) {
     if (gen === fetchGeneration.value) error.value = err.message || props.config.i18n.error
   } finally {
@@ -452,7 +498,7 @@ const loadMore = async () => {
   const gen = fetchGeneration.value
   try {
     const next = currentPage.value + 1
-    const response = await fetchItemsPage(next)
+    const response = await fetchItemsPage(next, pressedStatus.value || selectedStatus.value)
     if (gen !== fetchGeneration.value) return // product/filter changed mid-flight; discard
     const fetched = response.items || []
     if (fetched.length) {
@@ -503,6 +549,7 @@ const updateItem = async (itemId, updates) => {
     if (index !== -1) {
       items.value[index] = response
     }
+    if (statusCounts.value) refreshCounts()
     showNotification(props.config.i18n.item_updated)
   } catch (err) {
     showNotification(err.message || props.config.i18n.error, 'error')
@@ -516,6 +563,7 @@ const deleteItem = async (itemId) => {
       method: 'DELETE'
     })
     items.value = items.value.filter(item => item.id !== itemId)
+    if (statusCounts.value) refreshCounts()
     showNotification(props.config.i18n.item_deleted)
   } catch (err) {
     showNotification(err.message || props.config.i18n.error, 'error')
@@ -553,6 +601,7 @@ const saveItem = async (itemData) => {
       totalItems.value++
       showNotification(props.config.i18n.item_added)
     }
+    if (statusCounts.value) refreshCounts()
     closeItemModal()
   } catch (err) {
     showNotification(err.message || props.config.i18n.error, 'error')
@@ -796,7 +845,7 @@ onMounted(() => {
 
 // Expose for external use
 defineExpose({
-  refresh: fetchItems,
+  refresh: () => fetchItems(),
   openItemModal,
   openSuggestionModal,
   openSingleItemModal

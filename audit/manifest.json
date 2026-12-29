@@ -126,6 +126,11 @@
             "required": false
           },
           {
+            "name": "status_counts",
+            "type": "boolean",
+            "required": false
+          },
+          {
             "name": "validate_callback",
             "type": "string",
             "required": false

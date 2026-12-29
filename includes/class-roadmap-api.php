@@ -63,6 +63,11 @@ class Roadmap_API {
 						'sanitize_callback' => 'sanitize_key',
 						'description'       => 'One of: votes, recent, comments, priority, title.',
 					),
+					'status_counts' => array(
+						'default'           => false,
+						'sanitize_callback' => 'rest_sanitize_boolean',
+						'description'       => 'Add the number of matching items per status, over all pages.',
+					),
 				),
 			)
 		);
@@ -174,7 +179,7 @@ class Roadmap_API {
 							'sanitize_callback' => 'sanitize_text_field',
 						),
 						'content'     => array(
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => array( __CLASS__, 'sanitize_item_content' ),
 						),
 						'status'      => array(
 							'validate_callback' => self::validate_term( 'roadmap_status' ),
@@ -534,15 +539,39 @@ class Roadmap_API {
 			}
 		}
 
-		return new WP_REST_Response(
-			array(
-				'items'        => $items,
-				'total'        => $query->found_posts,
-				'pages'        => $query->max_num_pages,
-				'current_page' => $params['page'],
-			),
-			200
+		$data = array(
+			'items'        => $items,
+			'total'        => $query->found_posts,
+			'pages'        => $query->max_num_pages,
+			'current_page' => $params['page'],
 		);
+		if ( ! empty( $params['status_counts'] ) ) {
+			$data['status_counts'] = $this->count_by_status( $args );
+		}
+
+		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * How many items of a board query each status has, over all pages.
+	 *
+	 * @param array $args WP_Query arguments of the board.
+	 * @return array<string, int> Status slug => items.
+	 */
+	private function count_by_status( $args ) {
+		$counts = array();
+		foreach ( wp_list_pluck( $this->get_all_statuses(), 'slug' ) as $slug ) {
+			$query           = new WP_Query(
+				array(
+					'posts_per_page' => 1,
+					'paged'          => 1,
+					'fields'         => 'ids',
+					'tax_query'      => array_merge( $args['tax_query'], array( array( 'taxonomy' => 'roadmap_status', 'field' => 'slug', 'terms' => $slug ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one count per status, only when asked for.
+				) + $args
+			);
+			$counts[ $slug ] = (int) $query->found_posts;
+		}
+		return $counts;
 	}
 
 	/**
@@ -1339,6 +1368,20 @@ class Roadmap_API {
 		return new WP_Error( 'create_failed', __( 'Failed to create item', 'product-roadmap' ), array( 'status' => 500 ) );
 	}
 
+	/**
+	 * Description from a board or an app: plain text. An item that already has
+	 * formatting from the WordPress editor keeps it, cleaned as a post is.
+	 *
+	 * @param mixed           $value   Description.
+	 * @param WP_REST_Request $request Request.
+	 * @return string
+	 */
+	public static function sanitize_item_content( $value, $request ) {
+		// sanitize_textarea_field() never leaves a "<", so one in the stored text is markup.
+		$formatted = str_contains( (string) get_post_field( 'post_content', (int) $request['id'], 'raw' ), '<' );
+		return $formatted && is_string( $value ) ? wp_kses_post( $value ) : sanitize_textarea_field( $value );
+	}
+
 	public function update_item( $request ) {
 		$post_id = $request->get_param( 'id' );
 		$error   = $this->empty_title_error( $request );
@@ -1355,7 +1398,7 @@ class Roadmap_API {
 		}
 
 		if ( null !== $request->get_param( 'content' ) ) {
-			$post_data['post_content'] = $request->get_param( 'content' );
+			$post_data['post_content'] = wp_slash( $request->get_param( 'content' ) ); // Block settings hold backslashes.
 		}
 
 		$updated = wp_update_post( $post_data, true );
@@ -1562,6 +1605,10 @@ class Roadmap_API {
 
 		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
 			return $this->invalid_item_error( $item_id );
+		}
+
+		if ( '' === trim( $content ) ) {
+			return new WP_Error( 'empty_comment', __( 'Please enter a comment.', 'product-roadmap' ), array( 'status' => 400 ) );
 		}
 
 		// Create the comment
