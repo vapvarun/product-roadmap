@@ -238,8 +238,8 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
                 Roadmap_Migration::migrate_products_to_taxonomy();
             }
             
-            // Flush rewrite rules
-            flush_rewrite_rules();
+            // The post types register at init, which has passed: rebuild the links on the next request.
+            update_option( 'roadmap_flush_rewrite_rules', 1, false );
             
             // Set activation flag for onboarding
             set_transient('roadmap_activation_redirect', true, 30);

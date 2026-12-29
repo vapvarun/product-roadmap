@@ -61,6 +61,11 @@ wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number'
 Roadmap_Changelog::get_instance()->add_changelog_menu();
 $report( 'Changelog menu redirects on its load hook', (bool) has_action( 'load-toplevel_page_roadmap-changelog' ) );
 
+// Activation runs before the post types exist, so the links are rebuilt on the next request.
+delete_option( 'roadmap_flush_rewrite_rules' );
+RoadmapPlugin::get_instance()->activate();
+$report( 'activation has the links rebuilt on the next request', (bool) get_option( 'roadmap_flush_rewrite_rules' ) );
+
 array_map( fn( $id ) => wp_delete_post( $id, true ), $ids );
 
 printf( "\n%s: %d failure(s)\n", $failures ? 'FAILED' : 'OK', $failures );
