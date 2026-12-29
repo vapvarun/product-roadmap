@@ -2,10 +2,10 @@
  "mode": "combo",
  "release_version": "1.8.3",
  "pro_version": "1.8.3",
- "ran_at": "2026-12-29T08:40:33Z",
+ "ran_at": "2026-12-29T08:49:01Z",
  "commits": {
-  "free": "e4c23ddde1482d0758e29223e0ee69566b74d507",
-  "pro": "e90d38217d7c91b98f19df4222cf09a3e0c9badd"
+  "free": "8e5ad47fbae07f27b5178adf49d7ff9f39b1db10",
+  "pro": "94e6072bb7e3d292713090cd5688264e2ea542d5"
  },
  "sections": {
   "A_fresh_install": {
@@ -126,7 +126,7 @@
   "multisite": "deferred: single site only",
   "rtl": "run: Arabic locale, default board at 1440 and 390 and the item dialog at 390, mirrored, no overflow; the other views were not opened in Arabic",
   "concurrency": "partial: quick deletes with Load More, two demo imports at once",
-  "uninstall": "run: settings, tables, transients and scheduled jobs are gone, items and changelog entries stay",
+  "uninstall": "run: uninstall.php works from the repository files, but the release zips do not contain it, so deleting the plugin on a customer site keeps all settings, votes and tables. Same in 1.8.2",
   "user_management": "na: no per-user admin surface"
  },
  "layer1_delta": [
@@ -139,7 +139,8 @@
   "D.6: a board with an unknown product shows a working empty board. With Pro there is no extra notice for editors, as agreed for 1.8.0; the wording of the row is out of date",
   "D.18: timeline.js is no longer in the package; hiding Timeline by the setting was not checked",
   "Digest: an item, a vote and a status change of 20 hours are counted and of 30 hours are not, with the site in Brisbane, Los Angeles and UTC",
-  "PHP 8.5 with WP_DEBUG on"
+  "PHP 8.5 with WP_DEBUG on",
+  "Release zips: clean install with WP_DEBUG off, every file compared with the commits; suggest, vote and item dialog, all admin screens, Arabic at 1440 and 390, known and unknown product addresses. No new log lines"
  ],
  "failures": [],
  "debug_log_issues": [],
@@ -150,7 +151,8 @@
  "walk_findings": [
   "Low, not blocking: two demo imports sent at the same instant add the demo twice; Remove Demo Content removes both",
   "Low, not blocking: the REST export has fewer columns than the export button",
-  "Medium, not new in 1.8.3, not blocking: a deleted default status returns after an update or a new suggestion"
+  "Medium, not new in 1.8.3, not blocking: a deleted default status returns after an update or a new suggestion",
+  "Medium, not new in 1.8.3, not blocking: uninstall.php is missing from both release zips, while the FAQ says deleting the plugin removes settings and votes"
  ],
  "opus_reverify": []
 }
