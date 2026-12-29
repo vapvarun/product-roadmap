@@ -55,6 +55,10 @@ foreach ( glob( ROADMAP_PLUGIN_PATH . 'templates/*.php' ) as $file ) {
 	$report( basename( $file ) . ' uses archive_url()', ! preg_match( "#home_url\(\s*'/(roadmap|changelog)#", file_get_contents( $file ) ) );
 }
 
+// An unknown product redirects home before the page prints anything.
+$source = file_get_contents( ROADMAP_PLUGIN_PATH . 'templates/archive-roadmap-product.php' );
+$report( 'the product page redirects before its header', strpos( $source, 'wp_safe_redirect' ) < strpos( $source, 'get_header()' ) );
+
 // The Changelog menu item redirects before the page prints anything.
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 wp_set_current_user( (int) get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] );

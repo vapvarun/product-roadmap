@@ -158,6 +158,7 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - The default and list views say so when a search or filter finds nothing.
 * Fix      - The REST API refuses a comment without text, and a suggestion for a category or product that does not exist.
 * Fix      - Backslashes in titles, descriptions and comments are kept.
+* Fix      - The address of a product that does not exist leads to the home page instead of showing half a page.
 * Fix      - Item and changelog pages open right after the plugin is switched off and on again, without saving Permalinks first.
 * Fix      - Load More no longer appears after deleting an item when there is nothing left to load, and leaves no item out after a delete.
 * Fix      - A long web address stays inside its card on a board, and an item without a description shows no dots.
