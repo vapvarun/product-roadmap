@@ -2,7 +2,7 @@
   "header": {
     "name": "Product Roadmap",
     "slug": "product-roadmap",
-    "version": "1.8.2",
+    "version": "1.8.3",
     "textDomain": "product-roadmap",
     "domainPath": "/languages",
     "requiresWP": "5.8",
@@ -123,6 +123,11 @@
           {
             "name": "per_page",
             "type": "string",
+            "required": false
+          },
+          {
+            "name": "status_counts",
+            "type": "boolean",
             "required": false
           },
           {
@@ -2033,8 +2038,8 @@
   "generated": {
     "generator": "wp-plugin-qa scanner",
     "schema": "v3-functional",
-    "reviewed_at": "2026-11-11",
-    "reviewed_note": "Regenerated via write-manifest.mjs. Verified rest(12), ajax(5), shortcodes(2), and tables against ground-truth grep - all exact matches except tables, where the generator also emitted a spurious single-letter \"e\" entry (a parsing artifact, not a real table); removed manually. Only roadmap_votes is a real custom table. 1.8.2 refresh: re-checked rest, ajax, admin pages, shortcodes and fired hooks against the code (unchanged); the only surface change is the single WP-Cron event roadmap_purge_orphan_votes (orphan purge), added to cron. Final 1.8.2 code freeze (final): later commits only add phpcs annotations and (Pro) raise Requires at least to 6.5; no surface change."
+    "reviewed_at": "2026-12-29",
+    "reviewed_note": "1.8.3: POST /suggest checks category and product against existing terms. Regenerated via write-manifest.mjs. Verified rest(12), ajax(5), shortcodes(2), and tables against ground-truth grep - all exact matches except tables, where the generator also emitted a spurious single-letter \"e\" entry (a parsing artifact, not a real table); removed manually. Only roadmap_votes is a real custom table. 1.8.2 refresh: re-checked rest, ajax, admin pages, shortcodes and fired hooks against the code (unchanged); the only surface change is the single WP-Cron event roadmap_purge_orphan_votes (orphan purge), added to cron. Final 1.8.2 code freeze (final): later commits only add phpcs annotations and (Pro) raise Requires at least to 6.5; no surface change."
   },
   "rest": {
     "namespace": "roadmap/v1",
@@ -2093,6 +2098,7 @@
       {
         "route": "/roadmap/v1/items/(?P<id>\\d+)",
         "methods": [
+          "GET",
           "PUT",
           "DELETE",
           "POST"
@@ -2472,6 +2478,36 @@
       "hook": "roadmap_plugin_loaded",
       "type": "action",
       "file": "product-roadmap.php:87"
+    },
+    {
+      "hook": "roadmap_abilities",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "roadmap_ability_public",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "roadmap_describe",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "roadmap_site_overview",
+      "type": "filter",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "hook": "wbcom_demo_content",
+      "type": "filter",
+      "file": "includes/Demo/class-roadmap-demo.php"
+    },
+    {
+      "hook": "roadmap_settings_registry",
+      "type": "filter",
+      "file": "includes/class-roadmap-settings-registry.php"
     }
   ],
   "cron": [
@@ -2671,5 +2707,163 @@
         "detail": "docs/ present"
       }
     ]
-  }
+  },
+  "cli": [
+    {
+      "command": "wp product-roadmap demo <state|seed|remove>",
+      "file": "includes/Demo/class-roadmap-demo.php"
+    }
+  ],
+  "abilities": [
+    {
+      "name": "product-roadmap/describe",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-settings",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/update-settings",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-setup-state",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/run-setup",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-demo-state",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/seed-demo",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/remove-demo",
+      "method": "DELETE",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-site-overview",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-items",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-item",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/update-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/delete-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-pending-items",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/publish-item",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-statuses",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-status",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-categories",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-category",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/list-changelogs",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/get-changelog",
+      "method": "GET",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/create-changelog",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/update-changelog",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    },
+    {
+      "name": "product-roadmap/delete-changelog",
+      "method": "POST",
+      "permission": "manage_options",
+      "file": "includes/Abilities/class-roadmap-abilities.php"
+    }
+  ]
 }

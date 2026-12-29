@@ -33,6 +33,7 @@ Every hook Product Roadmap fires is prefixed `roadmap_`. This is the current, co
 | `roadmap_api_filter_by_product` | Modify the product filter applied to an items query | `$args, $product_filter` |
 | `roadmap_api_format_item` | Modify a single item's REST API response shape | `$item, $post` |
 | `roadmap_api_changelog_args` | Modify the `WP_Query` args used by the changelog REST endpoint | `$args, $request` |
+| `roadmap_status_email` | Change the `subject` and `message` of a status-change email before it is queued (Pro applies the owner's template here) | `$email, $item_id, $new_status_name, $old_status_name` |
 | `roadmap_max_per_page` | Change the ceiling on how many items a single REST request can ask for (default 200) | `$max` |
 | `roadmap_guest_user_ip` | Modify the IP address used to identify a guest for voting/rate-limiting | `$ip` |
 | `roadmap_shortcode_data` | Modify the data passed to the Vue app that renders `[roadmap]` | `$app_data, $atts` |
@@ -44,6 +45,8 @@ Every hook Product Roadmap fires is prefixed `roadmap_`. This is the current, co
 | `roadmap_settings_form_tabs` | Add tabs that should render inside the settings `<form>` wrapper | `$form_tabs` |
 | `roadmap_settings_group` | Change the `settings_fields()` group for a given tab | `$settings_group, $active_tab` |
 | `roadmap_tab_setting_keys` | Register which option keys a custom settings tab owns, so saving one tab doesn't wipe another's values | `$tab_setting_keys` |
+
+The filters of the AI actions, their settings and the demo content are on [AI Actions](05-ai-actions.md).
 
 ## Example: adding a custom item meta field
 

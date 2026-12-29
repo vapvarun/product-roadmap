@@ -205,7 +205,7 @@ class Roadmap_Notifications {
                 __('You are receiving this because you voted on or commented on this item. Unsubscribe: %s', 'product-roadmap'),
                 $this->get_unsubscribe_url((int) $uid)
             );
-            wp_mail($user_email, $subject, $body);
+            wp_mail($user_email, wp_specialchars_decode($subject, ENT_QUOTES), wp_specialchars_decode($body, ENT_QUOTES));
         }
     }
 
@@ -248,7 +248,7 @@ class Roadmap_Notifications {
         $new_status_name = '';
         if (!empty($tt_ids)) {
             $new_term = get_term_by('term_taxonomy_id', (int) reset($tt_ids));
-            if ($new_term && !is_wp_error($new_term)) {
+            if ($new_term) {
                 $new_status_name = $new_term->name;
             }
         }
@@ -278,7 +278,6 @@ class Roadmap_Notifications {
 
         /**
          * Fires when a roadmap item's status taxonomy term changes.
-         * Fired BEFORE emails so pro addon can set template context.
          *
          * @param int    $object_id       The roadmap item post ID.
          * @param string $new_status_name The new status term name.
@@ -286,10 +285,22 @@ class Roadmap_Notifications {
          */
         do_action('roadmap_status_changed', $object_id, $new_status_name, $old_status_name);
 
+        /**
+         * Filter the status-change email before it is queued. The unsubscribe line is added when it is sent.
+         *
+         * @since 1.8.3
+         *
+         * @param array  $email           subject and message.
+         * @param int    $object_id       The roadmap item post ID.
+         * @param string $new_status_name The new status term name.
+         * @param string $old_status_name The old status term name.
+         */
+        $email = apply_filters('roadmap_status_email', compact('subject', 'message'), $object_id, $new_status_name, $old_status_name);
+
         // Queued, not sent inline - see queue_status_emails(). This hook fires
         // from wp_set_object_terms(), which runs inside the admin's save and
         // inside the REST suggest path, so a popular item used to block both.
-        $this->queue_status_emails($users_to_notify, $subject, $message);
+        $this->queue_status_emails($users_to_notify, $email['subject'], $email['message']);
     }
 
     /**
@@ -388,12 +399,12 @@ class Roadmap_Notifications {
 
         $headers = [
             'Content-Type: text/plain; charset=UTF-8',
-            'From: ' . get_bloginfo('name') . ' <' . get_option('admin_email') . '>',
+            'From: ' . wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES) . ' <' . get_option('admin_email') . '>',
         ];
 
         // Send to all recipients
         foreach ($emails as $to) {
-            wp_mail($to, $subject, $message, $headers);
+            wp_mail($to, wp_specialchars_decode($subject, ENT_QUOTES), wp_specialchars_decode($message, ENT_QUOTES), $headers);
         }
     }
 }

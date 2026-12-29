@@ -32,7 +32,7 @@ The frontend follows your active theme's accent color and its own light/dark tog
 
 ## What happens to my data when I delete the plugin?
 
-Uninstalling removes the plugin's `roadmap_*` options, its transients, the votes table (`roadmap_votes`) and users' notification opt-out settings. Pro's `roadmap_pro_*` options are left for Pro's own uninstall. Roadmap items, products and changelog entries (posts and terms) are intentionally kept so they survive a reinstall. Votes are deleted, so export anything you need first.
+Your data stays. Deleting the plugin on the Plugins screen removes its files only. Roadmap items, products, changelog entries, votes, comments and settings, Pro's included, stay in the database and are there again when you reinstall.
 
 ## Who receives emails?
 

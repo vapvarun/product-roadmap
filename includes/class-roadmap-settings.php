@@ -20,6 +20,8 @@ class Roadmap_Settings {
 		add_action( 'admin_menu', array( $this, 'reorganize_menu' ), 100 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+		add_action( 'add_option_roadmap_product_name', array( 'Roadmap_Setup', 'name_default_product' ) );
+		add_action( 'update_option_roadmap_product_name', array( 'Roadmap_Setup', 'name_default_product' ) );
 		add_action( 'wp_ajax_roadmap_save_product_settings', array( $this, 'ajax_save_product_settings' ) );
 		add_action( 'wp_ajax_roadmap_get_product_settings', array( $this, 'ajax_get_product_settings' ) );
 
@@ -307,7 +309,7 @@ class Roadmap_Settings {
 
 	private function get_default_product_settings() {
 		return array(
-			'default_status'   => 'planned',
+			'default_status'   => self::default_status(),
 			'show_in_nav_menu' => true,
 			'custom_slug'      => '',
 			'theme_color'      => '#2271b1',
@@ -563,9 +565,11 @@ class Roadmap_Settings {
 						?>
 						<div class="roadmap-settings-footer">
 							<?php submit_button( __( 'Save Settings', 'product-roadmap' ), 'primary', 'submit', false ); ?>
+							<?php if ( isset( $_GET['settings-updated'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message. ?>
 							<span class="roadmap-settings-saved" style="display: none;">
 								<i class="dashicons dashicons-yes-alt"></i> <?php esc_html_e( 'Settings saved', 'product-roadmap' ); ?>
 							</span>
+							<?php endif; ?>
 						</div>
 						
 						<?php
@@ -772,6 +776,45 @@ class Roadmap_Settings {
 						<p class="description"><?php esc_html_e( 'Status assigned to user-submitted suggestions (when auto-approve is enabled).', 'product-roadmap' ); ?></p>
 					</div>
 					<?php endif; ?>
+				</div>
+			</div>
+
+			<!-- Demo Content Card -->
+			<?php
+			$demo     = Roadmap_Demo::state();
+			$has_demo = $demo['present'];
+			?>
+			<div class="roadmap-settings-card">
+				<div class="card-header">
+					<h3><i class="dashicons dashicons-welcome-view-site"></i> <?php esc_html_e( 'Demo Content', 'product-roadmap' ); ?></h3>
+				</div>
+				<div class="card-body">
+					<?php settings_errors( 'roadmap_demo' ); ?>
+					<p>
+						<?php
+						if ( $demo['notes'] ) {
+							echo esc_html( $demo['notes'][0] . ' ' . __( 'Then mark it as deleted here to be able to add the new demo.', 'product-roadmap' ) );
+						} elseif ( $has_demo ) {
+							esc_html_e( 'Demo content is on this site. Removing it deletes the demo items and changelog entries for good, also the ones you edited, with every vote and comment on them. Your own content stays.', 'product-roadmap' );
+						} else {
+							esc_html_e( 'Add sample roadmap items with votes and comments, and changelog entries, to see how a busy roadmap looks. You can remove them again here. No emails are sent.', 'product-roadmap' );
+						}
+						?>
+					</p>
+					<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=roadmap_demo&task=' . ( $has_demo ? 'remove' : 'seed' ) ), 'roadmap_demo' ) ); ?>"
+						<?php if ( $has_demo && ! $demo['notes'] ) : ?>
+							data-roadmap-confirm="<?php esc_attr_e( 'This cannot be undone.', 'product-roadmap' ); ?>"
+							data-roadmap-confirm-label="<?php esc_attr_e( 'Click again to remove', 'product-roadmap' ); ?>"
+						<?php endif; ?>
+					>
+						<?php
+						if ( $demo['notes'] ) {
+							esc_html_e( 'Mark as Deleted', 'product-roadmap' );
+						} else {
+							echo esc_html( $has_demo ? __( 'Remove Demo Content', 'product-roadmap' ) : __( 'Add Demo Content', 'product-roadmap' ) );
+						}
+						?>
+					</a>
 				</div>
 			</div>
 		</div>
@@ -1113,6 +1156,25 @@ class Roadmap_Settings {
 		update_term_meta( $product_id, 'roadmap_product_settings', $settings );
 
 		wp_send_json_success();
+	}
+
+	/**
+	 * The status a new item starts with: the product's own Default Status, else the one from Settings.
+	 *
+	 * @since 1.8.3
+	 *
+	 * @param string|int $product Product slug or term ID.
+	 * @return string Status slug.
+	 */
+	public static function default_status( $product = '' ) {
+		if ( $product && defined( 'ROADMAP_PRO_ACTIVE' ) && ROADMAP_PRO_ACTIVE ) {
+			$term     = term_exists( $product, 'roadmap_product' );
+			$settings = $term ? get_term_meta( (int) $term['term_id'], 'roadmap_product_settings', true ) : array();
+			if ( ! empty( $settings['default_status'] ) && term_exists( $settings['default_status'], 'roadmap_status' ) ) {
+				return $settings['default_status'];
+			}
+		}
+		return (string) self::get( 'default_status' );
 	}
 
 	public function get_product_settings( $product_id ) {
@@ -1517,6 +1579,7 @@ class Roadmap_Settings {
 													class="changelog-type-color"
 													value="<?php echo esc_attr( $color ); ?>"
 													data-term-id="<?php echo esc_attr( (string) $type->term_id ); ?>"
+													aria-label="<?php /* translators: %s: changelog type, e.g. Fix. */ echo esc_attr( sprintf( __( '%s: text color', 'product-roadmap' ), $type->name ) ); ?>"
 													data-field="color">
 										</td>
 										<td>
@@ -1524,6 +1587,7 @@ class Roadmap_Settings {
 													class="changelog-type-background"
 													value="<?php echo esc_attr( $background ); ?>"
 													data-term-id="<?php echo esc_attr( (string) $type->term_id ); ?>"
+													aria-label="<?php /* translators: %s: changelog type, e.g. Fix. */ echo esc_attr( sprintf( __( '%s: background color', 'product-roadmap' ), $type->name ) ); ?>"
 													data-field="background">
 										</td>
 										<td>
@@ -1542,7 +1606,7 @@ class Roadmap_Settings {
 
 					<p style="margin-top: 20px;">
 						<a href="<?php echo esc_url( admin_url( 'edit-tags.php?taxonomy=changelog_type&post_type=roadmap_changelog' ) ); ?>" class="button">
-							<span class="dashicons dashicons-plus-alt2" style="vertical-align: middle;"></span>
+							<span class="dashicons dashicons-plus-alt2"></span>
 							<?php esc_html_e( 'Manage All Types', 'product-roadmap' ); ?>
 						</a>
 					</p>

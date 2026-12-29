@@ -18,6 +18,8 @@ class Roadmap_CPT {
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_post_types' ) );
 		add_action( 'init', array( $this, 'register_taxonomies' ) );
+		add_filter( 'get_terms_defaults', array( $this, 'default_status_order' ), 10, 2 );
+		add_filter( 'get_terms_orderby', array( $this, 'status_order_sql' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'save_post_roadmap_item', array( $this, 'save_meta_boxes' ), 10, 2 );
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_block_editor_assets' ) );
@@ -260,6 +262,41 @@ class Roadmap_CPT {
 	}
 
 	/**
+	 * List statuses in workflow order wherever no other order is asked for.
+	 *
+	 * @param array      $defaults   Default get_terms() arguments.
+	 * @param array|null $taxonomies Queried taxonomies.
+	 * @return array
+	 */
+	public function default_status_order( $defaults, $taxonomies ) {
+		if ( array( 'roadmap_status' ) === array_values( (array) $taxonomies ) ) {
+			$defaults['orderby'] = 'roadmap_workflow';
+		}
+		return $defaults;
+	}
+
+	/**
+	 * SQL for the workflow order. Custom statuses sit after the active ones, by name.
+	 *
+	 * @param string $orderby ORDER BY clause.
+	 * @param array  $args    Term query arguments.
+	 * @return string
+	 */
+	public function status_order_sql( $orderby, $args ) {
+		if ( 'roadmap_workflow' !== ( $args['orderby'] ?? '' ) ) {
+			return $orderby;
+		}
+		return "CASE
+			WHEN t.slug = 'under-review' THEN 1
+			WHEN t.slug = 'planned' THEN 2
+			WHEN t.slug = 'in-progress' THEN 3
+			WHEN t.slug = 'on-hold' THEN 5
+			WHEN t.slug IN ('completed','released','done','shipped') THEN 6
+			WHEN t.slug = 'cancelled' THEN 7
+			ELSE 4 END, t.name";
+	}
+
+	/**
 	 * Check if default terms need to be inserted
 	 *
 	 * This prevents database queries on every page load.
@@ -277,9 +314,9 @@ class Roadmap_CPT {
 	/**
 	 * Insert default taxonomy terms
 	 *
-	 * Called during activation or version upgrade only.
+	 * Called during activation, version upgrade and setup only.
 	 */
-	private function insert_default_terms() {
+	public function insert_default_terms() {
 		$default_statuses = array(
 			'planned'      => __( 'Planned', 'product-roadmap' ),
 			'in-progress'  => __( 'In Progress', 'product-roadmap' ),
@@ -873,10 +910,33 @@ class Roadmap_CPT {
 	}
 
 	/**
+	 * Address of the public roadmap or changelog, for one product or all.
+	 *
+	 * Every link to these pages goes through here: the /roadmap/ and /changelog/
+	 * addresses only exist when the site uses pretty permalinks.
+	 *
+	 * @param string $base         'roadmap' or 'changelog'.
+	 * @param string $product_slug Product slug, or '' for all products.
+	 * @return string
+	 */
+	public static function archive_url( $base, $product_slug = '' ) {
+		if ( get_option( 'permalink_structure' ) ) {
+			return home_url( '/' . $base . '/' . ( $product_slug ? $product_slug . '/' : '' ) );
+		}
+
+		$args = array( 'post_type' => 'changelog' === $base ? 'roadmap_changelog' : 'roadmap_item' );
+		if ( $product_slug ) {
+			$args[ 'changelog' === $base ? 'changelog_product' : 'roadmap_product' ] = $product_slug;
+		}
+
+		return add_query_arg( $args, home_url( '/' ) );
+	}
+
+	/**
 	 * Customize permalinks for roadmap items
 	 */
 	public function custom_roadmap_permalinks( $permalink, $post ) {
-		if ( ! ( $post instanceof WP_Post ) || 'roadmap_item' !== $post->post_type ) {
+		if ( ! ( $post instanceof WP_Post ) || 'roadmap_item' !== $post->post_type || ! get_option( 'permalink_structure' ) ) {
 			return $permalink;
 		}
 

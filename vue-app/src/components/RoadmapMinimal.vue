@@ -1,19 +1,22 @@
 <template>
   <div class="roadmap-template-minimal roadmap-minimal">
     <div class="roadmap-minimal-filters">
-      <div 
-        v-for="filter in filters" 
+      <button
+        v-for="filter in filters"
         :key="filter.key"
+        type="button"
         class="roadmap-minimal-filter"
         :class="{ active: activeFilter === filter.key }"
+        :aria-pressed="activeFilter === filter.key"
         @click="activeFilter = filter.key"
       >
         {{ filter.name }}
         <span class="roadmap-minimal-count">{{ filter.count }}</span>
-      </div>
+      </button>
     </div>
 
     <div class="roadmap-minimal-timeline">
+      <p v-if="!loading && !filteredGroups.length" class="roadmap-empty">{{ i18n.no_items || 'No roadmap items found' }}</p>
       <div 
         v-for="group in filteredGroups" 
         :key="group.key"
@@ -59,7 +62,7 @@
               </h3>
               
               <p class="roadmap-minimal-item-description">
-                {{ item.excerpt || item.content.substring(0, 120) + '...' }}
+                {{ item.excerpt }}
               </p>
               
               <div class="roadmap-minimal-item-meta">
@@ -81,7 +84,7 @@
                   v-if="item.target_date" 
                   class="roadmap-minimal-date"
                 >
-                  📅 {{ formatDate(item.target_date) }}
+                  📅 {{ item.target_date_label }}
                 </div>
               </div>
               <div v-if="mode === 'manage' && canEdit" class="roadmap-minimal-item-actions">
@@ -127,6 +130,7 @@
 
 <script setup>
 import { ref, computed, inject } from 'vue'
+import { isCompleted, dueDate } from '../composables/itemDates.js'
 
 const config = inject('$roadmapConfig', {})
 const i18n = config?.i18n || {}
@@ -163,19 +167,31 @@ const props = defineProps({
   showComments: {
     type: Boolean,
     default: true
+  },
+  // Nothing to say about an empty list yet.
+  loading: Boolean,
+  // { total, statuses } from the server when the board has more items than are loaded.
+  counts: {
+    type: Object,
+    default: null
   }
 })
 
 defineEmits(['item-click', 'update-item', 'edit-item', 'delete-item'])
 
-const activeFilter = ref('all')
+const activeFilter = defineModel('filter', { default: 'all' })
 const showCompleted = ref(true)
 
 const filters = computed(() => {
-  const all = { key: 'all', name: i18n.all || 'All', count: props.items.length }
+  const all = { key: 'all', name: i18n.all || 'All', count: totalItems.value }
   const byStatus = {}
 
-  props.items.forEach(item => {
+  if (props.counts) {
+    props.statuses.forEach(({ slug, name }) => {
+      const count = props.counts.statuses[slug]
+      if (count) byStatus[slug] = { key: slug, name, count }
+    })
+  } else props.items.forEach(item => {
     const statusSlug = getStatusSlug(item)
     if (!byStatus[statusSlug]) {
       byStatus[statusSlug] = {
@@ -188,7 +204,12 @@ const filters = computed(() => {
   })
 
   // Filter out completed statuses if showCompleted is false
-  let statusFilters = Object.values(byStatus)
+  // In workflow order, as the status menu lists them.
+  const order = (key) => {
+    const position = props.statuses.findIndex(status => status.slug === key)
+    return position < 0 ? props.statuses.length : position
+  }
+  let statusFilters = Object.values(byStatus).sort((a, b) => order(a.key) - order(b.key))
   if (!showCompleted.value) {
     statusFilters = statusFilters.filter(filter =>
       !['completed', 'released', 'cancelled'].includes(filter.key)
@@ -237,15 +258,27 @@ const filteredGroups = computed(() => {
       key: 'future',
       name: i18n.future_later || 'Future - Later',
       items: []
+    },
+    done: {
+      key: 'done',
+      name: i18n.done || 'Done',
+      items: []
     }
   }
 
+  // The headings are quarters, so an item sits under the quarter it is due, whatever its status.
+  // Without a date nothing is promised: it comes later, unless the work is going on now.
+  const nextStart = new Date(currentYear, currentQuarter * 3, 1)
+  const laterStart = new Date(currentYear, currentQuarter * 3 + 3, 1)
+
   filteredItems.value.forEach(item => {
-    const statusSlug = getStatusSlug(item)
-    
-    if (['in-progress', 'development', 'testing'].includes(statusSlug)) {
+    const due = dueDate(item)
+
+    if (isCompleted(item)) {
+      groups.done.items.push(item)
+    } else if (due ? due < nextStart : ['in-progress', 'development', 'testing'].includes(getStatusSlug(item))) {
       groups.current.items.push(item)
-    } else if (['planned', 'approved', 'scheduled'].includes(statusSlug)) {
+    } else if (due && due < laterStart) {
       groups.next.items.push(item)
     } else {
       groups.future.items.push(item)
@@ -255,19 +288,12 @@ const filteredGroups = computed(() => {
   return Object.values(groups).filter(group => group.items.length > 0)
 })
 
-const totalItems = computed(() => props.items.length)
-const inProgressItems = computed(() => {
-  return props.items.filter(item => {
-    const statusSlug = getStatusSlug(item)
-    return ['in-progress', 'development', 'testing'].includes(statusSlug)
-  }).length
-})
-const completedItems = computed(() => {
-  return props.items.filter(item => {
-    const statusSlug = getStatusSlug(item)
-    return ['completed', 'released'].includes(statusSlug)
-  }).length
-})
+const countOf = (slugs) => props.counts
+  ? slugs.reduce((sum, slug) => sum + (props.counts.statuses[slug] || 0), 0)
+  : props.items.filter(item => slugs.includes(getStatusSlug(item))).length
+const totalItems = computed(() => props.counts ? props.counts.total : props.items.length)
+const inProgressItems = computed(() => countOf(['in-progress', 'development', 'testing']))
+const completedItems = computed(() => countOf(['completed', 'released']))
 
 const getStatusSlug = (item) => {
   return item.status?.[0]?.slug || 'unknown'
@@ -287,13 +313,6 @@ const getPriorityIcon = (priority) => {
   }
 }
 
-const formatDate = (date) => {
-  return date ? new Date(date).toLocaleDateString('en-US', { 
-    month: 'short', 
-    day: 'numeric', 
-    year: 'numeric' 
-  }) : ''
-}
 </script>
 
 <style lang="scss" scoped>
@@ -320,15 +339,28 @@ const formatDate = (date) => {
   cursor: pointer;
   transition: all 0.2s;
   color: var(--rm-heading);
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
 
   &:hover {
     background: var(--rm-border);
+    color: var(--rm-heading);
   }
 
-  &.active {
-    background: var(--roadmap-accent);
+  &:focus-visible {
+    outline: 2px solid var(--roadmap-accent);
+    outline-offset: 2px;
+  }
+
+  &.active,
+  &.active:hover {
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
-    border-color: var(--roadmap-accent);
+    border-color: var(--roadmap-accent-fill);
   }
 }
 
@@ -396,6 +428,7 @@ const formatDate = (date) => {
 }
 
 .roadmap-minimal-item-content {
+  min-width: 0; // Lets a long web address wrap instead of widening the card.
   flex: 1;
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
@@ -461,6 +494,8 @@ const formatDate = (date) => {
 
 .roadmap-minimal-source-badge {
   display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
   margin-inline-start: 8px;
   padding: 2px 8px;
   font-size: 10px;

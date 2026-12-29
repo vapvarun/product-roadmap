@@ -32,9 +32,9 @@
 
 ## An item shows as "Unknown" or sits under "Future - Later"
 
-- **Symptom:** A new item has an "Unknown" status tab, or appears in the "Future - Later" group when you expected "Next".
-- **Cause:** An item added in the admin has no status until you tick one. Items with a custom status also go to "Future - Later", because the Minimal layout groups only In Progress, Planned and a few similar slugs.
-- **Fix:** Open the item, tick one status in the **Statuses** panel and click **Update**. See [Move an Item to a New Status](../admin-guide/06-changing-an-items-status.md).
+- **Symptom:** A new item has an "Unknown" status tab, or appears in the "Future - Later" group when you expected "Now" or "Next".
+- **Cause:** An item added in the admin has no status until you tick one. The Minimal layout groups items by the quarter they are due, so an item without a date goes to "Future - Later" unless it is in progress.
+- **Fix:** Open the item, tick one status in the **Statuses** panel and set its **Target Date** and click **Update**. See [Move an Item to a New Status](../admin-guide/06-changing-an-items-status.md).
 
 ## Voters did not get a status change email
 

@@ -14,8 +14,8 @@
             <label>Website<input v-model="form.website" type="text" tabindex="-1" autocomplete="off"></label>
           </div>
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.item_singular || 'Feature' }} {{ i18n.title || 'Title' }}</label>
-            <input 
+            <label class="roadmap-form-label" :for="`${titleId}-title`">{{ i18n.item_singular || 'Feature' }} {{ i18n.title || 'Title' }}</label>
+            <input :id="`${titleId}-title`" 
               v-model="form.title"
               type="text"
               class="roadmap-form-control"
@@ -25,8 +25,8 @@
           </div>
           
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.description || 'Description' }}</label>
-            <textarea
+            <label class="roadmap-form-label" :for="`${titleId}-description`">{{ i18n.description || 'Description' }}</label>
+            <textarea :id="`${titleId}-description`"
               v-model="form.description"
               class="roadmap-form-control"
               rows="6"
@@ -38,8 +38,8 @@
           <!-- Guest fields for Pro version - ONLY for non-logged-in users -->
           <template v-if="isGuest && isPro && guestSuggestionsEnabled">
             <div class="roadmap-form-group">
-              <label class="roadmap-form-label">{{ i18n.your_name || 'Your Name' }}</label>
-              <input
+              <label class="roadmap-form-label" :for="`${titleId}-guest_name`">{{ i18n.your_name || 'Your Name' }}</label>
+              <input :id="`${titleId}-guest_name`"
                 v-model="form.guest_name"
                 type="text"
                 class="roadmap-form-control"
@@ -49,8 +49,8 @@
             </div>
 
             <div class="roadmap-form-group">
-              <label class="roadmap-form-label">{{ i18n.your_email || 'Your Email' }}</label>
-              <input
+              <label class="roadmap-form-label" :for="`${titleId}-guest_email`">{{ i18n.your_email || 'Your Email' }}</label>
+              <input :id="`${titleId}-guest_email`"
                 v-model="form.guest_email"
                 type="email"
                 class="roadmap-form-control"
@@ -61,8 +61,8 @@
           </template>
 
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.category || 'Category' }} ({{ i18n.optional || 'Optional' }})</label>
-            <select v-model="form.category" class="roadmap-form-control">
+            <label class="roadmap-form-label" :for="`${titleId}-category`">{{ i18n.category || 'Category' }} ({{ i18n.optional || 'Optional' }})</label>
+            <select :id="`${titleId}-category`" v-model="form.category" class="roadmap-form-control">
               <option value="">{{ i18n.select_category || 'Select a category' }}</option>
               <option 
                 v-for="category in categories"
@@ -75,8 +75,8 @@
           </div>
           
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.priority || 'Priority' }} ({{ i18n.optional || 'Optional' }})</label>
-            <select v-model="form.priority" class="roadmap-form-control">
+            <label class="roadmap-form-label" :for="`${titleId}-priority`">{{ i18n.priority || 'Priority' }} ({{ i18n.optional || 'Optional' }})</label>
+            <select :id="`${titleId}-priority`" v-model="form.priority" class="roadmap-form-control">
               <option value="">{{ i18n.select_priority || 'Select priority' }}</option>
               <option value="low">{{ i18n.low || 'Low' }} - {{ i18n.priority_low_hint || 'Nice to have' }}</option>
               <option value="medium">{{ i18n.medium || 'Medium' }} - {{ i18n.priority_medium_hint || 'Important' }}</option>
@@ -86,8 +86,8 @@
           </div>
           
           <div class="roadmap-form-group">
-            <label class="roadmap-form-label">{{ i18n.external_link || 'External Link' }} ({{ i18n.optional || 'Optional' }})</label>
-            <input
+            <label class="roadmap-form-label" :for="`${titleId}-external_link`">{{ i18n.external_link || 'External Link' }} ({{ i18n.optional || 'Optional' }})</label>
+            <input :id="`${titleId}-external_link`"
               v-model="form.external_link"
               type="url"
               class="roadmap-form-control"

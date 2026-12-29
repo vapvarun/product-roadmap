@@ -13,6 +13,7 @@
   color: var(--rm-text);
   background: var(--rm-app-bg);
   line-height: 1.6;
+  overflow-wrap: break-word; // A long web address stays inside its card.
   
   * {
     box-sizing: border-box;
@@ -69,9 +70,9 @@
   }
   
   &-primary {
-    background: var(--roadmap-accent);
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
-    border-color: var(--roadmap-accent);
+    border-color: var(--roadmap-accent-fill);
 
     &:hover:not(:disabled) {
       background: var(--roadmap-accent-hover);
@@ -121,6 +122,29 @@
       padding: 4px;
     }
   }
+}
+
+// Progress bar, on every view and in the item window.
+.roadmap-progress {
+  flex: 1;
+  height: 6px;
+  // Mixed from the text colour: the soft border equals the card in dark mode.
+  background: color-mix(in srgb, var(--rm-text) 20%, transparent);
+  border-radius: 3px;
+  overflow: hidden;
+
+  // Two classes, so Pro's stylesheet cannot repaint the filled part.
+  .roadmap-progress-bar {
+    height: 100%;
+    background: var(--rm-done);
+    transition: width 0.3s ease;
+  }
+}
+
+.roadmap-progress-text {
+  font-size: 12px;
+  color: var(--rm-muted);
+  font-weight: 500;
 }
 
 // Forms
@@ -259,6 +283,8 @@ textarea.roadmap-form-control {
 // Keyboard focus on cards that open the item detail
 .roadmap-card:focus-visible,
 .roadmap-list-item:focus-visible,
+.roadmap-timeline-item:focus-visible,
+.roadmap-board-columns:focus-visible,
 .roadmap-minimal-item:focus-visible,
 .roadmap-ideabox-content:focus-visible,
 .roadmap-item:focus-visible,

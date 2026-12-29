@@ -7,8 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-Roadmap_Template::get_header();
-
 // Support both URL patterns:
 // 1. /roadmap/{product}/ - custom rewrite with query var
 // 2. /roadmap-product/{product}/ - WordPress taxonomy archive
@@ -27,6 +25,8 @@ if (!$roadmap_product_term) {
     wp_safe_redirect(home_url());
     exit;
 }
+
+Roadmap_Template::get_header();
 
 // Enqueue archive styles
 wp_enqueue_style('roadmap-archive', ROADMAP_PLUGIN_URL . 'assets/css/roadmap-archive.css', [ 'roadmap-tokens' ], ROADMAP_VERSION);

@@ -3,7 +3,7 @@
  * Plugin Name: Product Roadmap
  * Plugin URI: https://wbcomdesigns.com/plugins/product-roadmap/
  * Description: Create public product roadmaps to share your vision, collect user feedback, and build products your customers actually want.
- * Version: 1.8.2
+ * Version: 1.8.3
  * Author: wbcomdesigns
  * Author URI: https://wbcomdesigns.com/
  * License: GPL v2 or later
@@ -24,7 +24,7 @@ if ( defined( 'PRODUCT_ROADMAP_LOADED' ) ) {
 }
 define( 'PRODUCT_ROADMAP_LOADED', __FILE__ );
 
-define('ROADMAP_VERSION', '1.8.2');
+define('ROADMAP_VERSION', '1.8.3');
 define('ROADMAP_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('ROADMAP_PLUGIN_PATH', plugin_dir_path(__FILE__));
 define('ROADMAP_PLUGIN_BASENAME', plugin_basename(__FILE__));
@@ -62,10 +62,14 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-notifications.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-migration.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-admin.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-setup.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/Demo/class-roadmap-demo.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-demo-import.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-setup-wizard.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-template.php';
             require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-changelog.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/class-roadmap-settings-registry.php';
+            require_once ROADMAP_PLUGIN_PATH . 'includes/Abilities/class-roadmap-abilities.php';
         }
         
         private function define_hooks() {
@@ -93,6 +97,11 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
             Roadmap_Admin::get_instance();
             Roadmap_Template::get_instance();
             Roadmap_Changelog::get_instance();
+            Roadmap_Abilities::get_instance();
+
+            if ( defined( 'WP_CLI' ) && WP_CLI ) {
+                WP_CLI::add_command( 'product-roadmap demo', array( 'Roadmap_Demo', 'cli' ) );
+            }
 
             // Pro addon hooks
             do_action('roadmap_plugin_loaded');
@@ -185,6 +194,9 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
                 // Move the pre-1.8 standalone settings into roadmap_global_settings.
                 Roadmap_Settings::migrate_legacy_options();
 
+                // Before 1.8.3 the name typed in the setup wizard never reached the product.
+                Roadmap_Setup::name_default_product();
+
                 // Update stored version
                 update_option('roadmap_version', ROADMAP_VERSION);
             }
@@ -226,8 +238,8 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
                 Roadmap_Migration::migrate_products_to_taxonomy();
             }
             
-            // Flush rewrite rules
-            flush_rewrite_rules();
+            // The post types register at init, which has passed: rebuild the links on the next request.
+            update_option( 'roadmap_flush_rewrite_rules', 1, false );
             
             // Set activation flag for onboarding
             set_transient('roadmap_activation_redirect', true, 30);

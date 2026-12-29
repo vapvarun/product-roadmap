@@ -8,8 +8,16 @@
         :value="search"
         @input="$emit('update:search', $event.target.value)"
         :placeholder="i18n.search_roadmap || 'Search roadmap...'"
+        :aria-label="i18n.search_label || 'Search roadmap'"
         class="roadmap-form-control"
       >
+      <button
+        v-if="canAdd && mode === 'manage'"
+        @click="$emit('add-item')"
+        class="roadmap-btn roadmap-btn-primary"
+      >
+        {{ i18n.add_item || 'Add Item' }}
+      </button>
       <button 
         v-if="canSuggest && enableSuggestions"
         @click="$emit('suggest')"
@@ -37,6 +45,7 @@ defineProps({
   mode: String,
   search: String,
   canManage: Boolean,
+  canAdd: Boolean,
   canSuggest: Boolean,
   enableSuggestions: Boolean,
   proFeatures: Object,
@@ -46,7 +55,7 @@ defineProps({
   }
 })
 
-defineEmits(['update:mode', 'update:search', 'suggest'])
+defineEmits(['update:mode', 'update:search', 'suggest', 'add-item'])
 
 const config = inject('$roadmapConfig')
 const i18n = config?.i18n || {}

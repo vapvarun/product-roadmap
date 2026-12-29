@@ -9,16 +9,21 @@ product-roadmap/
 │   ├── class-roadmap-api.php            REST API endpoints
 │   ├── class-roadmap-changelog.php      Changelog post type, meta, and shortcode
 │   ├── class-roadmap-cpt.php            Custom post types, taxonomies, item meta box
-│   ├── class-roadmap-demo-import.php    Setup wizard demo content
+│   ├── Abilities/                       AI actions (WordPress Abilities API)
+│   ├── Demo/                            Adding and removing demo content
+│   ├── class-roadmap-demo-import.php    Demo content notice and buttons
 │   ├── class-roadmap-migration.php      Database migrations / schema repair
 │   ├── class-roadmap-notifications.php  Email notifications, status-change emails
 │   ├── class-roadmap-permissions.php    Capabilities and access control
 │   ├── class-roadmap-settings.php       Settings screens and options
+│   ├── class-roadmap-settings-registry.php  Every setting, read and saved by ID
+│   ├── class-roadmap-setup.php          Setup steps shared by the wizard and the AI actions
 │   ├── class-roadmap-setup-wizard.php   First-run setup wizard
 │   ├── class-roadmap-shortcode.php      [roadmap] and [roadmap_changelog] shortcodes
 │   └── class-roadmap-template.php       Template loader
 ├── vue-app/          Vue.js frontend application (board, item, changelog views)
 ├── assets/           Compiled CSS and JS
+├── content/demo/     Demo items and changelog entries
 ├── templates/        PHP templates (single item, archive, changelog)
 └── product-roadmap.php   Main plugin file
 ```

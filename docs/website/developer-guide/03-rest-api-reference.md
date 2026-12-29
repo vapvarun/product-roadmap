@@ -19,14 +19,21 @@ GET /items
 | `category` | string | Optional category slug filter. |
 | `search` | string | Free-text search across title and content. |
 | `sort` | string | One of `votes`, `recent`, `comments`, `priority`, `title`. |
+| `status_counts` | boolean | Adds `status_counts` to the answer: the number of matching items per status, over all pages. |
 | `page` | integer | Default `1`. |
 | `per_page` | integer | Default `100`. Capped by the `roadmap_max_per_page` filter (default ceiling: 200) - this route is public, so page size can't be raised without limit by the caller. |
+
+Items carry their dates twice: as saved (`target_date`) and ready to show in the site's own date format (`target_date_label`, also for `date`, `start_date` and `end_date`).
+
+An item or changelog entry with a WordPress password has `protected: true` and a short notice in place of its text, until the reader has entered the password on its page. People who can edit it get the text.
 
 ### Get a single item
 
 ```
 GET /items/{id}
 ```
+
+**Public.** Answers 404 for an item the caller may not read, and 403 `password_required` for one whose password was not entered.
 
 ### Create an item
 
@@ -36,6 +43,10 @@ POST /items
 
 Requires the capability to create roadmap items. Body includes `title`, `content`, `status`, `categories`, `priority`, `progress`, and the other [item detail fields](../admin-guide/01-managing-roadmap-items.md#roadmap-item-details-fields).
 
+A title with nothing in it is refused with status 400, also when updating or suggesting.
+
+Without a `status` the item gets the one from the **Default Status** setting. A `status` or `product` that does not exist is refused with status 400.
+
 ### Update an item
 
 ```
@@ -43,6 +54,8 @@ PUT /items/{id}
 ```
 
 Permission is checked against that specific post (via `Roadmap_Permissions::can_edit_item()`), not a blanket `edit_posts` capability - this is what lets a member edit their own submitted item without being able to edit anyone else's.
+
+`content` is saved as plain text. An item that already has formatting from the WordPress editor keeps it, with the HTML that WordPress allows in posts. Leave `content` out to keep the text as it is.
 
 ### Delete an item
 
@@ -92,7 +105,8 @@ POST /suggest
 |---|---|---|
 | `title` | string | **Required.** |
 | `description` | string | **Required.** |
-| `category` | string | Optional category slug. |
+| `category` | string | Optional category slug. An unknown one is refused with 400. |
+| `product` | string | Optional product slug; without it the default product is used. An unknown one is refused with 400. |
 
 Permission is checked by `can_suggest`, which requires login on Free (guest suggestions are a Pro feature).
 

@@ -70,7 +70,7 @@
       </div>
       
       <div v-if="item.target_date" class="roadmap-item-date">
-        📅 {{ formatDate(item.target_date) }}
+        📅 {{ item.target_date_label }}
       </div>
     </div>
     
@@ -86,7 +86,7 @@
           :title="item.user_voted ? (i18n.you_have_voted || 'You have voted for this item') : (i18n.vote_for_this || 'Vote for this item')"
         >
           <span class="roadmap-vote-icon" aria-hidden="true">{{ item.user_voted ? '✓' : '👍' }}</span>
-          {{ item.votes || 0 }} {{ item.votes === 1 ? (i18n.vote || 'Vote') : (i18n.votes || 'Votes') }}
+          {{ item.votes || 0 }} {{ item.votes === 1 ? (i18n.vote || 'vote') : (i18n.votes || 'votes') }}
           <span v-if="item.user_voted" class="roadmap-vote-tag">{{ i18n.voted || 'Voted' }}</span>
         </button>
 
@@ -97,7 +97,7 @@
           @click.stop
           :title="i18n.view_comments || 'View comments'"
         >
-          💬 {{ item.comment_count || 0 }} {{ item.comment_count === 1 ? (i18n.comment || 'Comment') : (i18n.comments || 'Comments') }}
+          💬 {{ item.comment_count || 0 }} {{ item.comment_count === 1 ? (i18n.comment || 'comment') : (i18n.comments || 'comments') }}
         </a>
         <button
           v-else-if="showComments"
@@ -105,7 +105,7 @@
           class="roadmap-item-comment"
           :disabled="!canComment"
         >
-          💬 {{ item.comment_count || 0 }} {{ item.comment_count === 1 ? (i18n.comment || 'Comment') : (i18n.comments || 'Comments') }}
+          💬 {{ item.comment_count || 0 }} {{ item.comment_count === 1 ? (i18n.comment || 'comment') : (i18n.comments || 'comments') }}
         </button>
       </div>
       
@@ -193,10 +193,6 @@ const showComments = computed(() => config.settings?.enable_comments !== false)
 const handleVote = () => {
   const voteValue = props.item.user_voted ? 0 : 1
   emit('vote', voteValue)
-}
-
-const formatDate = (date) => {
-  return new Date(date).toLocaleDateString()
 }
 
 const handleItemClick = (event) => {
@@ -297,6 +293,8 @@ const handleItemClick = (event) => {
   
   &-footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     align-items: center;
     justify-content: space-between;
     padding-top: 12px;
@@ -305,7 +303,8 @@ const handleItemClick = (event) => {
   
   &-stats {
     display: flex;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
   
   &-vote,
@@ -315,6 +314,7 @@ const handleItemClick = (event) => {
     gap: 4px;
     padding: 4px 8px;
     font-size: 13px;
+    white-space: nowrap;
     // Set, not inherited: themes paint bare buttons with their own colour.
     color: var(--rm-text);
     background: transparent;
@@ -379,8 +379,10 @@ const handleItemClick = (event) => {
     display: flex;
     align-items: center;
     gap: 6px;
+    min-width: 0;
     font-size: 13px;
     color: var(--rm-muted);
+    overflow-wrap: anywhere;
   }
   
   &-progress {
@@ -395,25 +397,5 @@ const handleItemClick = (event) => {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-}
-
-.roadmap-progress {
-  flex: 1;
-  height: 6px;
-  background: var(--rm-border);
-  border-radius: 3px;
-  overflow: hidden;
-
-  &-bar {
-    height: 100%;
-    background: var(--rm-done);
-    transition: width 0.3s ease;
-  }
-
-  &-text {
-    font-size: 12px;
-    color: var(--rm-muted);
-    font-weight: 500;
-  }
 }
 </style>

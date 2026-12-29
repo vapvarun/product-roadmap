@@ -24,6 +24,7 @@ class Roadmap_Changelog {
 	private function __construct() {
 		add_action( 'init', array( $this, 'register_post_type' ) );
 		add_action( 'init', array( $this, 'register_post_meta' ) );
+		add_filter( 'rest_prepare_roadmap_changelog', array( $this, 'protect_rest_items' ), 10, 2 );
 		add_action( 'init', array( $this, 'register_taxonomies' ) );
 		add_action( 'init', array( $this, 'add_rewrite_rules' ), 25 );
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
@@ -71,15 +72,17 @@ class Roadmap_Changelog {
 	 */
 	public function add_changelog_menu() {
 		// Add main Changelog menu
-		add_menu_page(
+		$hook = add_menu_page(
 			__( 'Changelog', 'product-roadmap' ),
 			__( 'Changelog', 'product-roadmap' ),
 			'edit_posts',
 			'roadmap-changelog',
-			array( $this, 'redirect_to_changelogs' ),
+			'__return_null',
 			'dashicons-list-view',
 			26
 		);
+		// On the load hook, before the page prints anything, so the redirect is clean.
+		add_action( "load-$hook", array( $this, 'redirect_to_changelogs' ) );
 
 		// Add All Changelogs submenu
 		add_submenu_page(
@@ -233,6 +236,22 @@ class Roadmap_Changelog {
 		$args = apply_filters( 'roadmap_changelog_post_type_args', $args );
 
 		register_post_type( 'roadmap_changelog', $args );
+	}
+
+	/**
+	 * WordPress's own route holds back protected text but not meta, where the list of changes is.
+	 *
+	 * @param WP_REST_Response $response Response.
+	 * @param WP_Post          $post     Changelog entry.
+	 * @return WP_REST_Response
+	 */
+	public function protect_rest_items( $response, $post ) {
+		$data = $response->get_data();
+		if ( isset( $data['meta']['_changelog_items'] ) && Roadmap_Permissions::needs_password( $post ) ) {
+			$data['meta']['_changelog_items'] = array();
+			$response->set_data( $data );
+		}
+		return $response;
 	}
 
 	/**
@@ -568,7 +587,7 @@ class Roadmap_Changelog {
 
 			<p>
 				<button type="button" class="button button-secondary" id="add-changelog-item">
-					<span class="dashicons dashicons-plus-alt2" style="vertical-align: middle;"></span>
+					<span class="dashicons dashicons-plus-alt2"></span>
 					<?php esc_html_e( 'Add Item', 'product-roadmap' ); ?>
 				</button>
 			</p>
@@ -592,7 +611,7 @@ class Roadmap_Changelog {
 				<span class="dashicons dashicons-menu" style="cursor: move; color: #999;"></span>
 			</td>
 			<td>
-				<select name="_changelog_items[<?php echo esc_attr( $index ); ?>][type]" class="widefat changelog-type-select">
+				<select name="_changelog_items[<?php echo esc_attr( $index ); ?>][type]" class="widefat changelog-type-select" aria-label="<?php esc_attr_e( 'Change type', 'product-roadmap' ); ?>">
 					<option value=""><?php esc_html_e( 'Select Type', 'product-roadmap' ); ?></option>
 					<?php
 					foreach ( $change_types as $term ) :
@@ -613,6 +632,7 @@ class Roadmap_Changelog {
 						name="_changelog_items[<?php echo esc_attr( $index ); ?>][description]"
 						value="<?php echo esc_attr( $description ); ?>"
 						placeholder="<?php esc_attr_e( 'Describe the change...', 'product-roadmap' ); ?>"
+						aria-label="<?php esc_attr_e( 'Description of the change', 'product-roadmap' ); ?>"
 						class="widefat">
 			</td>
 			<td>
@@ -717,6 +737,8 @@ class Roadmap_Changelog {
             .roadmap-changelog-items-table .sort-handle { text-align: center; }
             .roadmap-changelog-items-table td { vertical-align: middle; }
             .roadmap-changelog-items-table .remove-changelog-item { color: #b32d2e; display: flex; align-items: center; justify-content: center; min-height: 30px; }
+            #add-changelog-item { display: inline-flex; align-items: center; gap: 6px; }
+            .roadmap-changelog-items-wrapper .button .dashicons { line-height: 1; }
             .roadmap-changelog-items-table .remove-changelog-item:hover { color: #dc3232; }
             .changelog-type-select { min-width: 120px; }
             @media (max-width: 782px) { .roadmap-changelog-items-table select, .roadmap-changelog-items-table input[type=text], .roadmap-changelog-items-table .remove-changelog-item { height: 40px; min-height: 40px; box-sizing: border-box; } .roadmap-changelog-items-table .remove-changelog-item { margin: 0; } }
@@ -814,6 +836,12 @@ class Roadmap_Changelog {
 		$items = get_post_meta( $post_id, '_changelog_items', true );
 		$types = self::get_change_types();
 
+		// The templates print the password form through the_content().
+		$protected = post_password_required( $post );
+		if ( $protected ) {
+			$items = array();
+		}
+
 		// Enhance items with type data
 		if ( is_array( $items ) ) {
 			foreach ( $items as &$item ) {
@@ -826,7 +854,7 @@ class Roadmap_Changelog {
 		return array(
 			'id'           => $post_id,
 			'title'        => $post->post_title,
-			'content'      => $post->post_content,
+			'content'      => $protected ? '' : $post->post_content,
 			'version'      => get_post_meta( $post_id, '_changelog_version', true ),
 			'release_date' => get_post_meta( $post_id, '_changelog_release_date', true ),
 			'release_type' => get_post_meta( $post_id, '_changelog_release_type', true ),
@@ -946,7 +974,7 @@ class Roadmap_Changelog {
 	 * Generate custom permalink for changelog with product
 	 */
 	public function changelog_permalink( $permalink, $post ) {
-		if ( $post->post_type !== 'roadmap_changelog' ) {
+		if ( $post->post_type !== 'roadmap_changelog' || ! get_option( 'permalink_structure' ) ) {
 			return $permalink;
 		}
 

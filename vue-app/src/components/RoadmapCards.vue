@@ -55,7 +55,7 @@
         </h3>
         
         <div class="roadmap-card-content">
-          {{ item.excerpt || item.content.substring(0, 150) + '...' }}
+          {{ item.excerpt }}
         </div>
 
         <div 
@@ -84,7 +84,7 @@
               v-if="item.target_date" 
               class="roadmap-card-date"
             >
-              📅 {{ formatDate(item.target_date) }}
+              📅 {{ item.target_date_label }}
             </span>
           </div>
           
@@ -192,13 +192,6 @@ const columns = ref('auto')
 // visitor had actually picked in the real filter. Removed; items render in
 // the order the server already returned them.
 
-const formatDate = (date) => {
-  return date ? new Date(date).toLocaleDateString('en-US', { 
-    month: 'short', 
-    day: 'numeric', 
-    year: 'numeric' 
-  }) : ''
-}
 </script>
 
 <style lang="scss" scoped>
@@ -330,20 +323,6 @@ const formatDate = (date) => {
   gap: 10px;
   margin-bottom: 15px;
 
-  .roadmap-progress {
-    flex: 1;
-    height: 6px;
-    background: var(--rm-border);
-    border-radius: 3px;
-    overflow: hidden;
-
-    .roadmap-progress-bar {
-      height: 100%;
-      background: var(--rm-done);
-      transition: width 0.3s;
-    }
-  }
-
   .roadmap-progress-text {
     font-size: 12px;
     color: var(--rm-muted);
@@ -407,7 +386,7 @@ const formatDate = (date) => {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--roadmap-accent);
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
     display: flex;
     align-items: center;

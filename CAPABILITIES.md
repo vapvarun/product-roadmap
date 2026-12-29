@@ -3,6 +3,9 @@
 Buyer-level roll-up of what the free plugin does, verified against code. Status:
 `YES` shipped · `PARTIAL` works with a limit · `NO` not in free (often Pro).
 
+_Reviewed 2026-12-29 for 1.8.3: no capability status changed. Suggestions use the owner's categories and
+products; an unknown one is refused._
+
 _Reviewed 2026-11-11 (final code freeze) for the 1.8.2 release gate: no capability status changed. 1.8.2 refined
 already-YES surfaces (status-email recipients, keyboard and dialog accessibility, theme radius
 tokens, block-theme and classic-theme page wrappers) and removed one setting that did nothing._
@@ -44,7 +47,8 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Email voters/commenters when an item's status changes | YES | `class-roadmap-notifications.php`; live voters and approved commenters, once per real status change, honours the master switch; per-type toggles + unsubscribe link |
 | Manage items in wp-admin (statuses, categories, drag-drop) | YES | admin menu + board manage mode |
 | Roles / capability control | YES | `class-roadmap-permissions.php` |
-| Setup wizard + demo import | YES | `class-roadmap-setup-wizard.php`, `class-roadmap-demo-import.php` |
+| Setup wizard + removable demo content | YES | `class-roadmap-setup-wizard.php`, `class-roadmap-setup.php`, `Demo/class-roadmap-demo.php` |
+| AI actions (Abilities API, administrators only) | YES | `Abilities/class-roadmap-abilities.php`, `class-roadmap-settings-registry.php` |
 
 ## Platform
 

@@ -110,7 +110,7 @@ $current_status = isset( $_GET['status'] ) ? sanitize_text_field( $_GET['status'
 				<select id="roadmap-items-product-select" class="roadmap-plugin-select2">
 					<option value=""><?php esc_html_e( 'Search products...', 'product-roadmap' ); ?></option>
 					<?php foreach ( $products as $product ) : ?>
-						<option value="<?php echo esc_url( home_url( '/roadmap/' . $product->slug . '/' ) ); ?>" data-count="<?php echo esc_attr( (string) $product->count ); ?>">
+						<option value="<?php echo esc_url( Roadmap_CPT::archive_url( 'roadmap', $product->slug ) ); ?>" data-count="<?php echo esc_attr( (string) $product->count ); ?>">
 							<?php echo esc_html( $product->name ); ?>
 						</option>
 					<?php endforeach; ?>
@@ -129,7 +129,7 @@ $current_status = isset( $_GET['status'] ) ? sanitize_text_field( $_GET['status'
 				?>
 
 				<article class="roadmap-product-card">
-					<a href="<?php echo esc_url( home_url( '/roadmap/' . $product->slug . '/' ) ); ?>" class="roadmap-product-card-link">
+					<a href="<?php echo esc_url( Roadmap_CPT::archive_url( 'roadmap', $product->slug ) ); ?>" class="roadmap-product-card-link">
 						<header class="roadmap-product-card-header">
 							<h2 class="roadmap-product-card-title"><?php echo esc_html( $product->name ); ?></h2>
 							<?php if ( ! empty( $product->description ) ) : ?>

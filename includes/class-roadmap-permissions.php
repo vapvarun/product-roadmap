@@ -188,6 +188,42 @@ class Roadmap_Permissions {
         return $comments_enabled ? $open : false;
     }
 
+    /**
+     * Whether the current reader may see one roadmap item or changelog entry.
+     *
+     * One rule for every public route that takes an id: the entry is published,
+     * or the reader may edit it. The type is checked too, because the id in a
+     * request can be any post on the site.
+     *
+     * @param int    $post_id   Post to check.
+     * @param string $post_type roadmap_item or roadmap_changelog.
+     * @return bool
+     */
+    public static function can_read_item($post_id, $post_type = 'roadmap_item') {
+        $post = get_post($post_id);
+
+        if (!$post || $post_type !== $post->post_type) {
+            return false;
+        }
+
+        return ('publish' === $post->post_status && !self::needs_password($post))
+            || self::can_edit_item($post->ID)
+            || current_user_can('edit_post', $post->ID);
+    }
+
+    /**
+     * Whether this reader still has to give the password of an item or changelog entry.
+     * People who may edit it do not.
+     *
+     * @param WP_Post $post Item or changelog entry.
+     * @return bool
+     */
+    public static function needs_password($post) {
+        return post_password_required($post)
+            && !self::can_edit_item($post->ID)
+            && !current_user_can('edit_post', $post->ID);
+    }
+
     public static function can_edit_item($post_id, $user_id = null) {
         if (!$user_id) {
             $user_id = get_current_user_id();

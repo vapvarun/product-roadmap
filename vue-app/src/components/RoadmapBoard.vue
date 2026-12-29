@@ -1,6 +1,6 @@
 <template>
   <div class="roadmap-board">
-    <div class="roadmap-board-columns">
+    <div class="roadmap-board-columns" tabindex="0" role="region" :aria-label="i18n.board_label || 'Roadmap board'">
       <div 
         v-for="status in statuses"
         :key="status.id"
@@ -124,22 +124,43 @@ const handleDrop = (event, newStatus) => {
 </script>
 
 <style lang="scss" scoped>
+@keyframes roadmap-board-more {
+  0%, 90% { mask-image: linear-gradient(to right, black calc(100% - 56px), transparent); }
+  100% { mask-image: linear-gradient(to right, black 100%, transparent); }
+}
+@keyframes roadmap-board-more-rtl {
+  0%, 90% { mask-image: linear-gradient(to left, black calc(100% - 56px), transparent); }
+  100% { mask-image: linear-gradient(to left, black 100%, transparent); }
+}
+
 .roadmap-board {
   &-columns {
     // A kanban needs one column per status side by side. auto-fit + 1fr wrapped
     // them into rows as soon as the container was narrower than
     // columns x 300px, which on a typical sidebar theme (~800px) turned five
     // statuses into a three-row grid that no longer reads as a board.
-    // Scroll horizontally instead of wrapping.
+    // Scroll horizontally instead of wrapping. At 200px the five
+    // default statuses fit the 1100px a 1140px theme page leaves; wider pages share the rest.
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(300px, 1fr);
+    grid-auto-columns: minmax(200px, 1fr);
     gap: 20px;
     margin-top: 30px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     padding-bottom: 8px;
     scrollbar-width: thin;
+
+    // Fade the right edge while more columns wait there. The scroll timeline is
+    // inactive when nothing overflows, so a board that fits gets no fade.
+    @supports (animation-timeline: scroll()) {
+      animation: roadmap-board-more linear both;
+      animation-timeline: scroll(self inline);
+
+      [dir="rtl"] & {
+        animation-name: roadmap-board-more-rtl;
+      }
+    }
   }
 
   @media (max-width: 640px) {
@@ -149,6 +170,7 @@ const handleDrop = (event, newStatus) => {
       grid-auto-flow: row;
       grid-auto-columns: auto;
       overflow-x: visible;
+      animation: none;
     }
   }
   

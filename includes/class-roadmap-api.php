@@ -63,6 +63,11 @@ class Roadmap_API {
 						'sanitize_callback' => 'sanitize_key',
 						'description'       => 'One of: votes, recent, comments, priority, title.',
 					),
+					'status_counts' => array(
+						'default'           => false,
+						'sanitize_callback' => 'rest_sanitize_boolean',
+						'description'       => 'Add the number of matching items per status, over all pages.',
+					),
 				),
 			)
 		);
@@ -132,7 +137,13 @@ class Roadmap_API {
 						'required'          => true,
 						'sanitize_callback' => 'sanitize_textarea_field',
 					),
+					// Members suggest into what the owner has; they never add a category or product.
 					'category'    => array(
+						'validate_callback' => self::validate_term( 'roadmap_category' ),
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'product'     => array(
+						'validate_callback' => self::validate_term( 'roadmap_product' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					),
 				),
@@ -150,11 +161,21 @@ class Roadmap_API {
 			)
 		);
 
+		$date = array(
+			'validate_callback' => array( __CLASS__, 'validate_date' ),
+			'sanitize_callback' => 'sanitize_text_field',
+		);
+
 		// Frontend management endpoints
 		register_rest_route(
 			$this->namespace,
 			'/items/(?P<id>\d+)',
 			array(
+				array(
+					'methods'             => 'GET',
+					'callback'            => array( $this, 'get_item' ),
+					'permission_callback' => '__return_true',
+				),
 				array(
 					'methods'             => 'PUT',
 					'callback'            => array( $this, 'update_item' ),
@@ -164,9 +185,10 @@ class Roadmap_API {
 							'sanitize_callback' => 'sanitize_text_field',
 						),
 						'content'     => array(
-							'sanitize_callback' => 'sanitize_textarea_field',
+							'sanitize_callback' => array( __CLASS__, 'sanitize_item_content' ),
 						),
 						'status'      => array(
+							'validate_callback' => self::validate_term( 'roadmap_status' ),
 							'sanitize_callback' => 'sanitize_text_field',
 						),
 						'category'    => array(
@@ -175,9 +197,9 @@ class Roadmap_API {
 						'priority'    => array(
 							'sanitize_callback' => 'sanitize_text_field',
 						),
-						'target_date' => array(
-							'sanitize_callback' => 'sanitize_text_field',
-						),
+						'target_date' => $date,
+						'start_date'  => $date,
+						'end_date'    => $date,
 					),
 				),
 				array(
@@ -204,8 +226,9 @@ class Roadmap_API {
 						'required'          => true,
 						'sanitize_callback' => 'sanitize_textarea_field',
 					),
+					// No default here: create_item() uses the owner's Default Status.
 					'status'      => array(
-						'default'           => 'planned',
+						'validate_callback' => self::validate_term( 'roadmap_status' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					),
 					'category'    => array(
@@ -215,14 +238,14 @@ class Roadmap_API {
 						'default'           => 'medium',
 						'sanitize_callback' => 'sanitize_text_field',
 					),
-					'target_date' => array(
-						'sanitize_callback' => 'sanitize_text_field',
-					),
+					'target_date' => $date,
+					'start_date'  => $date,
+					'end_date'    => $date,
 					// One product slug. Declared so an array of products is
 					// rejected instead of reaching wp_set_object_terms() unsanitized.
 					'product'     => array(
 						'type'              => 'string',
-						'validate_callback' => 'rest_validate_request_arg',
+						'validate_callback' => self::validate_term( 'roadmap_product' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					),
 				),
@@ -295,11 +318,102 @@ class Roadmap_API {
 				'methods'             => 'GET',
 				'callback'            => array( $this, 'get_item_comments' ),
 				'permission_callback' => '__return_true',
+				'args'                => array(
+					'page'     => array(
+						'default'           => 1,
+						'sanitize_callback' => 'absint',
+					),
+					'per_page' => array(
+						'default'           => 100,
+						'sanitize_callback' => 'absint',
+						'validate_callback' => array( __CLASS__, 'validate_per_page' ),
+					),
+				),
 			)
 		);
 
 		// Allow pro addon to register additional routes
 		do_action( 'roadmap_register_api_routes', $this->namespace );
+	}
+
+	/**
+	 * Check that a request names a term that exists. wp_set_object_terms() makes missing terms, so a
+	 * typing mistake in a status became a new column on the board.
+	 *
+	 * @param string $taxonomy Taxonomy.
+	 * @return callable
+	 */
+	private static function validate_term( $taxonomy ) {
+		return static function ( $value, $request, $param ) use ( $taxonomy ) {
+			// "main" is the board every site has: made when it is missing.
+			if ( is_string( $value ) && ( '' === $value || ( 'main' === $value && 'roadmap_product' === $taxonomy ) || term_exists( $value, $taxonomy ) ) ) {
+				return true;
+			}
+			return new WP_Error(
+				'rest_invalid_param',
+				sprintf(
+					/* translators: 1: field name, 2: list of values */
+					__( '%1$s must be one of: %2$s.', 'product-roadmap' ),
+					$param,
+					implode( ', ', get_terms( array( 'taxonomy' => $taxonomy, 'hide_empty' => false, 'fields' => 'slugs' ) ) )
+				)
+			);
+		};
+	}
+
+	/**
+	 * A stored or imported date as YYYY-MM-DD. Reads 12/31/2026 and 31/12/2026 too; a date that can be
+	 * read two ways (03/04/2026) or not at all gives an empty string. Pro's CSV import calls it.
+	 *
+	 * @since 1.8.3
+	 * @param mixed $value Date.
+	 * @return string
+	 */
+	public static function read_date( $value ) {
+		$value = trim( (string) $value );
+		if ( preg_match( '/^(\d{4})-(\d{1,2})-(\d{1,2})(?!\d)/', $value, $m ) ) {
+			list( , $year, $month, $day ) = $m;
+		} elseif ( preg_match( '#^(\d{1,2})([/.-])(\d{1,2})\2(\d{4})$#', $value, $m ) ) {
+			list( , $month, , $day, $year ) = $m;
+			if ( $month <= 12 && $day <= 12 && (int) $month !== (int) $day ) {
+				return '';
+			}
+			if ( $month > 12 ) {
+				list( $month, $day ) = array( $day, $month );
+			}
+		} else {
+			return '';
+		}
+		return checkdate( (int) $month, (int) $day, (int) $year ) ? sprintf( '%04d-%02d-%02d', $year, $month, $day ) : '';
+	}
+
+	/**
+	 * A day that exists, as YYYY-MM-DD. Empty clears the date.
+	 *
+	 * @param mixed                $value   Date.
+	 * @param WP_REST_Request|null $request Request, not used.
+	 * @param string               $param   Field name.
+	 * @return true|WP_Error
+	 */
+	public static function validate_date( $value, $request, $param ) {
+		if ( '' === $value || ( is_string( $value ) && preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $m ) && checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) ) {
+			return true;
+		}
+		/* translators: %s: field name */
+		return new WP_Error( 'rest_invalid_param', sprintf( __( '%s is not a valid date. Use YYYY-MM-DD.', 'product-roadmap' ), $param ), array( 'status' => 400 ) );
+	}
+
+	/**
+	 * One roadmap item.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function get_item( $request ) {
+		if ( ! Roadmap_Permissions::can_read_item( $request['id'] ) ) {
+			return $this->invalid_item_error( $request['id'] );
+		}
+		return new WP_REST_Response( $this->format_item( get_post( $request['id'] ) ), 200 );
 	}
 
 	public function get_items( $request ) {
@@ -378,6 +492,10 @@ class Roadmap_API {
 		// not just the page the client happens to have loaded.
 		if ( ! empty( $params['search'] ) ) {
 			$args['s'] = $params['search'];
+			// As WordPress's own search: no match on text the reader cannot open.
+			if ( ! Roadmap_Permissions::can_edit_items() ) {
+				$args['has_password'] = false;
+			}
 		}
 
 		$args = $this->apply_sort_args( $args, $params['sort'] ?? '' );
@@ -428,15 +546,39 @@ class Roadmap_API {
 			}
 		}
 
-		return new WP_REST_Response(
-			array(
-				'items'        => $items,
-				'total'        => $query->found_posts,
-				'pages'        => $query->max_num_pages,
-				'current_page' => $params['page'],
-			),
-			200
+		$data = array(
+			'items'        => $items,
+			'total'        => $query->found_posts,
+			'pages'        => $query->max_num_pages,
+			'current_page' => $params['page'],
 		);
+		if ( ! empty( $params['status_counts'] ) ) {
+			$data['status_counts'] = $this->count_by_status( $args );
+		}
+
+		return new WP_REST_Response( $data, 200 );
+	}
+
+	/**
+	 * How many items of a board query each status has, over all pages.
+	 *
+	 * @param array $args WP_Query arguments of the board.
+	 * @return array<string, int> Status slug => items.
+	 */
+	private function count_by_status( $args ) {
+		$counts = array();
+		foreach ( wp_list_pluck( $this->get_all_statuses(), 'slug' ) as $slug ) {
+			$query           = new WP_Query(
+				array(
+					'posts_per_page' => 1,
+					'paged'          => 1,
+					'fields'         => 'ids',
+					'tax_query'      => array_merge( $args['tax_query'], array( array( 'taxonomy' => 'roadmap_status', 'field' => 'slug', 'terms' => $slug ) ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one count per status, only when asked for.
+				) + $args
+			);
+			$counts[ $slug ] = (int) $query->found_posts;
+		}
+		return $counts;
 	}
 
 	/**
@@ -455,20 +597,20 @@ class Roadmap_API {
 		$item = array(
 			'id'              => $post->ID,
 			'title'           => html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ),
-			'content'         => html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
+			'content'         => self::html_content( $post->post_content ),
 			'excerpt'         => html_entity_decode( wp_trim_words( $post->post_content, 20 ), ENT_QUOTES, 'UTF-8' ),
 			'author'          => get_the_author_meta( 'display_name', (int) $post->post_author ),
 			'date'            => $post->post_date,
 			'modified'        => $post->post_modified,
 			'votes'           => (int) get_post_meta( $post->ID, '_roadmap_votes', true ),
-			'comment_count'   => $post->comment_count,
+			'comment_count'   => (int) $post->comment_count,
 			'priority'        => get_post_meta( $post->ID, '_roadmap_priority', true ),
 			'progress'        => (int) get_post_meta( $post->ID, '_roadmap_progress', true ),
 			'completion_notes' => get_post_meta( $post->ID, '_roadmap_completion_notes', true ),
-			'target_date'     => get_post_meta( $post->ID, '_roadmap_target_date', true ),
+			'target_date'     => self::read_date( get_post_meta( $post->ID, '_roadmap_target_date', true ) ),
 			'external_link'   => get_post_meta( $post->ID, '_roadmap_external_link', true ),
-			'start_date'      => get_post_meta( $post->ID, '_roadmap_start_date', true ),
-			'end_date'        => get_post_meta( $post->ID, '_roadmap_end_date', true ),
+			'start_date'      => self::read_date( get_post_meta( $post->ID, '_roadmap_start_date', true ) ),
+			'end_date'        => self::read_date( get_post_meta( $post->ID, '_roadmap_end_date', true ) ),
 			'effort_estimate' => get_post_meta( $post->ID, '_roadmap_effort_estimate', true ),
 			'github_issue'    => get_post_meta( $post->ID, '_roadmap_github_issue', true ),
 			'status'          => $this->get_item_terms( $post->ID, 'roadmap_status' ),
@@ -476,10 +618,77 @@ class Roadmap_API {
 			'user_voted'      => $user_voted,
 			'product'         => $this->get_item_terms( $post->ID, 'roadmap_product' ),
 			'link'            => get_permalink( $post->ID ),
+			'date_label'      => self::date_label( $post->post_date ),
+			'target_date_label' => self::date_label( self::read_date( get_post_meta( $post->ID, '_roadmap_target_date', true ) ) ),
+			'start_date_label' => self::date_label( self::read_date( get_post_meta( $post->ID, '_roadmap_start_date', true ) ) ),
+			'end_date_label'  => self::date_label( self::read_date( get_post_meta( $post->ID, '_roadmap_end_date', true ) ) ),
 			'is_suggestion'   => ( 'suggestion' === get_post_meta( $post->ID, '_roadmap_source', true ) ),
 		);
 
-		return apply_filters( 'roadmap_api_format_item', $item, $post );
+		if ( Roadmap_Permissions::can_edit_item( $post->ID ) ) {
+			$item['content_text'] = self::text_content( $post->post_content );
+		}
+
+		$item = apply_filters( 'roadmap_api_format_item', $item, $post );
+
+		// After the filter, so fields added by other code are covered too.
+		$item['protected'] = Roadmap_Permissions::needs_password( $post );
+		if ( $item['protected'] ) {
+			$item['content'] = self::password_notice();
+			$item['excerpt'] = $item['content'];
+			unset( $item['content_text'] );
+			foreach ( array( 'completion_notes', 'external_link', 'github_issue' ) as $key ) {
+				$item[ $key ] = '';
+			}
+			foreach ( array_keys( $item['custom_fields'] ?? array() ) as $key ) {
+				$item['custom_fields'][ $key ]['value'] = '';
+			}
+		}
+
+		return $item;
+	}
+
+	/**
+	 * Stored content for the item window, which prints it as HTML. Only "&amp;" is
+	 * decoded: decoding "&lt;" or a quote would turn text somebody typed into markup.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	private static function html_content( $content ) {
+		return str_replace( '&amp;', '&', $content );
+	}
+
+	/**
+	 * Stored content for the edit box: the text as it was typed. Text that saving
+	 * would shorten (typed codes such as "&lt;b&gt;" become a tag) stays as stored.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	private static function text_content( $content ) {
+		$text = trim( html_entity_decode( $content, ENT_QUOTES, 'UTF-8' ) );
+		return html_entity_decode( sanitize_textarea_field( $text ), ENT_QUOTES, 'UTF-8' ) === $text ? $text : self::html_content( $content );
+	}
+
+	/**
+	 * What readers get in place of protected text.
+	 *
+	 * @return string
+	 */
+	private static function password_notice() {
+		return __( 'This content is protected by a password. Open its page to enter the password.', 'product-roadmap' );
+	}
+
+	/**
+	 * A saved date in the site's own date format.
+	 *
+	 * @param string $date Date, with or without a time.
+	 * @return string
+	 */
+	private static function date_label( $date ) {
+		$time = $date ? strtotime( $date ) : false;
+		return $time ? date_i18n( get_option( 'date_format' ), $time ) : '';
 	}
 
 	private function get_item_terms( $post_id, $taxonomy ) {
@@ -499,7 +708,7 @@ class Roadmap_API {
 		foreach ( $terms as $term ) {
 			$formatted[] = array(
 				'id'   => $term->term_id,
-				'name' => $term->name,
+				'name' => html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $term->slug,
 			);
 		}
@@ -615,6 +824,10 @@ class Roadmap_API {
 		$limit = $this->rate_limit_check( 'vote', 30, MINUTE_IN_SECONDS );
 		if ( is_wp_error( $limit ) ) {
 			return $limit;
+		}
+
+		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
+			return $this->invalid_item_error( $item_id );
 		}
 
 		global $wpdb;
@@ -764,6 +977,11 @@ class Roadmap_API {
 			return rest_ensure_response( array( 'success' => true, 'id' => 0 ) );
 		}
 
+		$error = $this->empty_title_error( $request );
+		if ( $error ) {
+			return $error;
+		}
+
 		// Throttle suggestion spam (per user, or per IP for guests).
 		$limit = $this->rate_limit_check( 'suggestion', 5, HOUR_IN_SECONDS );
 		if ( is_wp_error( $limit ) ) {
@@ -789,7 +1007,7 @@ class Roadmap_API {
 			'post_author'  => $user_id,
 		);
 
-		$post_id = wp_insert_post( $post_data, true );
+		$post_id = wp_insert_post( wp_slash( $post_data ), true );
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
 			// Flag this item as user-suggested so it can be told apart from
@@ -868,8 +1086,8 @@ class Roadmap_API {
 		global $wpdb;
 		$table = $wpdb->prefix . 'roadmap_votes';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Statistics endpoint, caching not needed
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Statistics endpoint, table name is safe
-		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table}" );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Statistics endpoint; the table name and the vote rule are constants
+		return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE " . self::active_vote_sql() );
 	}
 
 	private function get_total_comments() {
@@ -877,8 +1095,8 @@ class Roadmap_API {
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Statistics endpoint, caching not needed
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM $wpdb->comments WHERE comment_post_ID IN (
-                SELECT ID FROM $wpdb->posts WHERE post_type = %s
+				"SELECT COUNT(*) FROM $wpdb->comments WHERE comment_approved = '1' AND comment_post_ID IN (
+                SELECT ID FROM $wpdb->posts WHERE post_type = %s AND post_status = 'publish'
             )",
 				'roadmap_item'
 			)
@@ -897,7 +1115,7 @@ class Roadmap_API {
 
 		foreach ( $statuses as $status ) {
 			$counts[ $status->slug ] = array(
-				'name'  => $status->name,
+				'name'  => html_entity_decode( $status->name, ENT_QUOTES, 'UTF-8' ),
 				'count' => $status->count,
 			);
 		}
@@ -1081,7 +1299,26 @@ class Roadmap_API {
 		return $args;
 	}
 
+	/**
+	 * Refuse a title with nothing to read in it.
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_Error|null
+	 */
+	private function empty_title_error( $request ) {
+		$title = $request->get_param( 'title' );
+		if ( null === $title || preg_match( '/[^\p{Z}\p{C}]/u', $title ) ) {
+			return null;
+		}
+		return new WP_Error( 'empty_title', __( 'Please enter a title.', 'product-roadmap' ), array( 'status' => 400 ) );
+	}
+
 	public function create_item( $request ) {
+		$error = $this->empty_title_error( $request );
+		if ( $error ) {
+			return $error;
+		}
+
 		// Never hardcode 'publish': a Contributor holds edit_posts but not
 		// publish_posts, and publishing on their behalf is an escalation.
 		$post_data = array(
@@ -1091,15 +1328,11 @@ class Roadmap_API {
 			'post_status'  => current_user_can( 'publish_posts' ) ? 'publish' : 'pending',
 		);
 
-		$post_id = wp_insert_post( $post_data, true );
+		$post_id = wp_insert_post( wp_slash( $post_data ), true );
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
-			// Get default status from settings
-			$global_settings = Roadmap_Settings::get();
-			$default_status  = $global_settings['default_status'] ?? 'planned';
-
 			// Set taxonomies
-			$status = $request->get_param( 'status' ) ?: $default_status;
+			$status = $request->get_param( 'status' ) ?: Roadmap_Settings::default_status( $request->get_param( 'product' ) );
 			wp_set_object_terms( $post_id, $status, 'roadmap_status' );
 
 			if ( $request->get_param( 'categories' ) ) {
@@ -1126,7 +1359,7 @@ class Roadmap_API {
 
 			foreach ( $meta_fields as $key => $value ) {
 				if ( $value !== null ) {
-					update_post_meta( $post_id, $key, sanitize_textarea_field( $value ) );
+					update_post_meta( $post_id, $key, wp_slash( sanitize_textarea_field( $value ) ) );
 				}
 			}
 
@@ -1142,19 +1375,37 @@ class Roadmap_API {
 		return new WP_Error( 'create_failed', __( 'Failed to create item', 'product-roadmap' ), array( 'status' => 500 ) );
 	}
 
+	/**
+	 * Description from a board or an app: plain text. An item that already has
+	 * formatting from the WordPress editor keeps it, cleaned as a post is.
+	 *
+	 * @param mixed           $value   Description.
+	 * @param WP_REST_Request $request Request.
+	 * @return string
+	 */
+	public static function sanitize_item_content( $value, $request ) {
+		// sanitize_textarea_field() never leaves a "<", so one in the stored text is markup.
+		$formatted = str_contains( (string) get_post_field( 'post_content', (int) $request['id'], 'raw' ), '<' );
+		return $formatted && is_string( $value ) ? wp_kses_post( $value ) : sanitize_textarea_field( $value );
+	}
+
 	public function update_item( $request ) {
 		$post_id = $request->get_param( 'id' );
+		$error   = $this->empty_title_error( $request );
+		if ( $error ) {
+			return $error;
+		}
 
 		$post_data = array(
 			'ID' => $post_id,
 		);
 
-		if ( $request->get_param( 'title' ) ) {
-			$post_data['post_title'] = $request->get_param( 'title' );
+		if ( null !== $request->get_param( 'title' ) ) {
+			$post_data['post_title'] = wp_slash( $request->get_param( 'title' ) );
 		}
 
-		if ( $request->get_param( 'content' ) ) {
-			$post_data['post_content'] = $request->get_param( 'content' );
+		if ( null !== $request->get_param( 'content' ) ) {
+			$post_data['post_content'] = wp_slash( $request->get_param( 'content' ) ); // Block settings hold backslashes.
 		}
 
 		$updated = wp_update_post( $post_data, true );
@@ -1188,7 +1439,7 @@ class Roadmap_API {
 
 			foreach ( $meta_fields as $key => $value ) {
 				if ( $value !== null ) {
-					update_post_meta( $post_id, $key, sanitize_textarea_field( $value ) );
+					update_post_meta( $post_id, $key, wp_slash( sanitize_textarea_field( $value ) ) );
 				}
 			}
 
@@ -1261,7 +1512,7 @@ class Roadmap_API {
 		foreach ( $statuses as $status ) {
 			$formatted[] = array(
 				'id'   => $status->term_id,
-				'name' => $status->name,
+				'name' => html_entity_decode( $status->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $status->slug,
 			);
 		}
@@ -1281,7 +1532,7 @@ class Roadmap_API {
 		foreach ( $categories as $category ) {
 			$formatted[] = array(
 				'id'   => $category->term_id,
-				'name' => $category->name,
+				'name' => html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $category->slug,
 			);
 		}
@@ -1301,7 +1552,7 @@ class Roadmap_API {
 		foreach ( $products as $product ) {
 			$formatted[] = array(
 				'id'   => $product->term_id,
-				'name' => $product->name,
+				'name' => html_entity_decode( $product->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $product->slug,
 			);
 		}
@@ -1340,15 +1591,31 @@ class Roadmap_API {
 		return new WP_REST_Response( array( 'success' => true ), 200 );
 	}
 
+	/**
+	 * The one answer for an item that does not exist or this reader may not see.
+	 *
+	 * @param int $item_id Item ID.
+	 * @return WP_Error
+	 */
+	private function invalid_item_error( $item_id ) {
+		$post = get_post( $item_id );
+		if ( $post && 'roadmap_item' === $post->post_type && 'publish' === $post->post_status ) {
+			return new WP_Error( 'password_required', self::password_notice(), array( 'status' => 403 ) );
+		}
+		return new WP_Error( 'invalid_item', __( 'Invalid roadmap item', 'product-roadmap' ), array( 'status' => 404 ) );
+	}
+
 	// Comment methods
 	public function submit_comment( $request ) {
 		$item_id = $request->get_param( 'item_id' );
 		$content = $request->get_param( 'content' );
 
-		// Verify the roadmap item exists
-		$post = get_post( $item_id );
-		if ( ! $post || $post->post_type !== 'roadmap_item' ) {
-			return new WP_Error( 'invalid_item', __( 'Invalid roadmap item', 'product-roadmap' ), array( 'status' => 404 ) );
+		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
+			return $this->invalid_item_error( $item_id );
+		}
+
+		if ( '' === trim( $content ) ) {
+			return new WP_Error( 'empty_comment', __( 'Please enter a comment.', 'product-roadmap' ), array( 'status' => 400 ) );
 		}
 
 		// Create the comment
@@ -1360,7 +1627,7 @@ class Roadmap_API {
 			'user_id'          => get_current_user_id(),
 		);
 
-		$comment_id = wp_insert_comment( $comment_data );
+		$comment_id = wp_insert_comment( wp_slash( $comment_data ) );
 
 		if ( $comment_id ) {
 			/**
@@ -1390,14 +1657,23 @@ class Roadmap_API {
 	public function get_item_comments( $request ) {
 		$item_id = $request->get_param( 'id' );
 
-		$comments = get_comments(
+		if ( ! Roadmap_Permissions::can_read_item( $item_id ) ) {
+			return $this->invalid_item_error( $item_id );
+		}
+
+		$per_page = (int) $request->get_param( 'per_page' );
+		$query    = new WP_Comment_Query(
 			array(
-				'post_id' => $item_id,
-				'status'  => 'approve',
-				'orderby' => 'comment_date',
-				'order'   => 'DESC',
+				'post_id'       => $item_id,
+				'status'        => 'approve',
+				'orderby'       => 'comment_date',
+				'order'         => 'DESC',
+				'number'        => $per_page,
+				'paged'         => max( 1, (int) $request->get_param( 'page' ) ),
+				'no_found_rows' => false,
 			)
 		);
+		$comments = $query->comments;
 
 		$formatted_comments = array();
 		foreach ( $comments as $comment ) {
@@ -1408,11 +1684,16 @@ class Roadmap_API {
 				'author_name'    => get_comment_author( $comment ),
 				'author_avatar'  => get_avatar_url( $comment->user_id ?: $comment->comment_author_email ),
 				'date'           => $comment->comment_date,
-				'formatted_date' => get_comment_date( 'M j, Y', $comment ),
+				'formatted_date' => get_comment_date( '', $comment ),
 			);
 		}
 
-		return new WP_REST_Response( $formatted_comments, 200 );
+		// The body stays a plain list, so totals go in WordPress's own headers.
+		$response = new WP_REST_Response( $formatted_comments, 200 );
+		$response->header( 'X-WP-Total', (string) $query->found_comments );
+		$response->header( 'X-WP-TotalPages', (string) $query->max_num_pages );
+
+		return $response;
 	}
 
 	// Changelog API methods
@@ -1482,7 +1763,7 @@ class Roadmap_API {
 		$id   = $request->get_param( 'id' );
 		$post = get_post( $id );
 
-		if ( ! $post || $post->post_type !== 'roadmap_changelog' ) {
+		if ( ! Roadmap_Permissions::can_read_item( $id, 'roadmap_changelog' ) ) {
 			return new WP_Error( 'not_found', __( 'Changelog not found', 'product-roadmap' ), array( 'status' => 404 ) );
 		}
 
@@ -1508,7 +1789,7 @@ class Roadmap_API {
 		foreach ( $types as $type ) {
 			$formatted[] = array(
 				'id'         => $type->term_id,
-				'name'       => $type->name,
+				'name'       => html_entity_decode( $type->name, ENT_QUOTES, 'UTF-8' ),
 				'slug'       => $type->slug,
 				'color'      => $styles[ $type->slug ]['color'],
 				'background' => $styles[ $type->slug ]['background'],
@@ -1529,7 +1810,7 @@ class Roadmap_API {
 		foreach ( $products as $product ) {
 			$product_data[] = array(
 				'id'   => $product->term_id,
-				'name' => $product->name,
+				'name' => html_entity_decode( $product->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $product->slug,
 			);
 		}
@@ -1552,14 +1833,18 @@ class Roadmap_API {
 			}
 		}
 
+		$protected = Roadmap_Permissions::needs_password( $post );
+
 		return array(
 			'id'             => $post->ID,
 			'title'          => html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ),
-			'content'        => html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
+			'protected'      => $protected,
+			'content'        => $protected ? self::password_notice() : self::html_content( $post->post_content ),
 			'version'        => $version,
 			'release_date'   => $release_date,
+			'release_type'   => (string) get_post_meta( $post->ID, '_changelog_release_type', true ),
 			'formatted_date' => $release_date ? date_i18n( get_option( 'date_format' ), strtotime( $release_date ) ) : '',
-			'items'          => $formatted_items,
+			'items'          => $protected ? array() : $formatted_items,
 			'products'       => $product_data,
 			'date'           => $post->post_date,
 			'link'           => get_permalink( $post->ID ),

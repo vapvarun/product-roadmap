@@ -36,9 +36,9 @@ while (have_posts()) :
             <header class="changelog-entry-header">
                 <?php if ($product): ?>
                     <nav class="changelog-breadcrumb">
-                        <a href="<?php echo esc_url(home_url('/changelog/')); ?>"><?php esc_html_e('Changelog', 'product-roadmap'); ?></a>
+                        <a href="<?php echo esc_url(Roadmap_CPT::archive_url('changelog')); ?>"><?php esc_html_e('Changelog', 'product-roadmap'); ?></a>
                         <span class="separator">/</span>
-                        <a href="<?php echo esc_url(home_url('/changelog/' . $product->slug . '/')); ?>"><?php echo esc_html($product->name); ?></a>
+                        <a href="<?php echo esc_url(Roadmap_CPT::archive_url('changelog', $product->slug)); ?>"><?php echo esc_html($product->name); ?></a>
                     </nav>
                 <?php endif; ?>
 
@@ -95,10 +95,10 @@ while (have_posts()) :
                 </div>
             </header>
 
-            <?php if (!empty($changelog['content']) || has_excerpt()): ?>
+            <?php if (!empty($changelog['content']) || has_excerpt() || post_password_required()): ?>
                 <div class="changelog-description">
                     <?php
-                    if (has_excerpt()) {
+                    if (has_excerpt() && !post_password_required()) {
                         the_excerpt();
                     } else {
                         the_content();
@@ -234,7 +234,7 @@ while (have_posts()) :
 
                 <?php if ($product): ?>
                     <div class="changelog-all-releases">
-                        <a href="<?php echo esc_url(home_url('/changelog/' . $product->slug . '/')); ?>" class="view-all-link">
+                        <a href="<?php echo esc_url(Roadmap_CPT::archive_url('changelog', $product->slug)); ?>" class="view-all-link">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <line x1="8" y1="6" x2="21" y2="6"></line>
                                 <line x1="8" y1="12" x2="21" y2="12"></line>

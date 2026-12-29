@@ -41,7 +41,7 @@
             </svg>
           </button>
           <span class="roadmap-ideabox-vote-count">{{ item.votes || 0 }}</span>
-          <span class="roadmap-ideabox-vote-label">{{ i18n.votes || 'votes' }}</span>
+          <span class="roadmap-ideabox-vote-label">{{ item.votes === 1 ? (i18n.vote || 'vote') : (i18n.votes || 'votes') }}</span>
         </div>
 
         <!-- Content Section (Middle) -->
@@ -83,7 +83,7 @@
                 <path fill="currentColor" d="M10 2c-4.418 0-8 3.582-8 8s3.582 8 8 8 8-3.582 8-8-3.582-8-8-8zM10 16.5c-3.59 0-6.5-2.91-6.5-6.5s2.91-6.5 6.5-6.5 6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5z"/>
                 <path fill="currentColor" d="M10.25 5h-1.5v5.5l4.5 2.75.75-1.25-3.75-2.25z"/>
               </svg>
-              {{ formatDate(item.date) }}
+              {{ formatDate(item) }}
             </span>
             <span class="roadmap-ideabox-meta-item">
               <svg viewBox="0 0 20 20" width="14" height="14">
@@ -129,8 +129,8 @@
         <svg viewBox="0 0 24 24" width="64" height="64" class="roadmap-ideabox-empty-icon">
           <path fill="currentColor" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
         </svg>
-        <h3>{{ i18n.no_ideas_yet || 'No ideas yet' }}</h3>
-        <p>{{ i18n.be_first_suggest || 'Be the first to suggest a feature!' }}</p>
+        <h3>{{ filtered ? i18n.no_items : (i18n.no_ideas_yet || 'No ideas yet') }}</h3>
+        <p v-if="!filtered">{{ i18n.be_first_suggest || 'Be the first to suggest a feature!' }}</p>
       </div>
     </div>
   </div>
@@ -144,6 +144,8 @@ const props = defineProps({
     type: Array,
     required: true
   },
+  // A search or filter is on, so an empty list does not mean there are no ideas.
+  filtered: Boolean,
   statuses: {
     type: Array,
     default: () => []
@@ -217,9 +219,9 @@ const truncateContent = (content, length) => {
   return stripped.substring(0, length) + '...'
 }
 
-const formatDate = (date) => {
-  if (!date) return ''
-  const d = new Date(date)
+const formatDate = (item) => {
+  if (!item.date) return ''
+  const d = new Date(item.date)
   const now = new Date()
   const diff = now - d
   const days = Math.floor(diff / (1000 * 60 * 60 * 24))
@@ -227,9 +229,11 @@ const formatDate = (date) => {
   if (days === 0) return i18n.today || 'Today'
   if (days === 1) return i18n.yesterday || 'Yesterday'
   if (days < 7) return `${days} ${i18n.days_ago || 'days ago'}`
+  if (days < 14) return i18n.one_week_ago || '1 week ago'
   if (days < 30) return `${Math.floor(days / 7)} ${i18n.weeks_ago || 'weeks ago'}`
+  if (days < 60) return i18n.one_month_ago || '1 month ago'
   if (days < 365) return `${Math.floor(days / 30)} ${i18n.months_ago || 'months ago'}`
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  return item.date_label
 }
 </script>
 
@@ -271,7 +275,7 @@ const formatDate = (date) => {
   }
 
   &.active {
-    background: var(--roadmap-accent);
+    background: var(--roadmap-accent-fill);
     color: var(--roadmap-accent-contrast);
   }
 }
@@ -302,9 +306,9 @@ const formatDate = (date) => {
 
   &.roadmap-ideabox-item-voted {
     .roadmap-ideabox-vote-btn {
-      background: var(--roadmap-accent);
+      background: var(--roadmap-accent-fill);
       color: var(--roadmap-accent-contrast);
-      border-color: var(--roadmap-accent);
+      border-color: var(--roadmap-accent-fill);
       padding: 0;
     }
   }

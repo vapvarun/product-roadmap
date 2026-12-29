@@ -2,8 +2,8 @@
 Contributors: wbcomdesigns, vapvarun
 Tags: roadmap, feature requests, user feedback, changelog, feature voting
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 1.8.2
+Tested up to: 7.2
+Stable tag: 1.8.3
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -119,6 +119,63 @@ Multiple product roadmaps are available in the Pro version. Free version support
 8. Settings for product name, item labels, display defaults, notifications and changelog types.
 
 == Changelog ==
+
+= 1.8.3 - December 2026 =
+
+Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
+
+* New      - AI assistants can set up and run the roadmap through the WordPress Abilities API (WordPress 6.9+), for administrators only, with a dry run for every change.
+* New      - Remove the demo content with one click under Settings > General. It now has 12 items and 4 changelog entries.
+* Improve  - The comments API returns up to 100 comments per request, with page and per_page arguments and totals in the X-WP-Total headers.
+* Improve  - Statuses are listed in workflow order, from Under Review to Completed, on boards, filters, settings and reports.
+* Fix      - Roadmap items and changelog entries that are not published stay out of comments, votes and the public API for people who cannot edit them.
+* Fix      - Boards load, and roadmap, product and changelog links open, on sites that use Plain permalinks.
+* Fix      - Timeline view keeps overdue items and the elapsed days of the current quarter, and marks overdue items.
+* Fix      - List view groups are open when the board loads.
+* Fix      - Timeline cards and the board columns can be reached and used with the keyboard.
+* Fix      - Manage mode offers the Add button in the board header at all times.
+* Fix      - Every field in the suggestion, item and comment dialogs has a label that screen readers announce.
+* Fix      - Five board columns fit a full-width page; narrower boards show a fade while more columns wait to the side.
+* Fix      - Timeline periods name a single month once, and idea dates read 1 week ago and 1 month ago.
+* Fix      - The Changelog menu opens the changelog list on servers without output buffering.
+* Fix      - Settings menu tabs no longer show stray sparkle marks at their right edge.
+* Fix      - Settings dropdowns keep their text clear of the arrow.
+* Fix      - Icons sit centred in the Manage All Types, Add Item and Remove buttons.
+* Fix      - The unfilled part of progress bars is visible in dark mode, on every view and in the item window.
+* Fix      - An item needs a title to be saved, and two quick clicks on Save add it once.
+* Fix      - Timeline view puts every item under the month it is due; items without a date come last.
+* Fix      - Dates on boards use the date format from the WordPress settings, and counts read 1 comment and 1 vote.
+* Fix      - Items made over the REST API get your Default Status, and a status or product that does not exist is refused instead of being created.
+* Fix      - The steps of the setup wizard no longer run off the screen on phones.
+* Fix      - Add Item on a board starts at your Default Status instead of always Planned. With Pro, a product's own Default Status comes first.
+* Fix      - Settings saved shows only after saving.
+* Fix      - An item whose stored date cannot be read shows on the timeline without a date and can be saved again.
+* Fix      - The site totals leave out votes that were taken back and comments that are not approved.
+* Fix      - The REST API and AI actions refuse a date that does not exist, such as 2027-02-30.
+* Fix      - Saving an item on a board keeps the bold text, links and images made in the WordPress editor.
+* Fix      - The Edit window on a board shows a description as it was typed, without codes such as &lt;.
+* Fix      - The status buttons and totals of the default view count the whole board and find every item, on boards with more than one page.
+* Fix      - The default and list views say so when a search or filter finds nothing.
+* Fix      - The REST API refuses a comment without text, and a suggestion for a category or product that does not exist.
+* Fix      - Backslashes in titles, descriptions and comments are kept.
+* Fix      - The address of a product that does not exist leads to the home page instead of showing half a page.
+* Fix      - Item and changelog pages open right after the plugin is switched off and on again, without saving Permalinks first.
+* Fix      - Load More no longer appears after deleting an item when there is nothing left to load, and leaves no item out after a delete.
+* Fix      - A long web address stays inside its card on a board, and an item without a description shows no dots.
+* Fix      - The default view puts every item under the quarter it is due and finished items under Done; its status buttons follow workflow order and work with the keyboard.
+* Fix      - The product name from the setup wizard shows on the board and under Products. A product you renamed yourself keeps its name.
+* Fix      - The setup wizard does not advertise Pro when Pro is active, and asks for a new page only when no page shows the roadmap.
+* Fix      - Button text on the Products cards is no longer cut off, light grey text is easier to read, and changelog and wizard fields have names for screen readers.
+* Fix      - The setup wizard keeps its page title after setup is complete, and its Copy button is readable.
+* Fix      - Dark mode: buttons and active filters have white text on a deeper shade of your color.
+* Fix      - Emails show "&" in titles and in the site name as typed.
+* Fix      - The assigned person's name stays inside the card on narrow board columns.
+* Security - The item window shows the text people typed in a suggestion as text only.
+* Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
+* Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
+* Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.
+* Dev      - REST route GET /items/{id} for a single item, and the command wp product-roadmap demo.
+* Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
 = 1.8.2 - November 2026 =
 

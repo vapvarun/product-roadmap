@@ -15,7 +15,7 @@ the contract audit both pass. Treat the older ⚠️ warnings as historical.
 
 ## Quick reference
 - **Main file**: `product-roadmap.php`
-- **Version**: `1.8.2` (readme Stable tag: 1.8.2 ✓; paired with Pro 1.8.2, `ROADMAP_MIN_PRO_VERSION` 1.8.0)
+- **Version**: `1.8.3` (readme Stable tag: 1.8.3 ✓; paired with Pro 1.8.3, `ROADMAP_MIN_PRO_VERSION` 1.8.0)
 - **Namespace**: none (class prefix `Roadmap_*`, main class `RoadmapPlugin`)
 - **Text domain**: `product-roadmap`
 - **Constant**: `ROADMAP_VERSION` (Pro detects Free via this constant / `RoadmapPlugin` class)
@@ -26,7 +26,10 @@ the contract audit both pass. Treat the older ⚠️ warnings as historical.
 - REST API: `includes/class-roadmap-api.php` (namespace `roadmap/v1`)
 - CPTs/taxonomies: `includes/class-roadmap-cpt.php` (roadmap_item, roadmap_product, roadmap_changelog)
 - Voting: `includes/class-roadmap-voting.php` + AJAX `roadmap_vote` (+ `nopriv` guest path)
+- Reading rules: `Roadmap_Permissions::can_read_item()` (status and password) and `needs_password()`; any new reader of item or changelog text asks one of them
 - Notifications: `includes/class-roadmap-notifications.php` (fires `roadmap_status_changed`)
+- AI actions: `includes/Abilities/class-roadmap-abilities.php` (Pro adds rows through `roadmap_abilities`). A new setting needs a row in `includes/class-roadmap-settings-registry.php`; `bin/check-abilities.php` fails when a settings field has none
+- Setup and demo: `includes/class-roadmap-setup.php`, `includes/Demo/class-roadmap-demo.php`, texts in `content/demo/` (every demo row carries `_roadmap_demo`)
 - Settings/admin: `includes/class-roadmap-settings.php`, `class-roadmap-admin.php`
 - Frontend: `vue-app/` (Vue SPA) + `templates/`
 
@@ -41,7 +44,9 @@ See `audit/AUDIT_SUMMARY.md`. Top real items: AJAX/nonce+cap on `roadmap_vote` (
 
 ## CI / tooling state
 - `.github/workflows/ci.yml` present (PHP Lint + PHPStan + WPCS).
-- No local `phpstan.neon` / `phpcs.xml` / `docs/qa/` yet. Not onboarded to the full local-CI + journey gate.
+- PHPStan (level 5) fails the build; run it with `composer install && vendor/bin/phpstan analyse --memory-limit=2G`.
+- Checks: `wp eval-file bin/check-*.php` on a test site, `node check-views.mjs` in `vue-app/`.
+- Not onboarded to the full local-CI + journey gate.
 
 ## Refresh
 Re-run `/wp-plugin-onboard --refresh` after non-trivial changes. Because of the registry blind spot, verify REST/CPT/shortcode counts by grep, not the generator.

@@ -349,6 +349,7 @@ class Roadmap_Shortcode {
 				'enable_comments'    => $global_settings['enable_comments'] && 'hide' !== $atts['show_comments'],
 				'enable_suggestions' => (bool) $global_settings['enable_suggestions'],
 				'items_per_page'     => (int) $global_settings['items_per_page'],
+				'default_status'     => Roadmap_Settings::default_status( $atts['product'] ),
 			),
 			'user'                => $this->get_user_data(),
 			'i18n'                => $this->get_translations(),
@@ -493,7 +494,7 @@ class Roadmap_Shortcode {
 				$version      = get_post_meta( $post_id, '_changelog_version', true );
 				$release_date = get_post_meta( $post_id, '_changelog_release_date', true );
 				$release_type = get_post_meta( $post_id, '_changelog_release_type', true );
-				$items        = get_post_meta( $post_id, '_changelog_items', true );
+				$items        = post_password_required() ? array() : get_post_meta( $post_id, '_changelog_items', true );
 
 				$version_class = 'roadmap-changelog-version';
 				if ( $release_type ) {
@@ -905,6 +906,8 @@ class Roadmap_Shortcode {
 			'can_comment' => $this->can_user_comment(),
 			'can_suggest' => $this->can_user_suggest(),
 			'can_edit'    => current_user_can( 'edit_posts' ),
+			// The API's own rule, so the Add button never leads to a refusal.
+			'can_add'     => Roadmap_API::get_instance()->can_create_item(),
 			'can_manage'  => current_user_can( 'manage_options' ),
 		);
 	}
@@ -924,9 +927,9 @@ class Roadmap_Shortcode {
 				__( 'No %s found', 'product-roadmap' ),
 				strtolower( $item_plural )
 			),
-			'vote'                 => __( 'Vote', 'product-roadmap' ),
+			'vote'                 => __( 'vote', 'product-roadmap' ),
 			'votes'                => __( 'votes', 'product-roadmap' ),
-			'comment'              => __( 'Comment', 'product-roadmap' ),
+			'comment'              => __( 'comment', 'product-roadmap' ),
 			'comments'             => __( 'comments', 'product-roadmap' ),
 			'suggest'              => sprintf(
 				/* translators: %s: Item singular label */
@@ -1014,6 +1017,7 @@ class Roadmap_Shortcode {
 			'remove_vote'          => __( 'Remove Vote', 'product-roadmap' ),
 			'vote_for_this'        => __( 'Vote for This', 'product-roadmap' ),
 			'search_roadmap'       => __( 'Search roadmap...', 'product-roadmap' ),
+			'search_label'         => __( 'Search roadmap', 'product-roadmap' ),
 			'all_items'            => __( 'All Items', 'product-roadmap' ),
 			'other'                => __( 'Other', 'product-roadmap' ),
 			'unknown'              => __( 'Unknown', 'product-roadmap' ),
@@ -1063,14 +1067,13 @@ class Roadmap_Shortcode {
 			'later' => __( 'Later', 'product-roadmap' ),
 			'done' => __( 'Done', 'product-roadmap' ),
 			'past' => __( 'Past', 'product-roadmap' ),
+			'overdue' => __( 'Overdue', 'product-roadmap' ),
+			'time_period' => __( 'Time period', 'product-roadmap' ),
 			'and_beyond' => __( '& Beyond', 'product-roadmap' ),
 			'in_progress' => __( 'in progress', 'product-roadmap' ),
 			'completed' => __( 'completed', 'product-roadmap' ),
 			'total_items' => __( 'total items', 'product-roadmap' ),
 			'no_items_in' => __( 'No items in', 'product-roadmap' ),
-			'no_items_in_progress' => __( 'No items in progress', 'product-roadmap' ),
-			'no_upcoming_items' => __( 'No upcoming items', 'product-roadmap' ),
-			'no_items_in_backlog' => __( 'No items in backlog', 'product-roadmap' ),
 			'drag_items_hint' => __( 'Drag items here or create new ones', 'product-roadmap' ),
 			'items_appear_hint' => __( 'Items will appear here when added', 'product-roadmap' ),
 			'show_completed_items' => __( 'Show completed items', 'product-roadmap' ),
@@ -1082,7 +1085,6 @@ class Roadmap_Shortcode {
 			'add_new_item' => __( 'Add New Item', 'product-roadmap' ),
 			'categories' => __( 'Categories', 'product-roadmap' ),
 			'none' => __( 'None', 'product-roadmap' ),
-			'close' => __( 'Close', 'product-roadmap' ),
 			'views' => __( 'Views', 'product-roadmap' ),
 			'assigned_to' => __( 'Assigned To', 'product-roadmap' ),
 			'what_was_delivered' => __( 'What was delivered', 'product-roadmap' ),
@@ -1116,8 +1118,12 @@ class Roadmap_Shortcode {
 			'today' => __( 'Today', 'product-roadmap' ),
 			'yesterday' => __( 'Yesterday', 'product-roadmap' ),
 			'days_ago' => __( 'days ago', 'product-roadmap' ),
+			'one_week_ago' => __( '1 week ago', 'product-roadmap' ),
+			'one_month_ago' => __( '1 month ago', 'product-roadmap' ),
 			'weeks_ago' => __( 'weeks ago', 'product-roadmap' ),
 			'months_ago' => __( 'months ago', 'product-roadmap' ),
+			'board_label' => __( 'Roadmap board', 'product-roadmap' ),
+			'group_by' => __( 'Group by', 'product-roadmap' ),
 			'group_by_status' => __( 'Group by Status', 'product-roadmap' ),
 			'group_by_category' => __( 'Group by Category', 'product-roadmap' ),
 			'group_by_priority' => __( 'Group by Priority', 'product-roadmap' ),
