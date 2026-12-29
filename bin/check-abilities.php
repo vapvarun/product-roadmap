@@ -245,8 +245,9 @@ foreach ( $before['options'] as $option => $value ) {
 }
 
 // Setup.
+$now    = $snapshot(); // Not $before: putting the settings back stores them in full on a site that never saved them.
 $answer = $run( 'run-setup', array( 'product_name' => 'Ability check', 'dry_run' => true ) );
-$report( 'run-setup, dry run', 200 === $answer['code'] && $before === $snapshot(), $diff( $before, $snapshot() ) );
+$report( 'run-setup, dry run', 200 === $answer['code'] && $now === $snapshot(), $diff( $now, $snapshot() ) );
 $answer = $run( 'run-setup', array( 'product_name' => 'Ability check' ) );
 $report( 'run-setup completes the setup', 200 === $answer['code'] && true === $answer['data']['complete'] && true === $run( 'get-setup-state' )['data']['complete'], $answer );
 $answer = $run( 'run-setup', array( 'product_name' => 'Another name', 'enable_voting' => false ) );

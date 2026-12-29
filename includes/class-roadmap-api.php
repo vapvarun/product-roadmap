@@ -378,9 +378,9 @@ class Roadmap_API {
 	/**
 	 * A day that exists, as YYYY-MM-DD. Empty clears the date.
 	 *
-	 * @param mixed           $value   Date.
-	 * @param WP_REST_Request $request Request.
-	 * @param string          $param   Field name.
+	 * @param mixed                $value   Date.
+	 * @param WP_REST_Request|null $request Request, not used.
+	 * @param string               $param   Field name.
 	 * @return true|WP_Error
 	 */
 	public static function validate_date( $value, $request, $param ) {
@@ -589,6 +589,10 @@ class Roadmap_API {
 			'is_suggestion'   => ( 'suggestion' === get_post_meta( $post->ID, '_roadmap_source', true ) ),
 		);
 
+		if ( Roadmap_Permissions::can_edit_item( $post->ID ) ) {
+			$item['content_text'] = self::text_content( $post->post_content );
+		}
+
 		$item = apply_filters( 'roadmap_api_format_item', $item, $post );
 
 		// After the filter, so fields added by other code are covered too.
@@ -596,6 +600,7 @@ class Roadmap_API {
 		if ( $item['protected'] ) {
 			$item['content'] = self::password_notice();
 			$item['excerpt'] = $item['content'];
+			unset( $item['content_text'] );
 			foreach ( array( 'completion_notes', 'external_link', 'github_issue' ) as $key ) {
 				$item[ $key ] = '';
 			}
@@ -616,6 +621,18 @@ class Roadmap_API {
 	 */
 	private static function html_content( $content ) {
 		return str_replace( '&amp;', '&', $content );
+	}
+
+	/**
+	 * Stored content for the edit box: the text as it was typed. Text that saving
+	 * would shorten (typed codes such as "&lt;b&gt;" become a tag) stays as stored.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	private static function text_content( $content ) {
+		$text = trim( html_entity_decode( $content, ENT_QUOTES, 'UTF-8' ) );
+		return html_entity_decode( sanitize_textarea_field( $text ), ENT_QUOTES, 'UTF-8' ) === $text ? $text : self::html_content( $content );
 	}
 
 	/**

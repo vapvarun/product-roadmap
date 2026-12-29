@@ -50,6 +50,13 @@ $edited = $call( 'PUT', "/items/$id", array( 'title' => 'Title 0', 'content' => 
 $report( 'an update saves title and text', 'Title 0' === $edited['title'] && 'New' === $edited['content'], $edited );
 $typed  = $call( 'PUT', "/items/$id", array( 'content' => 'A &amp; B &lt;b onclick=x&gt;' ) )->get_data()['content'];
 $report( 'typed markup stays text in the item window', 'A & B &lt;b onclick=x&gt;' === $typed, $typed );
+$text   = "Boats where length < 5 m, it's \"useful\" & quick";
+$edited = $call( 'PUT', "/items/$id", array( 'content' => $text ) )->get_data();
+$report( 'the edit box shows the text as typed', $text === ( $edited['content_text'] ?? '' ), $edited['content_text'] ?? '' );
+$again  = $call( 'PUT', "/items/$id", array( 'content' => $edited['content_text'] ?? '' ) )->get_data();
+$report( 'saving the edit box unchanged keeps the text', $edited['content'] === $again['content'], $again['content'] );
+$codes  = $call( 'PUT', "/items/$id", array( 'content' => 'Use &lt;b&gt; here' ) )->get_data()['content_text'] ?? '';
+$report( 'typed codes for a tag are not lost by saving', 'Use &lt;b&gt; here' === $codes, $codes );
 $report( 'the comment count is a number', 1 === $edited['comment_count'], $edited['comment_count'] );
 
 foreach ( get_posts( array( 'post_type' => 'roadmap_item', 'post_status' => 'any', 'numberposts' => 50, 'fields' => 'ids', 'post__not_in' => array( $id ), 'date_query' => array( array( 'after' => '1 minute ago' ) ) ) ) as $extra ) {

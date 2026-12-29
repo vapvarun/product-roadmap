@@ -204,7 +204,7 @@ const form = reactive({
 watch(() => props.item, (newItem) => {
   if (newItem) {
     form.title = newItem.title || ''
-    form.content = newItem.content || ''
+    form.content = newItem.content_text ?? newItem.content ?? ''
     form.status = newItem.status?.[0]?.slug || defaultStatus()
     form.categories = newItem.categories?.map(cat => cat.id) || []
     form.priority = newItem.priority || ''
