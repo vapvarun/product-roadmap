@@ -428,6 +428,7 @@ const getPriorityIcon = (priority) => {
 }
 
 .roadmap-minimal-item-content {
+  min-width: 0; // Lets a long web address wrap instead of widening the card.
   flex: 1;
   background: var(--rm-surface);
   border: 1px solid var(--rm-border);
