@@ -62,7 +62,7 @@
               </h3>
               
               <p class="roadmap-minimal-item-description">
-                {{ item.excerpt || item.content.substring(0, 120) + '...' }}
+                {{ item.excerpt }}
               </p>
               
               <div class="roadmap-minimal-item-meta">

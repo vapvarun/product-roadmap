@@ -56,7 +56,7 @@
                     {{ i18n.suggested || 'Suggested' }}
                   </span>
                 </h4>
-                <p>{{ item.excerpt || item.content.substring(0, 100) + '...' }}</p>
+                <p>{{ item.excerpt }}</p>
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status" :class="`roadmap-status-${getStatusSlug(item)}`">{{ getStatusName(item) }}</span>
@@ -145,7 +145,7 @@
                     {{ i18n.suggested || 'Suggested' }}
                   </span>
                 </h4>
-                <p>{{ item.excerpt || item.content.substring(0, 100) + '...' }}</p>
+                <p>{{ item.excerpt }}</p>
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status" :class="`roadmap-status-${getStatusSlug(item)}`">{{ getStatusName(item) }}</span>
@@ -237,7 +237,7 @@
                     {{ i18n.suggested || 'Suggested' }}
                   </span>
                 </h4>
-                <p>{{ item.excerpt || item.content.substring(0, 100) + '...' }}</p>
+                <p>{{ item.excerpt }}</p>
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status" :class="`roadmap-status-${getStatusSlug(item)}`">{{ getStatusName(item) }}</span>
@@ -313,7 +313,7 @@
                     {{ i18n.suggested || 'Suggested' }}
                   </span>
                 </h4>
-                <p>{{ item.excerpt || item.content.substring(0, 100) + '...' }}</p>
+                <p>{{ item.excerpt }}</p>
                 <div class="roadmap-timeline-item-footer">
                   <div class="roadmap-timeline-item-meta">
                     <span class="roadmap-timeline-status roadmap-status-completed">{{ getStatusName(item) }}</span>

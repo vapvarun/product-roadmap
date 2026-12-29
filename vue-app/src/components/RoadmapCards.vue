@@ -55,7 +55,7 @@
         </h3>
         
         <div class="roadmap-card-content">
-          {{ item.excerpt || item.content.substring(0, 150) + '...' }}
+          {{ item.excerpt }}
         </div>
 
         <div 

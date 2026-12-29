@@ -59,7 +59,7 @@
                   </span>
                 </h4>
                 <p class="roadmap-list-item-excerpt">
-                  {{ item.excerpt || item.content.substring(0, 200) + '...' }}
+                  {{ item.excerpt }}
                 </p>
               </div>
               

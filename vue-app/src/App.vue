@@ -489,6 +489,25 @@ const fetchItems = async (status = '') => {
   }
 }
 
+// An item can come twice when the list on the server moved after an add or a delete.
+const appendNew = (fetched) => {
+  const known = new Set(items.value.map(item => item.id))
+  items.value = [...items.value, ...fetched.filter(item => !known.has(item.id))]
+}
+
+// After a delete the server's list moved up by one: get the item that is now
+// at the end of the last loaded page, or the next page would leave it out.
+const fillPage = async () => {
+  if (boardLimit || items.value.length >= totalItems.value) return
+  const gen = fetchGeneration.value
+  try {
+    const response = await fetchItemsPage(currentPage.value, pressedStatus.value || selectedStatus.value)
+    if (gen === fetchGeneration.value) appendNew(response.items || [])
+  } catch (err) {
+    // The delete itself went well; a reload shows the full list.
+  }
+}
+
 // Append the next page of items (Load more), preserving the loaded list.
 const loadMore = async () => {
   if (boardLimit || loadingMore.value || items.value.length >= totalItems.value) {
@@ -502,7 +521,7 @@ const loadMore = async () => {
     if (gen !== fetchGeneration.value) return // product/filter changed mid-flight; discard
     const fetched = response.items || []
     if (fetched.length) {
-      items.value = [...items.value, ...fetched]
+      appendNew(fetched)
       currentPage.value = next
       totalItems.value = response.total ?? totalItems.value
       totalPages.value = response.pages ?? totalPages.value
@@ -564,6 +583,7 @@ const deleteItem = async (itemId) => {
     })
     items.value = items.value.filter(item => item.id !== itemId)
     totalItems.value--
+    fillPage()
     if (statusCounts.value) refreshCounts()
     showNotification(props.config.i18n.item_deleted)
   } catch (err) {

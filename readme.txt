@@ -157,7 +157,8 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - The status buttons and totals of the default view count the whole board and find every item, on boards with more than one page.
 * Fix      - The default and list views say so when a search or filter finds nothing.
 * Fix      - The REST API refuses a comment without text.
-* Fix      - Load More no longer appears after deleting an item when there is nothing left to load.
+* Fix      - Load More no longer appears after deleting an item when there is nothing left to load, and leaves no item out after a delete.
+* Fix      - A long web address stays inside its card on a board, and an item without a description shows no dots.
 * Fix      - The default view puts every item under the quarter it is due and finished items under Done; its status buttons follow workflow order and work with the keyboard.
 * Fix      - The product name from the setup wizard shows on the board and under Products. A product you renamed yourself keeps its name.
 * Fix      - The setup wizard does not advertise Pro when Pro is active, and asks for a new page only when no page shows the roadmap.

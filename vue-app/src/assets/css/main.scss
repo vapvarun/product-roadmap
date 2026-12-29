@@ -13,6 +13,7 @@
   color: var(--rm-text);
   background: var(--rm-app-bg);
   line-height: 1.6;
+  overflow-wrap: break-word; // A long web address stays inside its card.
   
   * {
     box-sizing: border-box;
