@@ -563,6 +563,7 @@ const deleteItem = async (itemId) => {
       method: 'DELETE'
     })
     items.value = items.value.filter(item => item.id !== itemId)
+    totalItems.value--
     if (statusCounts.value) refreshCounts()
     showNotification(props.config.i18n.item_deleted)
   } catch (err) {
