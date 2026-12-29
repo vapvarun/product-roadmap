@@ -1534,7 +1534,6 @@
           "products",
           "product",
           "comment_count",
-          "content_text (editors only)",
           "post_date",
           "author_id",
           "author_name",
