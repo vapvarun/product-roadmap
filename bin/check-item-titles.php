@@ -48,6 +48,8 @@ $report( 'nothing was saved', $old === $count() && 'Title check' === get_post( $
 $report( 'an update without a title keeps it', 200 === $call( 'PUT', "/items/$id", array( 'progress' => 10 ) )->get_status() && 'Title check' === get_post( $id )->post_title );
 $edited = $call( 'PUT', "/items/$id", array( 'title' => 'Title 0', 'content' => 'New' ) )->get_data();
 $report( 'an update saves title and text', 'Title 0' === $edited['title'] && 'New' === $edited['content'], $edited );
+$typed  = $call( 'PUT', "/items/$id", array( 'content' => 'A &amp; B &lt;b onclick=x&gt;' ) )->get_data()['content'];
+$report( 'typed markup stays text in the item window', 'A & B &lt;b onclick=x&gt;' === $typed, $typed );
 $report( 'the comment count is a number', 1 === $edited['comment_count'], $edited['comment_count'] );
 
 foreach ( get_posts( array( 'post_type' => 'roadmap_item', 'post_status' => 'any', 'numberposts' => 50, 'fields' => 'ids', 'post__not_in' => array( $id ), 'date_query' => array( array( 'after' => '1 minute ago' ) ) ) ) as $extra ) {

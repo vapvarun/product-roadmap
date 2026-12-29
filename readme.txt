@@ -2,7 +2,7 @@
 Contributors: wbcomdesigns, vapvarun
 Tags: roadmap, feature requests, user feedback, changelog, feature voting
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.8.3
 Requires PHP: 8.1
 License: GPLv2 or later
@@ -120,7 +120,7 @@ Multiple product roadmaps are available in the Pro version. Free version support
 
 == Changelog ==
 
-= 1.8.3 - January 2027 =
+= 1.8.3 - December 2026 =
 
 Fixes for sites on Plain permalinks, the list and timeline views, keyboard access and PHP 8.4. Install it together with Product Roadmap Pro 1.8.3.
 
@@ -160,6 +160,7 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Dark mode: buttons and active filters have white text on a deeper shade of your color.
 * Fix      - Emails show "&" in titles and in the site name as typed.
 * Fix      - The assigned person's name stays inside the card on narrow board columns.
+* Security - The item window shows the text people typed in a suggestion as text only.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.

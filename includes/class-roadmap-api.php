@@ -561,7 +561,7 @@ class Roadmap_API {
 		$item = array(
 			'id'              => $post->ID,
 			'title'           => html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ),
-			'content'         => html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
+			'content'         => self::html_content( $post->post_content ),
 			'excerpt'         => html_entity_decode( wp_trim_words( $post->post_content, 20 ), ENT_QUOTES, 'UTF-8' ),
 			'author'          => get_the_author_meta( 'display_name', (int) $post->post_author ),
 			'date'            => $post->post_date,
@@ -605,6 +605,17 @@ class Roadmap_API {
 		}
 
 		return $item;
+	}
+
+	/**
+	 * Stored content for the item window, which prints it as HTML. Only "&amp;" is
+	 * decoded: decoding "&lt;" or a quote would turn text somebody typed into markup.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	private static function html_content( $content ) {
+		return str_replace( '&amp;', '&', $content );
 	}
 
 	/**
@@ -1757,7 +1768,7 @@ class Roadmap_API {
 			'id'             => $post->ID,
 			'title'          => html_entity_decode( $post->post_title, ENT_QUOTES, 'UTF-8' ),
 			'protected'      => $protected,
-			'content'        => $protected ? self::password_notice() : html_entity_decode( $post->post_content, ENT_QUOTES, 'UTF-8' ),
+			'content'        => $protected ? self::password_notice() : self::html_content( $post->post_content ),
 			'version'        => $version,
 			'release_date'   => $release_date,
 			'release_type'   => (string) get_post_meta( $post->ID, '_changelog_release_type', true ),
