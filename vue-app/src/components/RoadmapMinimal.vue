@@ -1,16 +1,18 @@
 <template>
   <div class="roadmap-template-minimal roadmap-minimal">
     <div class="roadmap-minimal-filters">
-      <div 
-        v-for="filter in filters" 
+      <button
+        v-for="filter in filters"
         :key="filter.key"
+        type="button"
         class="roadmap-minimal-filter"
         :class="{ active: activeFilter === filter.key }"
+        :aria-pressed="activeFilter === filter.key"
         @click="activeFilter = filter.key"
       >
         {{ filter.name }}
         <span class="roadmap-minimal-count">{{ filter.count }}</span>
-      </div>
+      </button>
     </div>
 
     <div class="roadmap-minimal-timeline">
@@ -127,6 +129,7 @@
 
 <script setup>
 import { ref, computed, inject } from 'vue'
+import { isCompleted, dueDate } from '../composables/itemDates.js'
 
 const config = inject('$roadmapConfig', {})
 const i18n = config?.i18n || {}
@@ -188,7 +191,12 @@ const filters = computed(() => {
   })
 
   // Filter out completed statuses if showCompleted is false
-  let statusFilters = Object.values(byStatus)
+  // In workflow order, as the status menu lists them.
+  const order = (key) => {
+    const position = props.statuses.findIndex(status => status.slug === key)
+    return position < 0 ? props.statuses.length : position
+  }
+  let statusFilters = Object.values(byStatus).sort((a, b) => order(a.key) - order(b.key))
   if (!showCompleted.value) {
     statusFilters = statusFilters.filter(filter =>
       !['completed', 'released', 'cancelled'].includes(filter.key)
@@ -237,15 +245,27 @@ const filteredGroups = computed(() => {
       key: 'future',
       name: i18n.future_later || 'Future - Later',
       items: []
+    },
+    done: {
+      key: 'done',
+      name: i18n.done || 'Done',
+      items: []
     }
   }
 
+  // The headings are quarters, so an item sits under the quarter it is due, whatever its status.
+  // Without a date nothing is promised: it comes later, unless the work is going on now.
+  const nextStart = new Date(currentYear, currentQuarter * 3, 1)
+  const laterStart = new Date(currentYear, currentQuarter * 3 + 3, 1)
+
   filteredItems.value.forEach(item => {
-    const statusSlug = getStatusSlug(item)
-    
-    if (['in-progress', 'development', 'testing'].includes(statusSlug)) {
+    const due = dueDate(item)
+
+    if (isCompleted(item)) {
+      groups.done.items.push(item)
+    } else if (due ? due < nextStart : ['in-progress', 'development', 'testing'].includes(getStatusSlug(item))) {
       groups.current.items.push(item)
-    } else if (['planned', 'approved', 'scheduled'].includes(statusSlug)) {
+    } else if (due && due < laterStart) {
       groups.next.items.push(item)
     } else {
       groups.future.items.push(item)
@@ -313,12 +333,25 @@ const getPriorityIcon = (priority) => {
   cursor: pointer;
   transition: all 0.2s;
   color: var(--rm-heading);
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  box-shadow: none;
 
   &:hover {
     background: var(--rm-border);
+    color: var(--rm-heading);
   }
 
-  &.active {
+  &:focus-visible {
+    outline: 2px solid var(--roadmap-accent);
+    outline-offset: 2px;
+  }
+
+  &.active,
+  &.active:hover {
     background: var(--roadmap-accent);
     color: var(--roadmap-accent-contrast);
     border-color: var(--roadmap-accent);
@@ -454,6 +487,8 @@ const getPriorityIcon = (priority) => {
 
 .roadmap-minimal-source-badge {
   display: inline-block;
+  flex-shrink: 0;
+  white-space: nowrap;
   margin-inline-start: 8px;
   padding: 2px 8px;
   font-size: 10px;

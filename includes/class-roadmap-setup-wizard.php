@@ -252,13 +252,14 @@ class Roadmap_Setup_Wizard {
      * Step 1: Product Configuration
      */
     private function render_step_product() {
+        $is_pro = defined('ROADMAP_PRO_ACTIVE') && ROADMAP_PRO_ACTIVE;
         $product_name = get_option('roadmap_product_name', '');
         $item_labels   = Roadmap_Settings::item_labels();
         $item_singular = $item_labels['singular'];
         $item_plural   = $item_labels['plural'];
         ?>
         <h2><?php esc_html_e('Configure Your Product', 'product-roadmap'); ?></h2>
-        <p><?php esc_html_e('Let\'s personalize your roadmap. In the free version, you can manage one product roadmap.', 'product-roadmap'); ?></p>
+        <p><?php $is_pro ? esc_html_e('Let\'s personalize your roadmap. Start with one product; you can add more later under Roadmap > Products.', 'product-roadmap') : esc_html_e('Let\'s personalize your roadmap. In the free version, you can manage one product roadmap.', 'product-roadmap'); ?></p>
         
         <form method="post" action="">
             <?php wp_nonce_field('roadmap_setup_step_1'); ?>
@@ -283,15 +284,15 @@ class Roadmap_Setup_Wizard {
                     <td>
                         <p><?php esc_html_e('Customize how roadmap items are labeled:', 'product-roadmap'); ?></p>
                         <p>
-                            <label><?php esc_html_e('Singular:', 'product-roadmap'); ?></label><br>
-                            <input type="text" name="item_singular" 
+                            <label for="item_singular"><?php esc_html_e('Singular:', 'product-roadmap'); ?></label><br>
+                            <input type="text" id="item_singular" name="item_singular" 
                                    value="<?php echo esc_attr($item_singular); ?>" 
                                    class="regular-text" style="width: 200px;" />
                             <span class="description"><?php esc_html_e('(e.g., Feature, Task, Story)', 'product-roadmap'); ?></span>
                         </p>
                         <p>
-                            <label><?php esc_html_e('Plural:', 'product-roadmap'); ?></label><br>
-                            <input type="text" name="item_plural" 
+                            <label for="item_plural"><?php esc_html_e('Plural:', 'product-roadmap'); ?></label><br>
+                            <input type="text" id="item_plural" name="item_plural" 
                                    value="<?php echo esc_attr($item_plural); ?>" 
                                    class="regular-text" style="width: 200px;" />
                             <span class="description"><?php esc_html_e('(e.g., Features, Tasks, Stories)', 'product-roadmap'); ?></span>
@@ -300,10 +301,12 @@ class Roadmap_Setup_Wizard {
                 </tr>
             </table>
             
+            <?php if (!$is_pro): ?>
             <div class="roadmap-pro-tip">
                 <strong><?php esc_html_e('Pro Tip:', 'product-roadmap'); ?></strong> 
                 <?php esc_html_e('Need multiple products? The Pro version allows unlimited products with separate roadmaps for each.', 'product-roadmap'); ?>
             </div>
+            <?php endif; ?>
             
             <div class="roadmap-setup-actions">
                 <input type="submit" class="button button-primary button-large" 
@@ -444,7 +447,7 @@ class Roadmap_Setup_Wizard {
         $was_completed = get_option('roadmap_wizard_completed');
         update_option('roadmap_wizard_completed', true);
         $product_name = get_option('roadmap_product_name', 'Product');
-        $roadmap_page_id = get_option('roadmap_page_id');
+        $roadmap_page_id = Roadmap_Setup::find_page();
         ?>
         <h2><?php esc_html_e('🎉 Setup Complete!', 'product-roadmap'); ?></h2>
         <p><?php 
@@ -452,10 +455,10 @@ class Roadmap_Setup_Wizard {
         printf(esc_html__('Your %s roadmap is ready to use!', 'product-roadmap'), esc_html($product_name)); 
         ?></p>
         
-        <?php if ($roadmap_page_id && get_post($roadmap_page_id)): ?>
+        <?php if ($roadmap_page_id): ?>
             <div style="background: #d4f4dd; border: 1px solid #00a32a; padding: 20px; margin: 20px 0; text-align: center;">
                 <h3 style="margin-top: 0; color: #00a32a;"><?php esc_html_e('Your Roadmap Page is Ready!', 'product-roadmap'); ?></h3>
-                <p><?php esc_html_e('We\'ve created a page with your roadmap. You can view it now:', 'product-roadmap'); ?></p>
+                <p><?php esc_html_e('This page shows your roadmap to visitors:', 'product-roadmap'); ?></p>
                 <p>
                     <a href="<?php echo esc_url(get_permalink($roadmap_page_id)); ?>" class="button button-primary button-hero" target="_blank">
                         <?php esc_html_e('View Your Roadmap', 'product-roadmap'); ?> →
@@ -485,11 +488,13 @@ class Roadmap_Setup_Wizard {
         
         <h3><?php esc_html_e('What\'s Next?', 'product-roadmap'); ?></h3>
         <ul style="list-style: disc; margin-left: 20px; line-height: 2;">
+            <?php if (!$roadmap_page_id): ?>
             <li>
                 <a href="<?php echo esc_url(admin_url('post-new.php?post_type=page')); ?>">
                     <?php esc_html_e('Create a new page and add the [roadmap product="main"] shortcode', 'product-roadmap'); ?>
                 </a>
             </li>
+            <?php endif; ?>
             <li>
                 <a href="<?php echo esc_url(admin_url('post-new.php?post_type=roadmap_item')); ?>">
                     <?php esc_html_e('Add your first real roadmap item', 'product-roadmap'); ?>
@@ -554,6 +559,7 @@ class Roadmap_Setup_Wizard {
                 }
 
                 update_option('roadmap_product_name', $product_name);
+                Roadmap_Setup::name_default_product(); // The setting hook only runs when the name changed.
                 update_option('roadmap_item_singular_label', $item_singular);
                 update_option('roadmap_item_plural_label', $item_plural);
                 

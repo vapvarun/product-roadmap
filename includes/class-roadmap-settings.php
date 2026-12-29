@@ -20,6 +20,8 @@ class Roadmap_Settings {
 		add_action( 'admin_menu', array( $this, 'reorganize_menu' ), 100 );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+		add_action( 'add_option_roadmap_product_name', array( 'Roadmap_Setup', 'name_default_product' ) );
+		add_action( 'update_option_roadmap_product_name', array( 'Roadmap_Setup', 'name_default_product' ) );
 		add_action( 'wp_ajax_roadmap_save_product_settings', array( $this, 'ajax_save_product_settings' ) );
 		add_action( 'wp_ajax_roadmap_get_product_settings', array( $this, 'ajax_get_product_settings' ) );
 

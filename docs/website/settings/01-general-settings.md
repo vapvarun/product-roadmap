@@ -24,7 +24,7 @@ Go to **Roadmap > Settings** to configure the plugin. The General tab covers you
 | Field | Options | Notes |
 |---|---|---|
 | Who Can Vote | Anyone (including guests) / Logged in users only | Guest votes are tracked by IP address. |
-| Who Can Suggest Ideas | Logged in users only | Guest suggestions require the Pro addon; on Free, only logged-in members can submit suggestions. |
+| Who Can Suggest Ideas | Logged in users only | Guest suggestions require the Pro addon; on Free, only logged-in members can submit suggestions. With Pro, choose **Anyone (including guests)** here or turn on **Allow guest suggestions** under **Advanced**: it is one choice shown in both places. |
 
 ## Features
 

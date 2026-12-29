@@ -36,6 +36,23 @@ class Roadmap_Setup {
 	}
 
 	/**
+	 * Give the default product the name the owner chose. A product the owner renamed by hand keeps its name.
+	 *
+	 * @param string $previous The product name before this change.
+	 */
+	public static function name_default_product( $previous = '' ) {
+		$name = trim( (string) get_option( 'roadmap_product_name' ) );
+		$term = get_term_by( 'slug', get_option( 'roadmap_default_product', 'main' ), 'roadmap_product' );
+		if ( '' === $name || ! $term ) {
+			return;
+		}
+		// The names the plugin itself gave: at activation, and from the setting.
+		if ( in_array( wp_specialchars_decode( $term->name, ENT_QUOTES ), array( 'Main Product', __( 'Main Product', 'product-roadmap' ), (string) $previous ), true ) ) {
+			wp_update_term( $term->term_id, 'roadmap_product', array( 'name' => $name ) );
+		}
+	}
+
+	/**
 	 * The published page that shows the roadmap.
 	 *
 	 * @return int Page ID, 0 when there is none.

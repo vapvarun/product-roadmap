@@ -644,7 +644,7 @@ class Roadmap_API {
 		foreach ( $terms as $term ) {
 			$formatted[] = array(
 				'id'   => $term->term_id,
-				'name' => $term->name,
+				'name' => html_entity_decode( $term->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $term->slug,
 			);
 		}
@@ -1051,7 +1051,7 @@ class Roadmap_API {
 
 		foreach ( $statuses as $status ) {
 			$counts[ $status->slug ] = array(
-				'name'  => $status->name,
+				'name'  => html_entity_decode( $status->name, ENT_QUOTES, 'UTF-8' ),
 				'count' => $status->count,
 			);
 		}
@@ -1434,7 +1434,7 @@ class Roadmap_API {
 		foreach ( $statuses as $status ) {
 			$formatted[] = array(
 				'id'   => $status->term_id,
-				'name' => $status->name,
+				'name' => html_entity_decode( $status->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $status->slug,
 			);
 		}
@@ -1454,7 +1454,7 @@ class Roadmap_API {
 		foreach ( $categories as $category ) {
 			$formatted[] = array(
 				'id'   => $category->term_id,
-				'name' => $category->name,
+				'name' => html_entity_decode( $category->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $category->slug,
 			);
 		}
@@ -1474,7 +1474,7 @@ class Roadmap_API {
 		foreach ( $products as $product ) {
 			$formatted[] = array(
 				'id'   => $product->term_id,
-				'name' => $product->name,
+				'name' => html_entity_decode( $product->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $product->slug,
 			);
 		}
@@ -1707,7 +1707,7 @@ class Roadmap_API {
 		foreach ( $types as $type ) {
 			$formatted[] = array(
 				'id'         => $type->term_id,
-				'name'       => $type->name,
+				'name'       => html_entity_decode( $type->name, ENT_QUOTES, 'UTF-8' ),
 				'slug'       => $type->slug,
 				'color'      => $styles[ $type->slug ]['color'],
 				'background' => $styles[ $type->slug ]['background'],
@@ -1728,7 +1728,7 @@ class Roadmap_API {
 		foreach ( $products as $product ) {
 			$product_data[] = array(
 				'id'   => $product->term_id,
-				'name' => $product->name,
+				'name' => html_entity_decode( $product->name, ENT_QUOTES, 'UTF-8' ),
 				'slug' => $product->slug,
 			);
 		}

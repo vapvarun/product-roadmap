@@ -9,13 +9,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T03:57:36+00:00\n"
+"POT-Creation-Date: 2026-12-29T01:44:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-roadmap\n"
 
 #. Plugin Name of the plugin
 #: product-roadmap.php
+#: includes/Abilities/class-roadmap-abilities.php:57
+#: includes/Abilities/class-roadmap-abilities.php:499
 #: templates/archive-roadmap_item.php:99
 msgid "Product Roadmap"
 msgstr ""
@@ -40,258 +42,891 @@ msgstr ""
 msgid "https://wbcomdesigns.com/"
 msgstr ""
 
-#: includes/class-roadmap-api.php:610
+#: content/demo/changelogs.php:16
+msgid "Time zones fixed"
+msgstr ""
+
+#: content/demo/changelogs.php:17
+msgid "A small release that puts reminders and due dates back on your own clock."
+msgstr ""
+
+#: content/demo/changelogs.php:22
+msgid "Reminders and due dates use the time zone from your profile."
+msgstr ""
+
+#: content/demo/changelogs.php:23
+msgid "Exported files show the same dates as the screen."
+msgstr ""
+
+#: content/demo/changelogs.php:27
+#: content/demo/items.php:65
+msgid "Two-step sign in"
+msgstr ""
+
+#: content/demo/changelogs.php:28
+msgid "Your account can now ask for a code from an authenticator app when you sign in."
+msgstr ""
+
+#: content/demo/changelogs.php:33
+msgid "Sign in with an authenticator app. Turn it on under Profile > Security."
+msgstr ""
+
+#: content/demo/changelogs.php:34
+msgid "Owners can require two-step sign in for the whole workspace."
+msgstr ""
+
+#: content/demo/changelogs.php:35
+msgid "The sign-in screen says which email address a code was sent for."
+msgstr ""
+
+#: content/demo/changelogs.php:39
+msgid "Large projects open in a second"
+msgstr ""
+
+#: content/demo/changelogs.php:40
+msgid "We rebuilt how lists load, so projects with thousands of entries feel as quick as new ones."
+msgstr ""
+
+#: content/demo/changelogs.php:45
+msgid "Lists load as you scroll instead of all at once."
+msgstr ""
+
+#: content/demo/changelogs.php:46
+msgid "Search answers while you type."
+msgstr ""
+
+#: content/demo/changelogs.php:47
+msgid "The page no longer jumps to the top after you edit an entry."
+msgstr ""
+
+#: content/demo/changelogs.php:51
+msgid "A new home screen"
+msgstr ""
+
+#: content/demo/changelogs.php:52
+msgid "Everything that needs your attention is now on one page, sorted by date."
+msgstr ""
+
+#: content/demo/changelogs.php:57
+msgid "Home shows your open work, mentions and deadlines together."
+msgstr ""
+
+#: content/demo/changelogs.php:58
+msgid "Menus are shorter, and the ones you use most come first."
+msgstr ""
+
+#: content/demo/changelogs.php:59
+msgid "The old dashboard stays available for one more month."
+msgstr ""
+
+#: content/demo/items.php:17
+msgid "Dark mode"
+msgstr ""
+
+#: content/demo/items.php:18
+msgid "A darker look for the whole app that is easier on the eyes in the evening. It follows the setting of your device, and you can switch it by hand from your profile menu."
+msgstr ""
+
+#: content/demo/items.php:26
+msgid "I work late most nights, so this is the one I am waiting for. Will charts and exports get dark colours too?"
+msgstr ""
+
+#: content/demo/items.php:26
+msgid "Please keep a manual switch. My laptop is always on the light theme but I want the app dark."
+msgstr ""
+
+#: content/demo/items.php:29
+msgid "Slack notifications for new comments"
+msgstr ""
+
+#: content/demo/items.php:30
+msgid "Pick a channel and get a short message when someone comments on something you follow. Each message links straight to the conversation."
+msgstr ""
+
+#: content/demo/items.php:38
+msgid "Our whole team lives in Slack. Being able to choose a different channel per project would make this perfect."
+msgstr ""
+
+#: content/demo/items.php:41
+msgid "Save and reuse your search filters"
+msgstr ""
+
+#: content/demo/items.php:42
+msgid "Give a set of filters a name and open it again with one click. Saved filters can be private or shared with your team."
+msgstr ""
+
+#: content/demo/items.php:50
+msgid "I rebuild the same three filters every Monday. Sharing them with the team would save us all time."
+msgstr ""
+
+#: content/demo/items.php:53
+msgid "Mobile app for iPhone and Android"
+msgstr ""
+
+#: content/demo/items.php:54
+msgid "Check progress, reply to comments and approve requests from your phone. The first version covers reading, replying and notifications."
+msgstr ""
+
+#: content/demo/items.php:62
+msgid "Even a simple version that only shows notifications would already help me when I am travelling."
+msgstr ""
+
+#: content/demo/items.php:66
+msgid "Protect your account with a code from an authenticator app. Owners can require it for everyone in their workspace."
+msgstr ""
+
+#: content/demo/items.php:74
+msgid "Available to everyone. Turn it on under Profile > Security."
+msgstr ""
+
+#: content/demo/items.php:75
+msgid "Set it up this morning, took less than a minute. Thank you!"
+msgstr ""
+
+#: content/demo/items.php:78
+msgid "Faster loading for large projects"
+msgstr ""
+
+#: content/demo/items.php:79
+msgid "Projects with thousands of entries now open in about a second. Lists load as you scroll, and search answers while you type."
+msgstr ""
+
+#: content/demo/items.php:87
+msgid "Released to all plans. No action needed on your side."
+msgstr ""
+
+#: content/demo/items.php:91
+msgid "Import from a spreadsheet"
+msgstr ""
+
+#: content/demo/items.php:92
+msgid "Upload a CSV or Excel file, match its columns to your fields and check a preview before anything is added."
+msgstr ""
+
+#: content/demo/items.php:100
+msgid "We have two years of history in a sheet. A preview step before importing is a must."
+msgstr ""
+
+#: content/demo/items.php:103
+msgid "Calendar view for deadlines"
+msgstr ""
+
+#: content/demo/items.php:104
+msgid "See everything with a due date on a month or week calendar, and drag an entry to another day to move its deadline."
+msgstr ""
+
+#: content/demo/items.php:115
+msgid "Automatic weekly summary email"
+msgstr ""
+
+#: content/demo/items.php:116
+msgid "One email on Monday morning with what moved last week, what is due next and which questions still need an answer."
+msgstr ""
+
+#: content/demo/items.php:127
+msgid "Dates shown in the wrong time zone"
+msgstr ""
+
+#: content/demo/items.php:128
+msgid "Reminders and due dates now use the time zone from your profile everywhere, including emails and exported files."
+msgstr ""
+
+#: content/demo/items.php:136
+msgid "Fixed in 4.2.1."
+msgstr ""
+
+#: content/demo/items.php:137
+msgid "Confirmed, my reminders arrive at the right hour again."
+msgstr ""
+
+#: content/demo/items.php:140
+msgid "Translate the app into more languages"
+msgstr ""
+
+#: content/demo/items.php:141
+msgid "Spanish, French and German come first, followed by languages that are written from right to left. We are looking for native speakers who want to help."
+msgstr ""
+
+#: content/demo/items.php:148
+msgid "Native German speaker here, happy to help with checking the texts."
+msgstr ""
+
+#: content/demo/items.php:151
+msgid "Undo for deleted entries"
+msgstr ""
+
+#: content/demo/items.php:152
+msgid "Show an Undo button for a few seconds after deleting something, and keep deleted entries in a bin for 30 days."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:58
+msgid "Set up and manage the roadmap, its changelog, settings and demo content."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:100
+msgid "Only check the input and say what would happen. Nothing is changed."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:107
+msgid "Must be true. Ask the owner first."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:146
+msgid "Ask the owner, then send confirm: true."
+msgstr ""
+
+#. translators: 1: field name, 2: list of values
+#. translators: 1: setting name, 2: list of values
+#: includes/Abilities/class-roadmap-abilities.php:306
+#: includes/class-roadmap-api.php:344
+#: includes/class-roadmap-settings-registry.php:277
+#, php-format
+msgid "%1$s must be one of: %2$s."
+msgstr ""
+
+#. translators: %s: product slug
+#: includes/Abilities/class-roadmap-abilities.php:325
+#, php-format
+msgid "There is no product \"%s\"."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:375
+msgid "Item ID, from list-items."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:379
+msgid "Status slug, from list-statuses."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:382
+msgid "Category IDs, from list-categories."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:394
+msgid "YYYY-MM-DD, or empty for none."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:395
+#: includes/Abilities/class-roadmap-abilities.php:396
+msgid "YYYY-MM-DD. Used by the Pro timeline."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:397
+msgid "Shown when the item is done."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:398
+msgid "A web address with more information."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:399
+msgid "How much work it is, in your own words. Shown with Pro."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:400
+msgid "Address of the GitHub issue. Shown with Pro."
+msgstr ""
+
+#. translators: %d: category ID
+#: includes/Abilities/class-roadmap-abilities.php:406
+#, php-format
+msgid "There is no category %d. Use list-categories."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:412
+msgid "Entry ID, from list-changelogs."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:415
+msgid "A short summary of the release."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:416
+msgid "For example 2.5.0."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:417
+msgid "YYYY-MM-DD."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:424
+msgid "The changes. type is a slug: new-feature, enhancement, fix, security or one the owner added."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:435
+#: includes/Abilities/class-roadmap-abilities.php:700
+msgid "Product slug. Empty means the default product."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:440
+msgid "List statuses"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:440
+msgid "The statuses, which are the columns of the board, in workflow order."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:440
+msgid "Create a status"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:440
+msgid "Add a status. The board shows it as a new column after the active ones."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:441
+msgid "List categories"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:441
+msgid "The categories items can have."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:441
+msgid "Create a category"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:441
+msgid "Add a category for items."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:468
+msgid "Optional."
+msgstr ""
+
+#. translators: %s: name
+#: includes/Abilities/class-roadmap-abilities.php:475
+#, php-format
+msgid "\"%s\" already exists."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:485
+msgid "Describe Product Roadmap"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:486
+msgid "What the product is for, its version, whether Pro is active, and what can be seeded and configured."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:500
+msgid "A public roadmap where visitors vote, comment and suggest ideas, with a changelog of what was released."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:510
+msgid "Roadmap items with votes and comments"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:515
+msgid "Changelog entries"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:533
+msgid "Get settings"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:534
+msgid "The settings with their value, default and choices. Search in plain words, or ask for one section."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:537
+msgid "Words to look for, for example \"guest votes\"."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:538
+msgid "Section ID, from describe."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:552
+msgid "Update settings"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:553
+msgid "Change settings by ID. When one value is wrong, nothing is changed. The answer has the old values, so a change can be put back."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:559
+msgid "Setting ID => new value, with the IDs from get-settings."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:572
+msgid "Get setup state"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:573
+msgid "Whether the roadmap is ready to use, step by step, with what is missing and where to fix it."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:581
+msgid "Run setup"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:582
+msgid "Do what the setup wizard does: name the product, and create the missing statuses, product and page. What the owner already set is kept."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:586
+msgid "For example the name of the app. Empty means the site title."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:587
+#: includes/class-roadmap-settings-registry.php:69
+#: includes/class-roadmap-settings.php:624
+msgid "e.g., Feature, Task, Story"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:588
+#: includes/class-roadmap-settings-registry.php:76
+#: includes/class-roadmap-settings.php:630
+msgid "e.g., Features, Tasks, Stories"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:597
+msgid "Get demo state"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:598
+msgid "Whether demo content is on the site, and how much."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:607
+msgid "Add demo content"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:608
+msgid "Add realistic roadmap items with votes and comments, and changelog entries. Sends no email. A second run adds nothing."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:626
+msgid "Passed to the wbcom_demo_content filter, which can rewrite the words."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:632
+msgid "User IDs to use as authors, voters and commenters."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:636
+msgid "First day of the demo, YYYY-MM-DD. Default 90 days ago."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:637
+msgid "next_step of the previous answer. This demo needs one step, so it is never set."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:647
+msgid "Remove demo content"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:648
+msgid "Delete the demo items and changelog entries for good, with every vote and comment on them. The owner's own content stays. A demo from before 1.8.3 has no mark and is deleted by hand."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:658
+msgid "Would be removed."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:662
+msgid "Get site overview"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:663
+msgid "How many published items, items waiting for review, votes, comments and changelog entries there are."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:696
+msgid "List roadmap items"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:697
+msgid "Published items of one product. Filter by status, category or words, and sort by votes, comments, priority or date."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:701
+msgid "Status slug."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:702
+msgid "Category slug."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:703
+msgid "Words in the title or text."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:716
+msgid "Get a roadmap item"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:717
+msgid "One item with all its details, published or not."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:728
+msgid "Create a roadmap item"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:729
+msgid "Publish a new item. Without a status it gets the one from the Default Status setting."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:740
+msgid "Update a roadmap item"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:741
+msgid "Change the fields you send and keep the rest. A new status emails the people who follow the item, when notifications are on. The answer has the old item too."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:762
+msgid "Delete a roadmap item"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:763
+msgid "Move an item to the Trash. Its votes and comments stay with it until the Trash is emptied."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:771
+msgid "This item is already in the Trash."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:777
+msgid "List items waiting for review"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:778
+msgid "Suggestions from members that are not published yet, newest first."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:798
+msgid "Publish an item waiting for review"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:799
+msgid "Approve a suggestion, so visitors see it on the roadmap."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:802
+msgid "Item ID, from list-pending-items."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:808
+msgid "No item with this ID is waiting for review."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:820
+msgid "List changelog entries"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:821
+msgid "Published releases, newest first."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:831
+msgid "Get a changelog entry"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:832
+msgid "One release with its list of changes."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:843
+msgid "Create a changelog entry"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:844
+msgid "Publish a release. Without a release date it gets today."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:855
+msgid "Update a changelog entry"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:856
+msgid "Change the fields you send and keep the rest; items replaces the whole list. The answer has the old entry too."
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:875
+msgid "Delete a changelog entry"
+msgstr ""
+
+#: includes/Abilities/class-roadmap-abilities.php:876
+msgid "Move a release to the Trash."
+msgstr ""
+
+#. translators: %s: field name
+#: includes/class-roadmap-api.php:391
+#, php-format
+msgid "%s is not a valid date. Use YYYY-MM-DD."
+msgstr ""
+
+#: includes/class-roadmap-api.php:616
+msgid "This content is protected by a password. Open its page to enter the password."
+msgstr ""
+
+#: includes/class-roadmap-api.php:744
 msgid "You are doing that too often. Please slow down and try again shortly."
 msgstr ""
 
-#: includes/class-roadmap-api.php:702
+#: includes/class-roadmap-api.php:836
 msgid "Your vote could not be saved. Please try again."
 msgstr ""
 
-#: includes/class-roadmap-api.php:861
+#: includes/class-roadmap-api.php:1000
 msgid "Thank you for your suggestion!"
 msgstr ""
 
-#: includes/class-roadmap-api.php:868
+#: includes/class-roadmap-api.php:1007
 msgid "Failed to submit suggestion"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1157
+#: includes/class-roadmap-api.php:1249
+msgid "Please enter a title."
+msgstr ""
+
+#: includes/class-roadmap-api.php:1311
 msgid "Failed to create item"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1213
+#: includes/class-roadmap-api.php:1371
 msgid "Failed to update item"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1225
+#: includes/class-roadmap-api.php:1383
 msgid "Failed to delete item"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1364
+#: includes/class-roadmap-api.php:1527
 msgid "Invalid roadmap item"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1399
+#: includes/class-roadmap-api.php:1562
 msgid "Failed to add comment"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1406
+#: includes/class-roadmap-api.php:1569
 msgid "Comment added successfully"
 msgstr ""
 
-#: includes/class-roadmap-api.php:1475
+#: includes/class-roadmap-api.php:1638
 msgid "Multiple products require the Pro version. Use product=main for free version."
 msgstr ""
 
-#: includes/class-roadmap-api.php:1522
+#: includes/class-roadmap-api.php:1685
 msgid "Changelog not found"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:75
 #: includes/class-roadmap-changelog.php:76
-#: includes/class-roadmap-changelog.php:201
+#: includes/class-roadmap-changelog.php:77
+#: includes/class-roadmap-changelog.php:202
 #: templates/archive-roadmap_changelog.php:120
 #: templates/single-roadmap_changelog.php:39
 msgid "Changelog"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:89
 #: includes/class-roadmap-changelog.php:90
-#: includes/class-roadmap-changelog.php:211
+#: includes/class-roadmap-changelog.php:91
+#: includes/class-roadmap-changelog.php:212
 msgid "All Changelogs"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:98
 #: includes/class-roadmap-changelog.php:99
-#: includes/class-roadmap-changelog.php:203
+#: includes/class-roadmap-changelog.php:100
+#: includes/class-roadmap-changelog.php:204
 #: includes/class-roadmap-cpt.php:112
 msgid "Add New"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:107
 #: includes/class-roadmap-changelog.php:108
-#: includes/class-roadmap-changelog.php:355
-#: includes/class-roadmap-changelog.php:363
+#: includes/class-roadmap-changelog.php:109
+#: includes/class-roadmap-changelog.php:372
+#: includes/class-roadmap-changelog.php:380
 msgid "Change Types"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:200
-#: includes/class-roadmap-changelog.php:202
+#: includes/class-roadmap-changelog.php:201
+#: includes/class-roadmap-changelog.php:203
 msgid "Changelogs"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:204
+#: includes/class-roadmap-changelog.php:205
 msgid "Add New Changelog"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:205
+#: includes/class-roadmap-changelog.php:206
 msgid "Edit Changelog"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:206
+#: includes/class-roadmap-changelog.php:207
 msgid "New Changelog"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:207
+#: includes/class-roadmap-changelog.php:208
 msgid "View Changelog"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:208
+#: includes/class-roadmap-changelog.php:209
 msgid "Search Changelogs"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:209
+#: includes/class-roadmap-changelog.php:210
 msgid "No changelogs found"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:210
+#: includes/class-roadmap-changelog.php:211
 msgid "No changelogs found in trash"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:356
+#: includes/class-roadmap-changelog.php:373
 msgid "Change Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:357
+#: includes/class-roadmap-changelog.php:374
 msgid "Search Change Types"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:358
+#: includes/class-roadmap-changelog.php:375
 msgid "All Change Types"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:359
+#: includes/class-roadmap-changelog.php:376
 msgid "Edit Change Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:360
+#: includes/class-roadmap-changelog.php:377
 msgid "Update Change Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:361
+#: includes/class-roadmap-changelog.php:378
 msgid "Add New Change Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:362
+#: includes/class-roadmap-changelog.php:379
 msgid "New Change Type Name"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:400
+#: includes/class-roadmap-changelog.php:417
 msgid "New Feature"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:406
+#: includes/class-roadmap-changelog.php:423
 msgid "Enhancement"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:412
+#: includes/class-roadmap-changelog.php:429
 msgid "Fix"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:418
+#: includes/class-roadmap-changelog.php:435
 msgid "Update"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:424
+#: includes/class-roadmap-changelog.php:441
 msgid "Deprecated"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:430
+#: includes/class-roadmap-changelog.php:447
+#: includes/Demo/class-roadmap-demo.php:288
 msgid "Security"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:436
+#: includes/class-roadmap-changelog.php:453
 msgid "Breaking Change"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:463
+#: includes/class-roadmap-changelog.php:480
 msgid "Release Details"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:472
+#: includes/class-roadmap-changelog.php:489
 msgid "Changelog Items"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:492
+#: includes/class-roadmap-changelog.php:509
 #: templates/single-roadmap_changelog.php:50
 msgid "Version"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:504
+#: includes/class-roadmap-changelog.php:521
 msgid "Release Date"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:515
+#: includes/class-roadmap-changelog.php:532
 msgid "Release Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:518
+#: includes/class-roadmap-changelog.php:535
 msgid "-- Select Type --"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:520
+#: includes/class-roadmap-changelog.php:537
 msgid "Major (Breaking changes)"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:523
+#: includes/class-roadmap-changelog.php:540
 msgid "Minor (New features)"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:526
+#: includes/class-roadmap-changelog.php:543
 msgid "Patch (Bug fixes)"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:555
+#: includes/class-roadmap-changelog.php:572
 msgid "Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:556
-#: includes/class-roadmap-settings.php:1572
-#: includes/class-roadmap-shortcode.php:992
+#: includes/class-roadmap-changelog.php:573
+#: includes/class-roadmap-settings.php:1634
+#: includes/class-roadmap-shortcode.php:993
 msgid "Description"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:574
+#: includes/class-roadmap-changelog.php:591
 msgid "Add Item"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:598
+#: includes/class-roadmap-changelog.php:614
+msgid "Change type"
+msgstr ""
+
+#: includes/class-roadmap-changelog.php:615
 msgid "Select Type"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:617
+#: includes/class-roadmap-changelog.php:634
 msgid "Describe the change..."
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:621
+#: includes/class-roadmap-changelog.php:635
+msgid "Description of the change"
+msgstr ""
+
+#: includes/class-roadmap-changelog.php:639
 msgid "Remove"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:1248
+#: includes/class-roadmap-changelog.php:1272
 #: templates/single-roadmap_changelog.php:75
 msgid "Major Release"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:1249
+#: includes/class-roadmap-changelog.php:1273
 #: templates/single-roadmap_changelog.php:76
 msgid "Minor Release"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:1250
+#: includes/class-roadmap-changelog.php:1274
 #: templates/archive-roadmap_changelog.php:194
 #: templates/single-roadmap_changelog.php:77
 msgid "Patch"
 msgstr ""
 
-#: includes/class-roadmap-changelog.php:1272
+#: includes/class-roadmap-changelog.php:1296
 msgid "Changes"
 msgstr ""
 
 #. translators: %s: Product name
 #: includes/class-roadmap-cpt.php:103
 #: includes/class-roadmap-cpt.php:109
-#: includes/class-roadmap-setup-wizard.php:629
+#: includes/class-roadmap-setup.php:96
 #, php-format
 msgid "%s Roadmap"
 msgstr ""
@@ -304,7 +939,7 @@ msgstr ""
 
 #. translators: %s: Singular item label
 #: includes/class-roadmap-cpt.php:120
-#: includes/class-roadmap-shortcode.php:952
+#: includes/class-roadmap-shortcode.php:953
 #, php-format
 msgid "Edit %s"
 msgstr ""
@@ -329,7 +964,7 @@ msgstr ""
 
 #. translators: %s: Plural item label (lowercase)
 #: includes/class-roadmap-cpt.php:140
-#: includes/class-roadmap-shortcode.php:926
+#: includes/class-roadmap-shortcode.php:927
 #, php-format
 msgid "No %s found"
 msgstr ""
@@ -348,13 +983,14 @@ msgstr ""
 
 #: includes/class-roadmap-cpt.php:181
 #: includes/class-roadmap-cpt.php:189
-#: includes/class-roadmap-settings.php:94
-#: includes/class-roadmap-settings.php:95
+#: includes/class-roadmap-settings.php:96
+#: includes/class-roadmap-settings.php:97
+#: includes/class-roadmap-setup.php:138
 msgid "Statuses"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:182
-#: includes/class-roadmap-shortcode.php:993
+#: includes/class-roadmap-shortcode.php:994
 msgid "Status"
 msgstr ""
 
@@ -363,7 +999,7 @@ msgid "Search Statuses"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:184
-#: includes/class-roadmap-shortcode.php:941
+#: includes/class-roadmap-shortcode.php:942
 msgid "All Statuses"
 msgstr ""
 
@@ -385,14 +1021,14 @@ msgstr ""
 
 #: includes/class-roadmap-cpt.php:206
 #: includes/class-roadmap-cpt.php:214
-#: includes/class-roadmap-settings.php:103
-#: includes/class-roadmap-settings.php:104
-#: includes/class-roadmap-shortcode.php:1088
+#: includes/class-roadmap-settings.php:105
+#: includes/class-roadmap-settings.php:106
+#: includes/class-roadmap-shortcode.php:1086
 msgid "Categories"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:207
-#: includes/class-roadmap-shortcode.php:994
+#: includes/class-roadmap-shortcode.php:995
 msgid "Category"
 msgstr ""
 
@@ -401,7 +1037,7 @@ msgid "Search Categories"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:209
-#: includes/class-roadmap-shortcode.php:942
+#: includes/class-roadmap-shortcode.php:943
 msgid "All Categories"
 msgstr ""
 
@@ -423,10 +1059,10 @@ msgstr ""
 
 #: includes/class-roadmap-cpt.php:231
 #: includes/class-roadmap-cpt.php:239
-#: includes/class-roadmap-settings.php:65
-#: includes/class-roadmap-settings.php:66
-#: includes/class-roadmap-settings.php:360
-#: includes/class-roadmap-settings.php:909
+#: includes/class-roadmap-settings.php:67
+#: includes/class-roadmap-settings.php:68
+#: includes/class-roadmap-settings.php:362
+#: includes/class-roadmap-settings.php:952
 msgid "Products"
 msgstr ""
 
@@ -440,7 +1076,7 @@ msgid "Search Products"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:234
-#: includes/class-roadmap-shortcode.php:1050
+#: includes/class-roadmap-shortcode.php:1051
 msgid "All Products"
 msgstr ""
 
@@ -453,7 +1089,7 @@ msgid "Update Product"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:237
-#: includes/class-roadmap-settings.php:931
+#: includes/class-roadmap-settings.php:974
 msgid "Add New Product"
 msgstr ""
 
@@ -462,32 +1098,34 @@ msgid "New Product Name"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:321
-#: includes/class-roadmap-demo-import.php:399
+#: includes/Demo/class-roadmap-demo.php:278
 msgid "Planned"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:322
-#: includes/class-roadmap-demo-import.php:400
-#: includes/class-roadmap-settings.php:370
+#: includes/class-roadmap-settings.php:372
+#: includes/Demo/class-roadmap-demo.php:279
 msgid "In Progress"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:323
-#: includes/class-roadmap-demo-import.php:401
+#: includes/Demo/class-roadmap-demo.php:280
 msgid "Completed"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:324
-#: includes/class-roadmap-demo-import.php:402
+#: includes/Demo/class-roadmap-demo.php:281
 msgid "On Hold"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:325
-#: includes/class-roadmap-demo-import.php:403
+#: includes/Demo/class-roadmap-demo.php:282
 msgid "Under Review"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:338
+#: includes/class-roadmap-setup.php:29
+#: includes/class-roadmap-setup.php:50
 msgid "Main Product"
 msgstr ""
 
@@ -496,13 +1134,13 @@ msgid "Roadmap Item Details"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:414
-#: includes/class-roadmap-settings.php:1438
+#: includes/class-roadmap-settings.php:1500
 msgid "Pro Features"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:444
 #: includes/class-roadmap-shortcode.php:131
-#: includes/class-roadmap-shortcode.php:995
+#: includes/class-roadmap-shortcode.php:996
 msgid "Priority"
 msgstr ""
 
@@ -512,25 +1150,25 @@ msgstr ""
 
 #: includes/class-roadmap-cpt.php:448
 #: includes/class-roadmap-shortcode.php:97
-#: includes/class-roadmap-shortcode.php:997
+#: includes/class-roadmap-shortcode.php:998
 msgid "Low"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:449
 #: includes/class-roadmap-shortcode.php:98
-#: includes/class-roadmap-shortcode.php:998
+#: includes/class-roadmap-shortcode.php:999
 msgid "Medium"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:450
 #: includes/class-roadmap-shortcode.php:99
-#: includes/class-roadmap-shortcode.php:999
+#: includes/class-roadmap-shortcode.php:1000
 msgid "High"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:451
 #: includes/class-roadmap-shortcode.php:100
-#: includes/class-roadmap-shortcode.php:1000
+#: includes/class-roadmap-shortcode.php:1001
 msgid "Critical"
 msgstr ""
 
@@ -539,7 +1177,7 @@ msgid "Set the priority level for this item."
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:458
-#: includes/class-roadmap-shortcode.php:1038
+#: includes/class-roadmap-shortcode.php:1039
 msgid "Progress"
 msgstr ""
 
@@ -556,7 +1194,7 @@ msgid "Notes about what was completed (shown to customers on completed items)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:476
-#: includes/class-roadmap-shortcode.php:996
+#: includes/class-roadmap-shortcode.php:997
 msgid "Target Date"
 msgstr ""
 
@@ -565,7 +1203,7 @@ msgid "Expected completion date"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:483
-#: includes/class-roadmap-shortcode.php:1039
+#: includes/class-roadmap-shortcode.php:1040
 msgid "Start Date"
 msgstr ""
 
@@ -574,7 +1212,7 @@ msgid "When work begins on this item"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:490
-#: includes/class-roadmap-shortcode.php:1040
+#: includes/class-roadmap-shortcode.php:1041
 msgid "End Date"
 msgstr ""
 
@@ -583,42 +1221,42 @@ msgid "When work was completed"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:497
-#: includes/class-roadmap-shortcode.php:1041
+#: includes/class-roadmap-shortcode.php:1042
 msgid "Effort Estimate"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:500
-#: includes/class-roadmap-shortcode.php:1095
+#: includes/class-roadmap-shortcode.php:1093
 msgid "-- Select Effort --"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:501
-#: includes/class-roadmap-shortcode.php:1096
+#: includes/class-roadmap-shortcode.php:1094
 msgid "XS - Very Small (1-2 days)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:502
-#: includes/class-roadmap-shortcode.php:1097
+#: includes/class-roadmap-shortcode.php:1095
 msgid "S - Small (3-5 days)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:503
-#: includes/class-roadmap-shortcode.php:1098
+#: includes/class-roadmap-shortcode.php:1096
 msgid "M - Medium (1-2 weeks)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:504
-#: includes/class-roadmap-shortcode.php:1099
+#: includes/class-roadmap-shortcode.php:1097
 msgid "L - Large (2-4 weeks)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:505
-#: includes/class-roadmap-shortcode.php:1100
+#: includes/class-roadmap-shortcode.php:1098
 msgid "XL - Extra Large (1-2 months)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:506
-#: includes/class-roadmap-shortcode.php:1101
+#: includes/class-roadmap-shortcode.php:1099
 msgid "XXL - Huge (2+ months)"
 msgstr ""
 
@@ -627,7 +1265,7 @@ msgid "Estimated effort required"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:513
-#: includes/class-roadmap-shortcode.php:1093
+#: includes/class-roadmap-shortcode.php:1091
 msgid "GitHub Issue URL"
 msgstr ""
 
@@ -636,7 +1274,7 @@ msgid "Link to related GitHub issue"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:521
-#: includes/class-roadmap-shortcode.php:1009
+#: includes/class-roadmap-shortcode.php:1010
 msgid "External Link"
 msgstr ""
 
@@ -653,8 +1291,8 @@ msgid "Total number of votes (automatically calculated)"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:551
-#: includes/class-roadmap-settings.php:1396
-#: includes/class-roadmap-shortcode.php:1048
+#: includes/class-roadmap-settings.php:1458
+#: includes/class-roadmap-shortcode.php:1049
 msgid "Pro Feature"
 msgstr ""
 
@@ -668,12 +1306,12 @@ msgid "Source"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:1081
-#: includes/class-roadmap-shortcode.php:986
+#: includes/class-roadmap-shortcode.php:987
 msgid "Suggested"
 msgstr ""
 
 #: includes/class-roadmap-cpt.php:1086
-#: includes/class-roadmap-shortcode.php:1113
+#: includes/class-roadmap-shortcode.php:1111
 msgid "Created"
 msgstr ""
 
@@ -723,136 +1361,33 @@ msgstr ""
 msgid "\"%s\" has been rejected and moved to trash."
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:52
+#: includes/class-roadmap-demo-import.php:54
 msgid "Welcome to Product Roadmap!"
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:53
+#: includes/class-roadmap-demo-import.php:55
 msgid "Get started quickly by importing demo content to see how the plugin works."
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:57
+#: includes/class-roadmap-demo-import.php:59
 msgid "Run Setup Wizard"
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:60
+#: includes/class-roadmap-demo-import.php:62
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:74
+#: includes/class-roadmap-demo-import.php:76
+#: includes/class-roadmap-demo-import.php:90
 msgid "Permission denied."
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:117
-msgid "New features and enhancements"
+#: includes/class-roadmap-demo-import.php:96
+msgid "Demo content removed."
 msgstr ""
 
-#: includes/class-roadmap-demo-import.php:118
-msgid "Improvements to existing functionality"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:119
-msgid "Bug fixes and issues"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:120
-msgid "Backend and infrastructure updates"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:142
-msgid "Dark Mode Support"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:143
-msgid "Add a dark mode toggle to provide users with a comfortable viewing experience in low-light environments. This feature will include automatic theme switching based on system preferences and a manual toggle in the user interface."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:151
-msgid "Mobile App Development"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:152
-msgid "Develop native mobile applications for iOS and Android platforms. The apps will provide core functionality with offline support and push notifications for important updates."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:159
-msgid "Advanced Search Filters"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:160
-msgid "Implement advanced search capabilities with filters for date ranges, categories, tags, and custom fields. Include saved search functionality for frequently used queries."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:168
-msgid "Performance Optimization"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:169
-msgid "Optimize database queries and implement caching strategies to improve page load times. Target is to achieve 50% faster load times for large datasets."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:177
-msgid "Email Notification System"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:178
-msgid "Build a comprehensive email notification system that allows users to subscribe to updates for specific items or categories. Include customizable email templates and frequency settings."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:185
-msgid "Fix Export Function Memory Issue"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:186
-msgid "Resolve the memory exhaustion error that occurs when exporting large datasets. Implement chunked processing to handle exports of any size."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:193
-msgid "API Rate Limiting"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:194
-msgid "Implement rate limiting for API endpoints to prevent abuse and ensure fair usage. Include configurable limits per user and IP address."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:201
-msgid "Multi-language Support"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:202
-msgid "Add full internationalization support with translations for major languages. Include RTL language support and locale-specific formatting."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:209
-msgid "Dashboard Widgets"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:210
-msgid "Create customizable dashboard widgets showing roadmap statistics, recent updates, and voting trends. Allow users to arrange and configure widgets to their preference."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:217
-msgid "Backup and Restore"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:218
-msgid "Implement automated backup functionality with scheduled backups and one-click restore options. Include selective backup for specific data types."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:225
-msgid "Social Media Integration"
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:226
-msgid "Add social media sharing capabilities and integration with major platforms. Allow users to share roadmap items and updates on Twitter, LinkedIn, and Facebook."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:304
-msgid "This would be a great addition! Looking forward to seeing this implemented."
-msgstr ""
-
-#: includes/class-roadmap-demo-import.php:305
-msgid "Demo User"
+#: includes/class-roadmap-demo-import.php:96
+msgid "Demo content added."
 msgstr ""
 
 #: includes/class-roadmap-notifications.php:66
@@ -951,843 +1486,1021 @@ msgstr ""
 
 #: includes/class-roadmap-notifications.php:274
 #: includes/class-roadmap-notifications.php:275
-#: includes/class-roadmap-shortcode.php:1089
+#: includes/class-roadmap-shortcode.php:1087
 msgid "None"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:42
-#: includes/class-roadmap-settings.php:43
-#: includes/class-roadmap-shortcode.php:1058
+#: includes/class-roadmap-settings-registry.php:49
+#: includes/class-roadmap-setup.php:126
+msgid "Roadmap > Settings > General"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:53
+msgid "Roadmap > Settings > Notifications"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:61
+#: includes/class-roadmap-settings.php:613
+#: includes/class-roadmap-setup-wizard.php:271
+#: includes/class-roadmap-setup.php:122
+#: includes/class-roadmap-setup.php:186
+msgid "Product Name"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:62
+#: includes/class-roadmap-settings.php:616
+msgid "The name of your product or project."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:68
+#: includes/class-roadmap-settings.php:621
+#: includes/class-roadmap-setup.php:187
+msgid "Item Label (Singular)"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:75
+#: includes/class-roadmap-settings.php:627
+#: includes/class-roadmap-setup.php:188
+msgid "Item Label (Plural)"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:81
+#: includes/class-roadmap-settings.php:644
+#: includes/class-roadmap-settings.php:1092
+msgid "Default Status"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:82
+#: includes/class-roadmap-settings.php:653
+msgid "Default status for new items."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:88
+#: includes/class-roadmap-settings.php:657
+msgid "Items Per Page"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:89
+#: includes/class-roadmap-settings.php:661
+msgid "Items to show per page."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:93
+#: includes/class-roadmap-setup-wizard.php:346
+#: includes/class-roadmap-setup.php:206
+msgid "Guest Voting"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:94
+msgid "On: anyone can vote. Off: only logged-in users."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:99
+#: includes/class-roadmap-settings.php:680
+#: includes/class-roadmap-settings.php:697
+msgid "Logged in users only"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:100
+#: includes/class-roadmap-settings.php:687
+msgid "Who Can Suggest Ideas"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:101
+msgid "On: only logged-in users. Off: anyone, including guests."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:101
+#: includes/class-roadmap-settings.php:702
+msgid "Guest suggestions require Pro addon."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:105
+#: includes/class-roadmap-settings.php:726
+#: includes/class-roadmap-setup-wizard.php:336
+#: includes/class-roadmap-setup.php:205
+msgid "Enable Voting"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:106
+#: includes/class-roadmap-settings.php:727
+msgid "Allow users to vote on roadmap items."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:110
+#: includes/class-roadmap-settings.php:738
+#: includes/class-roadmap-setup-wizard.php:356
+#: includes/class-roadmap-setup.php:207
+msgid "Enable Comments"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:111
+#: includes/class-roadmap-settings.php:739
+msgid "Allow users to comment on items."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:115
+#: includes/class-roadmap-settings.php:750
+msgid "User Suggestions"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:116
+#: includes/class-roadmap-settings.php:751
+msgid "Let users submit feature ideas."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:120
+#: includes/class-roadmap-settings.php:761
+msgid "Auto-approve user suggestions"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:121
+#: includes/class-roadmap-settings.php:763
+msgid "Automatically publish user suggestions without manual review. Use with caution."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:126
+#: includes/class-roadmap-settings.php:767
+msgid "Default Status for Suggestions"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:127
+#: includes/class-roadmap-settings.php:776
+msgid "Status assigned to user-submitted suggestions (when auto-approve is enabled)."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:131
+#: includes/class-roadmap-settings.php:846
+msgid "Enable Email Notifications"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:132
+#: includes/class-roadmap-settings.php:847
+msgid "Receive email alerts for roadmap activity."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:137
+#: includes/class-roadmap-settings.php:852
+msgid "Notification Email Addresses"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:138
+#: includes/class-roadmap-settings.php:858
+msgid "Enter one email address per line. All addresses will receive notification emails. Leave empty to use the admin email."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:142
+#: includes/class-roadmap-settings.php:877
+msgid "New Votes"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:143
+#: includes/class-roadmap-settings.php:878
+msgid "When users vote on roadmap items"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:147
+#: includes/class-roadmap-settings.php:888
+msgid "New Comments"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:148
+#: includes/class-roadmap-settings.php:889
+msgid "When users comment on items"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:152
+#: includes/class-roadmap-settings.php:899
+msgid "New Suggestions"
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:153
+#: includes/class-roadmap-settings.php:900
+msgid "When users submit feature suggestions"
+msgstr ""
+
+#. translators: 1: setting name, 2: the text that is not an address
+#: includes/class-roadmap-settings-registry.php:289
+#, php-format
+msgid "%1$s: \"%2$s\" is not an email address."
+msgstr ""
+
+#. translators: %s: setting name
+#: includes/class-roadmap-settings-registry.php:296
+#, php-format
+msgid "%s must be a colour like #4f46e5."
+msgstr ""
+
+#. translators: %s: setting ID
+#: includes/class-roadmap-settings-registry.php:317
+#, php-format
+msgid "There is no setting \"%s\"."
+msgstr ""
+
+#: includes/class-roadmap-settings-registry.php:350
+msgid "Nothing was changed."
+msgstr ""
+
+#: includes/class-roadmap-settings.php:44
+#: includes/class-roadmap-settings.php:45
+#: includes/class-roadmap-shortcode.php:1059
 #: templates/single-roadmap_item.php:70
 msgid "Roadmap"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:54
-#: includes/class-roadmap-settings.php:55
+#: includes/class-roadmap-settings.php:56
+#: includes/class-roadmap-settings.php:57
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:76
-#: includes/class-roadmap-settings.php:77
-#: includes/class-roadmap-shortcode.php:1020
+#: includes/class-roadmap-settings.php:78
+#: includes/class-roadmap-settings.php:79
+#: includes/class-roadmap-shortcode.php:1021
 msgid "All Items"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:85
-#: includes/class-roadmap-settings.php:86
-#: includes/class-roadmap-settings.php:425
-#: includes/class-roadmap-shortcode.php:1087
+#: includes/class-roadmap-settings.php:87
+#: includes/class-roadmap-settings.php:88
+#: includes/class-roadmap-settings.php:427
+#: includes/class-roadmap-shortcode.php:1085
 msgid "Add New Item"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:112
-#: includes/class-roadmap-settings.php:113
-#: includes/class-roadmap-settings.php:436
-#: includes/class-roadmap-settings.php:1030
-#: includes/class-roadmap-setup-wizard.php:215
+#: includes/class-roadmap-settings.php:114
+#: includes/class-roadmap-settings.php:115
+#: includes/class-roadmap-settings.php:438
+#: includes/class-roadmap-settings.php:1073
+#: includes/class-roadmap-setup-wizard.php:219
 msgid "Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:213
+#: includes/class-roadmap-settings.php:215
 msgid "Feature"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:214
-#: includes/class-roadmap-settings.php:711
-#: includes/class-roadmap-settings.php:1071
+#: includes/class-roadmap-settings.php:216
+#: includes/class-roadmap-settings.php:715
+#: includes/class-roadmap-settings.php:1114
+#: includes/Demo/class-roadmap-demo.php:285
 msgid "Features"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:350
+#: includes/class-roadmap-settings.php:352
 msgid "Roadmap Dashboard"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:355
+#: includes/class-roadmap-settings.php:357
 msgid "Total Items"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:364
+#: includes/class-roadmap-settings.php:366
 msgid "Pro feature"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:399
+#: includes/class-roadmap-settings.php:401
 msgid "Recent Items"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:417
+#: includes/class-roadmap-settings.php:419
 msgid "No items yet."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:422
+#: includes/class-roadmap-settings.php:424
 msgid "Quick Actions"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:428
+#: includes/class-roadmap-settings.php:430
 msgid "Manage Products"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:431
+#: includes/class-roadmap-settings.php:433
 msgid "Upgrade to Pro to manage multiple products"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:432
+#: includes/class-roadmap-settings.php:434
 msgid "Manage Products (Pro)"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:460
+#: includes/class-roadmap-settings.php:462
 msgid "Roadmap Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:462
+#: includes/class-roadmap-settings.php:464
 msgid "Configure your roadmap settings to match your workflow and requirements."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:473
+#: includes/class-roadmap-settings.php:475
 msgid "General"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:480
+#: includes/class-roadmap-settings.php:482
 msgid "Notifications"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:487
+#: includes/class-roadmap-settings.php:489
 msgid "Changelog Types"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:511
-#: includes/class-roadmap-settings.php:880
-#: includes/class-roadmap-shortcode.php:1049
+#: includes/class-roadmap-settings.php:513
+#: includes/class-roadmap-settings.php:923
+#: includes/class-roadmap-shortcode.php:1050
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:512
+#: includes/class-roadmap-settings.php:514
 msgid "Unlock advanced features like multiple products, timeline view, and more."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:514
-#: includes/class-roadmap-settings.php:1407
-#: includes/class-roadmap-settings.php:1448
+#: includes/class-roadmap-settings.php:516
+#: includes/class-roadmap-settings.php:1469
+#: includes/class-roadmap-settings.php:1510
 msgid "Get Pro Version"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:565
-#: includes/class-roadmap-settings.php:1090
+#: includes/class-roadmap-settings.php:567
+#: includes/class-roadmap-settings.php:1133
 msgid "Save Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:567
+#: includes/class-roadmap-settings.php:570
 msgid "Settings saved"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:597
+#: includes/class-roadmap-settings.php:601
 msgid "General Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:599
+#: includes/class-roadmap-settings.php:603
 msgid "Configure the basic settings for your roadmap."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:605
+#: includes/class-roadmap-settings.php:609
 msgid "Product Configuration"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:609
-#: includes/class-roadmap-setup-wizard.php:266
-msgid "Product Name"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:612
-msgid "The name of your product or project."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:617
-msgid "Item Label (Singular)"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:620
-msgid "e.g., Feature, Task, Story"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:623
-msgid "Item Label (Plural)"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:626
-msgid "e.g., Features, Tasks, Stories"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:635
+#: includes/class-roadmap-settings.php:639
 msgid "Display Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:640
-#: includes/class-roadmap-settings.php:1049
-msgid "Default Status"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:649
-msgid "Default status for new items."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:653
-msgid "Items Per Page"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:657
-msgid "Items to show per page."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:666
+#: includes/class-roadmap-settings.php:670
 msgid "Permissions & Access"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:670
+#: includes/class-roadmap-settings.php:674
 msgid "Who Can Vote"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:673
-#: includes/class-roadmap-settings.php:687
+#: includes/class-roadmap-settings.php:677
+#: includes/class-roadmap-settings.php:691
 msgid "Anyone (including guests)"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:676
-#: includes/class-roadmap-settings.php:693
-msgid "Logged in users only"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:679
+#: includes/class-roadmap-settings.php:683
 msgid "Control who can vote on roadmap items."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:683
-msgid "Who Can Suggest Ideas"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:689
+#: includes/class-roadmap-settings.php:693
 msgid "(Pro)"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:698
-msgid "Guest suggestions require Pro addon."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:699
+#: includes/class-roadmap-settings.php:703
 msgid "Currently only logged-in users can submit ideas."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:702
+#: includes/class-roadmap-settings.php:706
 msgid "Control who can submit new ideas."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:722
-#: includes/class-roadmap-setup-wizard.php:329
-msgid "Enable Voting"
+#: includes/class-roadmap-settings.php:789
+msgid "Demo Content"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:723
-msgid "Allow users to vote on roadmap items."
+#: includes/class-roadmap-settings.php:796
+msgid "Then mark it as deleted here to be able to add the new demo."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:734
-#: includes/class-roadmap-setup-wizard.php:349
-msgid "Enable Comments"
+#: includes/class-roadmap-settings.php:798
+msgid "Demo content is on this site. Removing it deletes the demo items and changelog entries for good, also the ones you edited, with every vote and comment on them. Your own content stays."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:735
-msgid "Allow users to comment on items."
+#: includes/class-roadmap-settings.php:800
+msgid "Add sample roadmap items with votes and comments, and changelog entries, to see how a busy roadmap looks. You can remove them again here. No emails are sent."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:746
-msgid "User Suggestions"
+#: includes/class-roadmap-settings.php:806
+msgid "This cannot be undone."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:747
-msgid "Let users submit feature ideas."
+#: includes/class-roadmap-settings.php:807
+msgid "Click again to remove"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:757
-msgid "Auto-approve user suggestions"
+#: includes/class-roadmap-settings.php:812
+msgid "Mark as Deleted"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:759
-msgid "Automatically publish user suggestions without manual review. Use with caution."
+#: includes/class-roadmap-settings.php:814
+msgid "Remove Demo Content"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:763
-msgid "Default Status for Suggestions"
+#: includes/class-roadmap-settings.php:814
+msgid "Add Demo Content"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:772
-msgid "Status assigned to user-submitted suggestions (when auto-approve is enabled)."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:784
+#: includes/class-roadmap-settings.php:827
 msgid "Email Notifications"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:786
+#: includes/class-roadmap-settings.php:829
 msgid "Configure email notifications to stay informed about roadmap activity."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:792
+#: includes/class-roadmap-settings.php:835
 msgid "Email Configuration"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:803
-msgid "Enable Email Notifications"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:804
-msgid "Receive email alerts for roadmap activity."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:809
-msgid "Notification Email Addresses"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:815
-msgid "Enter one email address per line. All addresses will receive notification emails. Leave empty to use the admin email."
-msgstr ""
-
-#: includes/class-roadmap-settings.php:823
+#: includes/class-roadmap-settings.php:866
 msgid "Notification Events"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:826
+#: includes/class-roadmap-settings.php:869
 msgid "Choose which events trigger email notifications."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:834
-msgid "New Votes"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:835
-msgid "When users vote on roadmap items"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:845
-msgid "New Comments"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:846
-msgid "When users comment on items"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:856
-msgid "New Suggestions"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:857
-msgid "When users submit feature suggestions"
-msgstr ""
-
-#: includes/class-roadmap-settings.php:869
+#: includes/class-roadmap-settings.php:912
 msgid "Pro Notification Features"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:874
+#: includes/class-roadmap-settings.php:917
 msgid "Custom email templates"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:875
+#: includes/class-roadmap-settings.php:918
 msgid "Multiple notification recipients"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:876
+#: includes/class-roadmap-settings.php:919
 msgid "Digest emails (daily/weekly)"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:877
+#: includes/class-roadmap-settings.php:920
 msgid "User notification preferences"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:911
+#: includes/class-roadmap-settings.php:954
 msgid "Manage your product roadmaps. Each product has its own roadmap that can be displayed using shortcodes."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:918
+#: includes/class-roadmap-settings.php:961
 #: templates/archive-roadmap_item.php:181
 msgid "No Products Yet"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:919
+#: includes/class-roadmap-settings.php:962
 msgid "Create your first product to start building roadmaps your users will love."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:923
+#: includes/class-roadmap-settings.php:966
 msgid "Create Your First Product"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:993
+#: includes/class-roadmap-settings.php:1036
 msgid "Item"
 msgid_plural "Items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-roadmap-settings.php:1000
-#: includes/class-roadmap-shortcode.php:929
+#: includes/class-roadmap-settings.php:1043
 msgid "Vote"
 msgid_plural "Votes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-roadmap-settings.php:1006
-#: includes/class-roadmap-settings.php:1294
+#: includes/class-roadmap-settings.php:1049
+#: includes/class-roadmap-settings.php:1356
 msgid "Shortcode"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1011
-#: includes/class-roadmap-settings.php:1310
-#: includes/class-roadmap-setup-wizard.php:470
+#: includes/class-roadmap-settings.php:1054
+#: includes/class-roadmap-settings.php:1372
+#: includes/class-roadmap-setup-wizard.php:481
 msgid "Copy to clipboard"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1021
+#: includes/class-roadmap-settings.php:1064
 msgid "View Items"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1026
+#: includes/class-roadmap-settings.php:1069
 #: templates/archive-roadmap_item.php:164
 msgid "View Roadmap"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1041
+#: includes/class-roadmap-settings.php:1084
 msgid "Product Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1074
+#: includes/class-roadmap-settings.php:1117
 msgid "Feature settings are controlled globally. Use the main settings page to enable/disable voting, comments, and suggestions."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1081
+#: includes/class-roadmap-settings.php:1124
 msgid "Theme Color"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1280
+#: includes/class-roadmap-settings.php:1342
 msgid "Error saving settings. Please try again."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1281
+#: includes/class-roadmap-settings.php:1343
 msgid "Copied!"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1282
+#: includes/class-roadmap-settings.php:1344
 msgid "Could not copy the shortcode. Select it and copy it manually."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1381
+#: includes/class-roadmap-settings.php:1443
 msgid "Template Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1383
+#: includes/class-roadmap-settings.php:1445
 msgid "Customize the appearance and layout of your roadmap."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1390
+#: includes/class-roadmap-settings.php:1452
 msgid "Template Options"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1397
+#: includes/class-roadmap-settings.php:1459
 msgid "Unlock multiple template layouts and customization options with the Pro version."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1399
+#: includes/class-roadmap-settings.php:1461
 msgid "Timeline view template"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1400
+#: includes/class-roadmap-settings.php:1462
 msgid "Grid view template"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1401
+#: includes/class-roadmap-settings.php:1463
 msgid "Kanban board template"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1402
+#: includes/class-roadmap-settings.php:1464
 msgid "Compact list template"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1403
+#: includes/class-roadmap-settings.php:1465
 msgid "Custom CSS editor"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1404
+#: includes/class-roadmap-settings.php:1466
 msgid "Dark mode support"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1423
+#: includes/class-roadmap-settings.php:1485
 msgid "Advanced Settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1425
+#: includes/class-roadmap-settings.php:1487
 msgid "Fine-tune your roadmap with advanced configuration options."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1432
+#: includes/class-roadmap-settings.php:1494
 msgid "More Advanced Options"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1439
+#: includes/class-roadmap-settings.php:1501
 msgid "Access more advanced settings and customization options with the Pro version."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1441
+#: includes/class-roadmap-settings.php:1503
 msgid "Custom post type slug"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1442
+#: includes/class-roadmap-settings.php:1504
 msgid "Advanced permissions"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1443
+#: includes/class-roadmap-settings.php:1505
 msgid "API access control"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1444
+#: includes/class-roadmap-settings.php:1506
 msgid "Export/Import settings"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1445
+#: includes/class-roadmap-settings.php:1507
 msgid "Database optimization"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1473
+#: includes/class-roadmap-settings.php:1535
 msgid "Changelog Badge Types"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1475
+#: includes/class-roadmap-settings.php:1537
 msgid "Customize the badge types used in your changelogs. Each type can have its own color scheme."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1481
+#: includes/class-roadmap-settings.php:1543
 msgid "Badge Types"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1489
+#: includes/class-roadmap-settings.php:1551
 msgid "Name"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1490
+#: includes/class-roadmap-settings.php:1552
 msgid "Slug"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1491
+#: includes/class-roadmap-settings.php:1553
 msgid "Preview"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1492
+#: includes/class-roadmap-settings.php:1554
 msgid "Text Color"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1493
+#: includes/class-roadmap-settings.php:1555
 msgid "Background"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1494
+#: includes/class-roadmap-settings.php:1556
 msgid "Actions"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1531
-#: includes/class-roadmap-shortcode.php:1012
+#: includes/class-roadmap-settings.php:1593
+#: includes/class-roadmap-shortcode.php:1013
 msgid "Edit"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1540
+#: includes/class-roadmap-settings.php:1602
 msgid "No changelog types found. They will be created automatically when you add your first changelog."
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1546
+#: includes/class-roadmap-settings.php:1608
 msgid "Manage All Types"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1555
+#: includes/class-roadmap-settings.php:1617
 msgid "How to Use Changelogs"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1558
+#: includes/class-roadmap-settings.php:1620
 msgid "To display your changelog on your site, use this shortcode:"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1563
-#: includes/class-roadmap-setup-wizard.php:472
+#: includes/class-roadmap-settings.php:1625
+#: includes/class-roadmap-setup-wizard.php:483
 msgid "Copy"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1567
+#: includes/class-roadmap-settings.php:1629
 msgid "Shortcode Options"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1571
+#: includes/class-roadmap-settings.php:1633
 msgid "Attribute"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1573
+#: includes/class-roadmap-settings.php:1635
 msgid "Example"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1579
+#: includes/class-roadmap-settings.php:1641
 msgid "Number of changelog entries to show"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1584
+#: includes/class-roadmap-settings.php:1646
 msgid "Filter by product slug (Pro)"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1589
+#: includes/class-roadmap-settings.php:1651
 msgid "Make versions expandable"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1662
+#: includes/class-roadmap-settings.php:1724
 msgid "Roadmap Submissions:"
 msgstr ""
 
 #. translators: %s: Number of pending submissions
-#: includes/class-roadmap-settings.php:1667
+#: includes/class-roadmap-settings.php:1729
 #, php-format
 msgid "You have %s pending submission awaiting review."
 msgid_plural "You have %s pending submissions awaiting review."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-roadmap-settings.php:1678
+#: includes/class-roadmap-settings.php:1740
 msgid "Review Now"
 msgstr ""
 
-#: includes/class-roadmap-settings.php:1705
+#: includes/class-roadmap-settings.php:1767
 msgid "You are not allowed to do that."
 msgstr ""
 
 #: includes/class-roadmap-setup-wizard.php:93
 #: includes/class-roadmap-setup-wizard.php:94
+#: includes/class-roadmap-setup-wizard.php:114
 msgid "Setup Wizard"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:189
+#: includes/class-roadmap-setup-wizard.php:193
 msgid "Welcome to Product Roadmap Setup"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:193
+#: includes/class-roadmap-setup-wizard.php:197
 msgid "You have already completed the setup wizard. You can review or update your settings below."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:201
+#: includes/class-roadmap-setup-wizard.php:205
 msgid "Resets the wizard. Your existing roadmap items are not affected."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:202
+#: includes/class-roadmap-setup-wizard.php:206
 msgid "Confirm start over"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:203
+#: includes/class-roadmap-setup-wizard.php:207
 msgid "Start Over"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:212
+#: includes/class-roadmap-setup-wizard.php:216
 msgid "Product Info"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:218
+#: includes/class-roadmap-setup-wizard.php:222
 msgid "Import Demo"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:221
+#: includes/class-roadmap-setup-wizard.php:225
 msgid "Finish"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:256
+#: includes/class-roadmap-setup-wizard.php:261
 msgid "Configure Your Product"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:257
+#: includes/class-roadmap-setup-wizard.php:262
+msgid "Let's personalize your roadmap. Start with one product; you can add more later under Roadmap > Products."
+msgstr ""
+
+#: includes/class-roadmap-setup-wizard.php:262
 msgid "Let's personalize your roadmap. In the free version, you can manage one product roadmap."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:273
+#: includes/class-roadmap-setup-wizard.php:278
 msgid "The name of your product or project (e.g., \"My App\", \"WordPress Plugin\")"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:278
+#: includes/class-roadmap-setup-wizard.php:283
 msgid "Item Labels"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:280
+#: includes/class-roadmap-setup-wizard.php:285
 msgid "Customize how roadmap items are labeled:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:282
+#: includes/class-roadmap-setup-wizard.php:287
 msgid "Singular:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:286
+#: includes/class-roadmap-setup-wizard.php:291
 msgid "(e.g., Feature, Task, Story)"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:289
+#: includes/class-roadmap-setup-wizard.php:294
 msgid "Plural:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:293
+#: includes/class-roadmap-setup-wizard.php:298
 msgid "(e.g., Features, Tasks, Stories)"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:300
+#: includes/class-roadmap-setup-wizard.php:306
 msgid "Pro Tip:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:301
+#: includes/class-roadmap-setup-wizard.php:307
 msgid "Need multiple products? The Pro version allows unlimited products with separate roadmaps for each."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:306
-#: includes/class-roadmap-setup-wizard.php:364
+#: includes/class-roadmap-setup-wizard.php:313
+#: includes/class-roadmap-setup-wizard.php:371
 msgid "Save & Continue"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:320
+#: includes/class-roadmap-setup-wizard.php:327
 msgid "Basic Settings"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:321
+#: includes/class-roadmap-setup-wizard.php:328
 msgid "Configure how users can interact with your roadmap."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:334
+#: includes/class-roadmap-setup-wizard.php:341
 msgid "Allow users to vote on roadmap items"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:339
-msgid "Guest Voting"
-msgstr ""
-
-#: includes/class-roadmap-setup-wizard.php:344
+#: includes/class-roadmap-setup-wizard.php:351
 msgid "Allow non-logged in users to vote"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:354
+#: includes/class-roadmap-setup-wizard.php:361
 msgid "Allow users to comment on roadmap items"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:362
-#: includes/class-roadmap-setup-wizard.php:422
+#: includes/class-roadmap-setup-wizard.php:369
+#: includes/class-roadmap-setup-wizard.php:433
 msgid "← Back"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:378
+#: includes/class-roadmap-setup-wizard.php:385
 msgid "Import Demo Content"
 msgstr ""
 
 #. translators: %s: Product name
-#: includes/class-roadmap-setup-wizard.php:381
+#: includes/class-roadmap-setup-wizard.php:388
 #, php-format
 msgid "Would you like to import demo content for \"%s\"? This helps you see how the roadmap works."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:389
+#: includes/class-roadmap-setup-wizard.php:396
 msgid "Demo content includes:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:391
-msgid "10 sample roadmap items with different statuses"
+#. translators: 1: number of roadmap items, 2: number of changelog entries
+#: includes/class-roadmap-setup-wizard.php:400
+#, php-format
+msgid "%1$d sample roadmap items with different statuses, and %2$d changelog entries"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:392
+#: includes/class-roadmap-setup-wizard.php:402
 msgid "Various priority levels and categories"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:393
+#: includes/class-roadmap-setup-wizard.php:403
 msgid "Example votes and comments"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:397
+#: includes/class-roadmap-setup-wizard.php:405
+msgid "You can remove it again with one click under Roadmap > Settings > General."
+msgstr ""
+
+#: includes/class-roadmap-setup-wizard.php:408
 msgid "Yes, import demo content"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:404
+#: includes/class-roadmap-setup-wizard.php:415
 msgid "Note:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:405
+#: includes/class-roadmap-setup-wizard.php:416
 msgid "A roadmap page already exists. The setup will use the existing page."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:406
+#: includes/class-roadmap-setup-wizard.php:417
 msgid "View existing page"
 msgstr ""
 
 #. translators: %s: Product name
-#: includes/class-roadmap-setup-wizard.php:414
+#: includes/class-roadmap-setup-wizard.php:425
 #, php-format
 msgid "After this step, we'll create a \"%s Roadmap\" page with the [roadmap] shortcode."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:424
+#: includes/class-roadmap-setup-wizard.php:435
 msgid "Import & Continue"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:426
+#: includes/class-roadmap-setup-wizard.php:437
 msgid "Skip"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:441
+#: includes/class-roadmap-setup-wizard.php:452
 msgid "🎉 Setup Complete!"
 msgstr ""
 
 #. translators: %s: Product name
-#: includes/class-roadmap-setup-wizard.php:444
+#: includes/class-roadmap-setup-wizard.php:455
 #, php-format
 msgid "Your %s roadmap is ready to use!"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:449
+#: includes/class-roadmap-setup-wizard.php:460
 msgid "Your Roadmap Page is Ready!"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:450
-msgid "We've created a page with your roadmap. You can view it now:"
-msgstr ""
-
-#: includes/class-roadmap-setup-wizard.php:453
-msgid "View Your Roadmap"
-msgstr ""
-
-#: includes/class-roadmap-setup-wizard.php:458
-msgid "Edit Page"
+#: includes/class-roadmap-setup-wizard.php:461
+msgid "This page shows your roadmap to visitors:"
 msgstr ""
 
 #: includes/class-roadmap-setup-wizard.php:464
+msgid "View Your Roadmap"
+msgstr ""
+
+#: includes/class-roadmap-setup-wizard.php:469
+msgid "Edit Page"
+msgstr ""
+
+#: includes/class-roadmap-setup-wizard.php:475
 msgid "Quick Start:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:465
+#: includes/class-roadmap-setup-wizard.php:476
 msgid "Add this shortcode to any page or post to display your roadmap:"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:478
+#: includes/class-roadmap-setup-wizard.php:489
 msgid "What's Next?"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:482
+#: includes/class-roadmap-setup-wizard.php:494
 msgid "Create a new page and add the [roadmap product=\"main\"] shortcode"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:487
+#: includes/class-roadmap-setup-wizard.php:500
 msgid "Add your first real roadmap item"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:492
+#: includes/class-roadmap-setup-wizard.php:505
 msgid "Configure advanced settings"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:500
+#: includes/class-roadmap-setup-wizard.php:513
 msgid "Go to Roadmap Dashboard"
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:504
-msgid "You can access this setup wizard anytime from the Roadmap menu."
+#: includes/class-roadmap-setup-wizard.php:517
+msgid "You can change these choices anytime under Roadmap > Settings."
 msgstr ""
 
-#: includes/class-roadmap-setup-wizard.php:538
+#: includes/class-roadmap-setup-wizard.php:551
+#: includes/class-roadmap-setup.php:186
 msgid "My Product"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:125
+msgid "The product has no name yet."
+msgstr ""
+
+#: includes/class-roadmap-setup.php:130
+#: includes/class-roadmap-shortcode.php:219
+msgid "Default product"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:133
+msgid "The product that items belong to does not exist."
+msgstr ""
+
+#: includes/class-roadmap-setup.php:134
+#: includes/class-roadmap-setup.php:150
+msgid "Roadmap > Setup Wizard"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:141
+msgid "There are no statuses, so the board has no columns."
+msgstr ""
+
+#: includes/class-roadmap-setup.php:142
+msgid "Roadmap > Statuses"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:146
+msgid "Roadmap page"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:149
+msgid "No published page shows the roadmap."
+msgstr ""
+
+#: includes/class-roadmap-setup.php:154
+msgid "Readable links"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:157
+msgid "The site uses plain links. Items work, with less readable addresses."
+msgstr ""
+
+#: includes/class-roadmap-setup.php:158
+msgid "Settings > Permalinks"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:215
+msgid "on"
+msgstr ""
+
+#: includes/class-roadmap-setup.php:215
+msgid "off"
+msgstr ""
+
+#. translators: %s: what is created, for example "Roadmap page"
+#: includes/class-roadmap-setup.php:225
+#, php-format
+msgid "Create: %s"
 msgstr ""
 
 #: includes/class-roadmap-shortcode.php:63
@@ -1847,7 +2560,7 @@ msgid "Most votes"
 msgstr ""
 
 #: includes/class-roadmap-shortcode.php:129
-#: includes/class-roadmap-shortcode.php:1119
+#: includes/class-roadmap-shortcode.php:1117
 msgid "Newest"
 msgstr ""
 
@@ -1856,7 +2569,7 @@ msgid "Most comments"
 msgstr ""
 
 #: includes/class-roadmap-shortcode.php:132
-#: includes/class-roadmap-shortcode.php:991
+#: includes/class-roadmap-shortcode.php:992
 msgid "Title"
 msgstr ""
 
@@ -1930,10 +2643,6 @@ msgstr ""
 msgid "Extra CSS class"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:219
-msgid "Default product"
-msgstr ""
-
 #: includes/class-roadmap-shortcode.php:220
 msgid "All statuses"
 msgstr ""
@@ -1950,617 +2659,656 @@ msgstr ""
 msgid "Multiple products require the Pro version. Upgrade to use different products."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:381
+#: includes/class-roadmap-shortcode.php:382
 msgid "Loading roadmap..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:431
+#: includes/class-roadmap-shortcode.php:432
 msgid "Multiple products require the Pro version."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:470
-#: includes/class-roadmap-shortcode.php:1140
+#: includes/class-roadmap-shortcode.php:471
+#: includes/class-roadmap-shortcode.php:1138
 msgid "No changelog entries found."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:922
+#: includes/class-roadmap-shortcode.php:923
 msgid "Loading..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:923
+#: includes/class-roadmap-shortcode.php:924
 msgid "An error occurred"
 msgstr ""
 
 #: includes/class-roadmap-shortcode.php:930
+#: templates/single-roadmap_item.php:95
+msgid "vote"
+msgid_plural "votes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-roadmap-shortcode.php:931
 msgid "votes"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:931
-msgid "Comment"
+#: includes/class-roadmap-shortcode.php:932
+msgid "comment"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:932
+#: includes/class-roadmap-shortcode.php:933
 msgid "comments"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:935
+#: includes/class-roadmap-shortcode.php:936
 #, php-format
 msgid "Suggest %s"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:938
+#: includes/class-roadmap-shortcode.php:939
 msgid "Search..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:939
+#: includes/class-roadmap-shortcode.php:940
 msgid "Filter by Status"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:940
+#: includes/class-roadmap-shortcode.php:941
 msgid "Filter by Category"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:943
+#: includes/class-roadmap-shortcode.php:944
 msgid "View Mode"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:944
+#: includes/class-roadmap-shortcode.php:945
 msgid "Manage Mode"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:947
+#: includes/class-roadmap-shortcode.php:948
 #, php-format
 msgid "Add %s"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:957
+#: includes/class-roadmap-shortcode.php:958
 #, php-format
 msgid "Delete %s"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:960
+#: includes/class-roadmap-shortcode.php:961
 msgid "Save"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:961
+#: includes/class-roadmap-shortcode.php:962
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:962
+#: includes/class-roadmap-shortcode.php:963
 msgid "Close"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:965
+#: includes/class-roadmap-shortcode.php:966
 #, php-format
 msgid "Are you sure you want to delete this %s?"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:968
+#: includes/class-roadmap-shortcode.php:969
 msgid "Confirm delete"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:971
+#: includes/class-roadmap-shortcode.php:972
 #, php-format
 msgid "%s added successfully"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:976
+#: includes/class-roadmap-shortcode.php:977
 #, php-format
 msgid "%s updated successfully"
 msgstr ""
 
 #. translators: %s: Item singular label
-#: includes/class-roadmap-shortcode.php:981
+#: includes/class-roadmap-shortcode.php:982
 #, php-format
 msgid "%s moved to the trash."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:984
+#: includes/class-roadmap-shortcode.php:985
 msgid "Your vote has been submitted"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:985
+#: includes/class-roadmap-shortcode.php:986
 msgid "Your vote has been removed"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:987
+#: includes/class-roadmap-shortcode.php:988
 msgid "Suggested by a user"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:988
+#: includes/class-roadmap-shortcode.php:989
 msgid "Your comment has been submitted"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:989
+#: includes/class-roadmap-shortcode.php:990
 msgid "Your suggestion has been submitted"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:990
+#: includes/class-roadmap-shortcode.php:991
 msgid "Please login to perform this action"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1001
+#: includes/class-roadmap-shortcode.php:1002
 msgid "Suggest a Feature"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1002
+#: includes/class-roadmap-shortcode.php:1003
 msgid "Submit"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1003
+#: includes/class-roadmap-shortcode.php:1004
 msgid "Submit Comment"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1004
+#: includes/class-roadmap-shortcode.php:1005
 msgid "Your Comment"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1005
+#: includes/class-roadmap-shortcode.php:1006
 msgid "Share your thoughts..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1006
+#: includes/class-roadmap-shortcode.php:1007
 msgid "Feature Title"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1007
+#: includes/class-roadmap-shortcode.php:1008
 msgid "Brief title for your feature idea"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1008
+#: includes/class-roadmap-shortcode.php:1009
 msgid "Describe your feature idea in detail..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1010
+#: includes/class-roadmap-shortcode.php:1011
 msgid "Link to more details or examples"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1011
+#: includes/class-roadmap-shortcode.php:1012
 msgid "Optional"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1013
+#: includes/class-roadmap-shortcode.php:1014
 msgid "Delete"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1014
+#: includes/class-roadmap-shortcode.php:1015
 msgid "Vote for this item"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1015
+#: includes/class-roadmap-shortcode.php:1016
 msgid "View comments"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1016
+#: includes/class-roadmap-shortcode.php:1017
 msgid "Remove Vote"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1017
+#: includes/class-roadmap-shortcode.php:1018
 msgid "Vote for This"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1018
+#: includes/class-roadmap-shortcode.php:1019
 msgid "Search roadmap..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1019
+#: includes/class-roadmap-shortcode.php:1020
 msgid "Search roadmap"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1021
+#: includes/class-roadmap-shortcode.php:1022
 msgid "Other"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1022
+#: includes/class-roadmap-shortcode.php:1023
 msgid "Unknown"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1023
+#: includes/class-roadmap-shortcode.php:1024
 msgid "Future - Later"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1025
+#: includes/class-roadmap-shortcode.php:1026
 msgid "January"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1026
+#: includes/class-roadmap-shortcode.php:1027
 msgid "February"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1027
+#: includes/class-roadmap-shortcode.php:1028
 msgid "March"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1028
+#: includes/class-roadmap-shortcode.php:1029
 msgid "April"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1029
+#: includes/class-roadmap-shortcode.php:1030
 msgid "May"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1030
+#: includes/class-roadmap-shortcode.php:1031
 msgid "June"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1031
+#: includes/class-roadmap-shortcode.php:1032
 msgid "July"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1032
+#: includes/class-roadmap-shortcode.php:1033
 msgid "August"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1033
+#: includes/class-roadmap-shortcode.php:1034
 msgid "September"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1034
+#: includes/class-roadmap-shortcode.php:1035
 msgid "October"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1035
+#: includes/class-roadmap-shortcode.php:1036
 msgid "November"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1036
+#: includes/class-roadmap-shortcode.php:1037
 msgid "December"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1042
+#: includes/class-roadmap-shortcode.php:1043
 msgid "GitHub Issue"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1043
+#: includes/class-roadmap-shortcode.php:1044
 msgid "Assignee"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1044
+#: includes/class-roadmap-shortcode.php:1045
 msgid "Select Status"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1045
+#: includes/class-roadmap-shortcode.php:1046
 msgid "Select Category"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1046
+#: includes/class-roadmap-shortcode.php:1047
 msgid "Select Priority"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1047
+#: includes/class-roadmap-shortcode.php:1048
 msgid "Drag items to change status"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1051
+#: includes/class-roadmap-shortcode.php:1052
 msgid "Sort By"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1052
+#: includes/class-roadmap-shortcode.php:1053
 msgid "Most Voted"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1053
+#: includes/class-roadmap-shortcode.php:1054
 msgid "Most Recent"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1054
+#: includes/class-roadmap-shortcode.php:1055
 msgid "Most Discussed"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1055
+#: includes/class-roadmap-shortcode.php:1056
 msgid "Highest Priority"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1056
+#: includes/class-roadmap-shortcode.php:1057
 msgid "Title (A-Z)"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1059
+#: includes/class-roadmap-shortcode.php:1060
 msgid "Product Roadmap Timeline"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1060
+#: includes/class-roadmap-shortcode.php:1061
 msgid "Current Quarter"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1061
+#: includes/class-roadmap-shortcode.php:1062
 msgid "Next 6 Months"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1062
+#: includes/class-roadmap-shortcode.php:1063
 msgid "Next Year"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1063
+#: includes/class-roadmap-shortcode.php:1064
 msgid "All Time"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1064
+#: includes/class-roadmap-shortcode.php:1065
 msgid "Now"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1065
+#: includes/class-roadmap-shortcode.php:1066
 #: templates/archive-roadmap_changelog.php:285
 msgid "Next"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1066
+#: includes/class-roadmap-shortcode.php:1067
 msgid "Later"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1067
+#: includes/class-roadmap-shortcode.php:1068
 msgid "Done"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1068
+#: includes/class-roadmap-shortcode.php:1069
 msgid "Past"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1069
+#: includes/class-roadmap-shortcode.php:1070
 msgid "Overdue"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1070
+#: includes/class-roadmap-shortcode.php:1071
 msgid "Time period"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1071
+#: includes/class-roadmap-shortcode.php:1072
 msgid "& Beyond"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1072
+#: includes/class-roadmap-shortcode.php:1073
 msgid "in progress"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1073
+#: includes/class-roadmap-shortcode.php:1074
 msgid "completed"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1074
+#: includes/class-roadmap-shortcode.php:1075
 msgid "total items"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1075
+#: includes/class-roadmap-shortcode.php:1076
 msgid "No items in"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1076
-msgid "No items in progress"
-msgstr ""
-
 #: includes/class-roadmap-shortcode.php:1077
-msgid "No upcoming items"
-msgstr ""
-
-#: includes/class-roadmap-shortcode.php:1078
-msgid "No items in backlog"
-msgstr ""
-
-#: includes/class-roadmap-shortcode.php:1079
 msgid "Drag items here or create new ones"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1080
+#: includes/class-roadmap-shortcode.php:1078
 msgid "Items will appear here when added"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1081
+#: includes/class-roadmap-shortcode.php:1079
 msgid "Show completed items"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1082
+#: includes/class-roadmap-shortcode.php:1080
 msgid "You have voted for this item"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1083
+#: includes/class-roadmap-shortcode.php:1081
 msgid "Voted"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1084
+#: includes/class-roadmap-shortcode.php:1082
 msgid "All"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1085
+#: includes/class-roadmap-shortcode.php:1083
 msgid "Add Comment"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1086
+#: includes/class-roadmap-shortcode.php:1084
 msgid "Post Comment"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1090
+#: includes/class-roadmap-shortcode.php:1088
 msgid "Views"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1091
+#: includes/class-roadmap-shortcode.php:1089
 msgid "Assigned To"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1092
+#: includes/class-roadmap-shortcode.php:1090
 #: templates/single-roadmap_item.php:163
 msgid "What was delivered"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1094
+#: includes/class-roadmap-shortcode.php:1092
 msgid "View Details & Comments"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1102
+#: includes/class-roadmap-shortcode.php:1100
 msgid "Your Name"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1103
+#: includes/class-roadmap-shortcode.php:1101
 msgid "Enter your name"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1104
+#: includes/class-roadmap-shortcode.php:1102
 msgid "Your Email"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1105
+#: includes/class-roadmap-shortcode.php:1103
 msgid "Enter your email address"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1106
+#: includes/class-roadmap-shortcode.php:1104
 msgid "Nice to have"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1107
+#: includes/class-roadmap-shortcode.php:1105
 msgid "Important"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1108
+#: includes/class-roadmap-shortcode.php:1106
 msgid "Very important"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1109
+#: includes/class-roadmap-shortcode.php:1107
 msgid "Must have"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1110
+#: includes/class-roadmap-shortcode.php:1108
 msgid "Submit Suggestion"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1111
+#: includes/class-roadmap-shortcode.php:1109
 msgid "Auto Layout"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1112
+#: includes/class-roadmap-shortcode.php:1110
 msgid "Columns"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1114
+#: includes/class-roadmap-shortcode.php:1112
 msgid "idea"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1115
+#: includes/class-roadmap-shortcode.php:1113
 msgid "ideas"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1116
+#: includes/class-roadmap-shortcode.php:1114
 msgid "No ideas yet"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1117
+#: includes/class-roadmap-shortcode.php:1115
 msgid "Be the first to suggest a feature!"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1118
+#: includes/class-roadmap-shortcode.php:1116
 msgid "Top Voted"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1120
+#: includes/class-roadmap-shortcode.php:1118
 msgid "Today"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1121
+#: includes/class-roadmap-shortcode.php:1119
 msgid "Yesterday"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1122
+#: includes/class-roadmap-shortcode.php:1120
 msgid "days ago"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1123
+#: includes/class-roadmap-shortcode.php:1121
 msgid "1 week ago"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1124
+#: includes/class-roadmap-shortcode.php:1122
 msgid "1 month ago"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1125
+#: includes/class-roadmap-shortcode.php:1123
 msgid "weeks ago"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1126
+#: includes/class-roadmap-shortcode.php:1124
 msgid "months ago"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1127
+#: includes/class-roadmap-shortcode.php:1125
 msgid "Roadmap board"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1128
+#: includes/class-roadmap-shortcode.php:1126
 msgid "Group by"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1129
+#: includes/class-roadmap-shortcode.php:1127
 msgid "Group by Status"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1130
+#: includes/class-roadmap-shortcode.php:1128
 msgid "Group by Category"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1131
+#: includes/class-roadmap-shortcode.php:1129
 msgid "Group by Priority"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1132
+#: includes/class-roadmap-shortcode.php:1130
 msgid "No Grouping"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1133
+#: includes/class-roadmap-shortcode.php:1131
 msgid "Sort by Created Date"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1134
+#: includes/class-roadmap-shortcode.php:1132
 msgid "Sort by Votes"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1135
+#: includes/class-roadmap-shortcode.php:1133
 msgid "Sort by Priority"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1136
+#: includes/class-roadmap-shortcode.php:1134
 msgid "Sort by Title"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1137
+#: includes/class-roadmap-shortcode.php:1135
 msgid "Load More"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1138
+#: includes/class-roadmap-shortcode.php:1136
 msgid "Loading changelog..."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1139
+#: includes/class-roadmap-shortcode.php:1137
 msgid "Retry"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1141
+#: includes/class-roadmap-shortcode.php:1139
 msgid "change"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1142
+#: includes/class-roadmap-shortcode.php:1140
 msgid "changes"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1143
+#: includes/class-roadmap-shortcode.php:1141
 msgid "Network error. Check your connection and try again."
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1144
+#: includes/class-roadmap-shortcode.php:1142
 msgid "API call failed"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1145
+#: includes/class-roadmap-shortcode.php:1143
 msgid "Failed to load changelog"
 msgstr ""
 
-#: includes/class-roadmap-shortcode.php:1146
+#: includes/class-roadmap-shortcode.php:1144
 msgid "Failed to load item for editing"
 msgstr ""
 
+#: includes/Demo/class-roadmap-demo.php:76
+msgid "An older version added demo items without marking them, so they cannot be told from yours and are not removed for you. If they are still here, delete them by hand under Roadmap > All Items."
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:92
+msgid "start_date must be a day in the past, as YYYY-MM-DD."
+msgstr ""
+
+#. translators: %d: user ID
+#: includes/Demo/class-roadmap-demo.php:97
+#, php-format
+msgid "There is no user with ID %d."
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:117
+msgid "Already seeded: demo content is on this site. Nothing was added."
+msgstr ""
+
+#. translators: 1: number of roadmap items, 2: number of changelog entries
+#: includes/Demo/class-roadmap-demo.php:121
+#, php-format
+msgid "Would add %1$d roadmap items with votes and comments, and %2$d changelog entries."
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:128
+msgid "The demo is being added right now. Try again in a moment."
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:176
+msgid "Nothing was removed."
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:286
+msgid "Improvements"
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:287
+msgid "Integrations"
+msgstr ""
+
+#: includes/Demo/class-roadmap-demo.php:289
+msgid "Bug Fixes"
+msgstr ""
+
 #. translators: 1: Free version, 2: paired Pro version, 3: installed Pro version, 4: Plugins screen URL
-#: product-roadmap.php:114
+#: product-roadmap.php:123
 #, php-format
 msgid "<strong>Product Roadmap %1$s</strong> is paired with <strong>Product Roadmap Pro %2$s</strong>, and this site has Pro %3$s. <a href=\"%4$s\">Update Product Roadmap Pro</a> so both stay in step."
 msgstr ""
@@ -2677,12 +3425,6 @@ msgstr ""
 #: templates/single-roadmap_item.php:88
 msgid "Upvote this idea"
 msgstr ""
-
-#: templates/single-roadmap_item.php:95
-msgid "vote"
-msgid_plural "votes"
-msgstr[0] ""
-msgstr[1] ""
 
 #: templates/single-roadmap_item.php:99
 #: templates/single-roadmap_item.php:101

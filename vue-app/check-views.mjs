@@ -73,6 +73,25 @@ for (const span of ['current', 'all']) {
   report(`timeline (${span}) fills the boxes by due month`, JSON.stringify(got) === '["Late one","Second month","Third month|No date","Shipped"]', JSON.stringify(got))
 }
 
+// Minimal, the default view: the headings are quarters, so an item sits under the quarter it is due.
+const quarter = (offset) => {
+  const t = new Date(new Date().getFullYear(), Math.floor(new Date().getMonth() / 3) * 3 + offset * 3, 1)
+  return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-01`
+}
+const minimal = await render('RoadmapMinimal', { statuses, items: [
+  item('Shipped', 'completed', { target_date: day(-3) }),
+  item('Next quarter', 'in-progress', { target_date: quarter(1) }),
+  item('No date', 'planned'),
+  item('No date, started', 'in-progress'),
+  item('This quarter', 'planned', { target_date: quarter(0) }),
+  item('Far', 'planned', { target_date: quarter(2) }),
+  item('Late', 'under-review', { target_date: day(-400) })
+] })
+const quarters = minimal.split(/roadmap-minimal-group[" ]/).slice(1).map((s) => (s.match(/<h3[^>]*>\s*([^<]*?)\s*</g) || []).map((t) => t.replace(/<h3[^>]*>\s*|\s*<$/g, '')).join('|'))
+report('minimal fills the groups by due quarter, finished ones last', JSON.stringify(quarters) === '["No date, started|This quarter|Late","Next quarter","No date|Far","Shipped"]', JSON.stringify(quarters))
+const buttons = (minimal.match(/<button[^>]*roadmap-minimal-filter[^>]*>[^<]*/g) || [])
+report('minimal filters are buttons in workflow order that say which is on', buttons.map((b) => b.replace(/^.*>\s*/, '').trim()).join() === 'All,under-review,planned,in-progress,completed' && buttons.map((b) => (b.match(/aria-pressed="(\w+)"/) || [])[1]).join() === 'true,false,false,false,false', buttons.join())
+
 report('timeline cards are in the tab order with a name', cards.length === 4 && cards.every((c) => c.includes('tabindex="0"') && c.includes('aria-label=')))
 
 // Ideas: one week and one month read as singular.

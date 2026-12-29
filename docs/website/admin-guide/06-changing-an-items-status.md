@@ -34,13 +34,16 @@ Bulk Edit is the standard WordPress tool. After a bulk change, open one item and
 
 The board reads the status every time it loads, so the change shows as soon as visitors reload the page.
 
-In the Minimal layout, which is the layout Free uses, an item moves to a group based on its status:
+In the Minimal layout, which is the layout Free uses, the headings are quarters, so an item sits under the quarter it is due:
 
-| Group | Statuses |
+| Group | Items |
 |---|---|
-| Now | In Progress (and the slugs `development` and `testing`) |
-| Next | Planned (and the slugs `approved` and `scheduled`) |
-| Future - Later | Every other status, including Completed, On Hold, Under Review and any status you add |
+| Now | Due this quarter or overdue. Also items in progress that have no date |
+| Next | Due next quarter |
+| Future - Later | Due after that, or without a date |
+| Done | Completed items (and the slugs `released`, `done` and `shipped`), whatever their date |
+
+The due date is the item's Target Date; with Pro, its End Date or Start Date when there is no Target Date.
 
 Visitors also see:
 

@@ -194,6 +194,9 @@ if ( ! class_exists( 'RoadmapPlugin' ) ) {
                 // Move the pre-1.8 standalone settings into roadmap_global_settings.
                 Roadmap_Settings::migrate_legacy_options();
 
+                // Before 1.8.3 the name typed in the setup wizard never reached the product.
+                Roadmap_Setup::name_default_product();
+
                 // Update stored version
                 update_option('roadmap_version', ROADMAP_VERSION);
             }

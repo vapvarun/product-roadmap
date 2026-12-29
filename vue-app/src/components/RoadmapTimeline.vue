@@ -365,6 +365,7 @@
 
 <script setup>
 import { ref, computed, inject } from 'vue'
+import { isCompleted, dueDate } from '../composables/itemDates.js'
 
 const config = inject('$roadmapConfig', {})
 const i18n = config?.i18n || {}
@@ -475,16 +476,6 @@ const futurePeriod = computed(() => {
   const start = addMonths(now, chunk.value * 2)
   return `${monthLabel(start)} ${start.getFullYear()} ${i18n.and_beyond || '& Beyond'}`
 })
-
-const completedStatuses = ['completed', 'released', 'done', 'shipped']
-const isCompleted = (item) => completedStatuses.includes(item.status?.[0]?.slug)
-
-// The day an item is due, or null. Read as a local day: '2027-02-01' alone is UTC, which is
-// 31 January west of London.
-const dueDate = (item) => {
-  const date = item.target_date || item.end_date || item.start_date
-  return date ? new Date(`${date.slice(0, 10)}T00:00:00`) : null
-}
 
 // Past its target or end date and not finished. A date counts as past once the day is over.
 const isOverdue = (item) => {

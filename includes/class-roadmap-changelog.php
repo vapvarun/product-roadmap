@@ -611,7 +611,7 @@ class Roadmap_Changelog {
 				<span class="dashicons dashicons-menu" style="cursor: move; color: #999;"></span>
 			</td>
 			<td>
-				<select name="_changelog_items[<?php echo esc_attr( $index ); ?>][type]" class="widefat changelog-type-select">
+				<select name="_changelog_items[<?php echo esc_attr( $index ); ?>][type]" class="widefat changelog-type-select" aria-label="<?php esc_attr_e( 'Change type', 'product-roadmap' ); ?>">
 					<option value=""><?php esc_html_e( 'Select Type', 'product-roadmap' ); ?></option>
 					<?php
 					foreach ( $change_types as $term ) :
@@ -632,6 +632,7 @@ class Roadmap_Changelog {
 						name="_changelog_items[<?php echo esc_attr( $index ); ?>][description]"
 						value="<?php echo esc_attr( $description ); ?>"
 						placeholder="<?php esc_attr_e( 'Describe the change...', 'product-roadmap' ); ?>"
+						aria-label="<?php esc_attr_e( 'Description of the change', 'product-roadmap' ); ?>"
 						class="widefat">
 			</td>
 			<td>

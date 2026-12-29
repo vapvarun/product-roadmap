@@ -152,6 +152,10 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - An item whose stored date cannot be read shows on the timeline without a date and can be saved again.
 * Fix      - The site totals leave out votes that were taken back and comments that are not approved.
 * Fix      - The REST API and AI actions refuse a date that does not exist, such as 2027-02-30.
+* Fix      - The default view puts every item under the quarter it is due and finished items under Done; its status buttons follow workflow order and work with the keyboard.
+* Fix      - The product name from the setup wizard shows on the board and under Products. A product you renamed yourself keeps its name.
+* Fix      - The setup wizard does not advertise Pro when Pro is active, and asks for a new page only when no page shows the roadmap.
+* Fix      - Button text on the Products cards is no longer cut off, light grey text is easier to read, and changelog and wizard fields have names for screen readers.
 * Fix      - The setup wizard keeps its page title after setup is complete, and its Copy button is readable.
 * Fix      - The assigned person's name stays inside the card on narrow board columns.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
