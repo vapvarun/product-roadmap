@@ -105,7 +105,8 @@ POST /suggest
 |---|---|---|
 | `title` | string | **Required.** |
 | `description` | string | **Required.** |
-| `category` | string | Optional category slug. |
+| `category` | string | Optional category slug. An unknown one is refused with 400. |
+| `product` | string | Optional product slug; without it the default product is used. An unknown one is refused with 400. |
 
 Permission is checked by `can_suggest`, which requires login on Free (guest suggestions are a Pro feature).
 

@@ -137,7 +137,13 @@ class Roadmap_API {
 						'required'          => true,
 						'sanitize_callback' => 'sanitize_textarea_field',
 					),
+					// Members suggest into what the owner has; they never add a category or product.
 					'category'    => array(
+						'validate_callback' => self::validate_term( 'roadmap_category' ),
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+					'product'     => array(
+						'validate_callback' => self::validate_term( 'roadmap_product' ),
 						'sanitize_callback' => 'sanitize_text_field',
 					),
 				),
@@ -339,7 +345,8 @@ class Roadmap_API {
 	 */
 	private static function validate_term( $taxonomy ) {
 		return static function ( $value, $request, $param ) use ( $taxonomy ) {
-			if ( is_string( $value ) && ( '' === $value || term_exists( $value, $taxonomy ) ) ) {
+			// "main" is the board every site has: made when it is missing.
+			if ( is_string( $value ) && ( '' === $value || ( 'main' === $value && 'roadmap_product' === $taxonomy ) || term_exists( $value, $taxonomy ) ) ) {
 				return true;
 			}
 			return new WP_Error(
@@ -1000,7 +1007,7 @@ class Roadmap_API {
 			'post_author'  => $user_id,
 		);
 
-		$post_id = wp_insert_post( $post_data, true );
+		$post_id = wp_insert_post( wp_slash( $post_data ), true );
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
 			// Flag this item as user-suggested so it can be told apart from
@@ -1321,7 +1328,7 @@ class Roadmap_API {
 			'post_status'  => current_user_can( 'publish_posts' ) ? 'publish' : 'pending',
 		);
 
-		$post_id = wp_insert_post( $post_data, true );
+		$post_id = wp_insert_post( wp_slash( $post_data ), true );
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
 			// Set taxonomies
@@ -1352,7 +1359,7 @@ class Roadmap_API {
 
 			foreach ( $meta_fields as $key => $value ) {
 				if ( $value !== null ) {
-					update_post_meta( $post_id, $key, sanitize_textarea_field( $value ) );
+					update_post_meta( $post_id, $key, wp_slash( sanitize_textarea_field( $value ) ) );
 				}
 			}
 
@@ -1394,7 +1401,7 @@ class Roadmap_API {
 		);
 
 		if ( null !== $request->get_param( 'title' ) ) {
-			$post_data['post_title'] = $request->get_param( 'title' );
+			$post_data['post_title'] = wp_slash( $request->get_param( 'title' ) );
 		}
 
 		if ( null !== $request->get_param( 'content' ) ) {
@@ -1432,7 +1439,7 @@ class Roadmap_API {
 
 			foreach ( $meta_fields as $key => $value ) {
 				if ( $value !== null ) {
-					update_post_meta( $post_id, $key, sanitize_textarea_field( $value ) );
+					update_post_meta( $post_id, $key, wp_slash( sanitize_textarea_field( $value ) ) );
 				}
 			}
 
@@ -1620,7 +1627,7 @@ class Roadmap_API {
 			'user_id'          => get_current_user_id(),
 		);
 
-		$comment_id = wp_insert_comment( $comment_data );
+		$comment_id = wp_insert_comment( wp_slash( $comment_data ) );
 
 		if ( $comment_id ) {
 			/**

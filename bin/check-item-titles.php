@@ -76,6 +76,33 @@ foreach ( array( 'spaces' => "  \n ", 'a tag' => '<b></b>' ) as $label => $comme
 	$report( "a comment of only $label: 400, nothing stored", 400 === $got->get_status() && 1 === (int) get_comments( array( 'post_id' => $id, 'count' => true ) ), $got->get_data() );
 }
 
+// Backslashes stay, on every way in.
+$path = 'Folder C:\\new\\table';
+$made = $call( 'POST', '/items', array( 'title' => $path, 'content' => $path, 'completion_notes' => $path ) )->get_data()['id'];
+$raw  = static fn( $one ) => array( get_post( $one )->post_title, get_post( $one )->post_content );
+$report( 'a new item keeps backslashes', array( $path, $path ) === $raw( $made ) && get_post_meta( $made, '_roadmap_completion_notes', true ) === $path, $raw( $made ) );
+$call( 'PUT', "/items/$made", array( 'title' => "$path 2" ) );
+$report( 'an update keeps them in the title', array( "$path 2", $path ) === $raw( $made ), $raw( $made ) );
+$call( 'POST', '/comment', array( 'item_id' => $made, 'content' => $path ) );
+$report( 'a comment keeps them', array( $path ) === array_column( get_comments( array( 'post_id' => $made ) ), 'comment_content' ) );
+wp_delete_post( $made, true );
+
+// A member suggests, and cannot add a category or product that way.
+$admin  = get_current_user_id();
+$member = wp_insert_user( array( 'user_login' => 'rm-suggest-' . wp_generate_password( 6, false ), 'user_pass' => wp_generate_password( 24 ), 'role' => 'subscriber' ) );
+wp_set_current_user( $member );
+foreach ( array( 'category' => 'Buy pills', 'product' => 'Fake board' ) as $field => $name ) {
+	$got = $call( 'POST', '/suggest', array( 'title' => 'Suggest check', 'description' => 'Text', $field => $name ) );
+	$report( "a suggestion for an unknown $field: 400, none made", 400 === $got->get_status() && ! term_exists( $name, "roadmap_$field" ), $got->get_data() );
+}
+$got = $call( 'POST', '/suggest', array( 'title' => $path, 'description' => $path, 'category' => '', 'product' => 'main' ) );
+$one = $got->get_data()['id'] ?? 0;
+$report( 'a suggestion for a known product is saved as typed', 200 === $got->get_status() && array( $path, $path ) === $raw( $one ) && has_term( 'main', 'roadmap_product', $one ), $got->get_data() );
+wp_set_current_user( $admin );
+wp_delete_post( $one, true );
+array_map( static fn( $name, $tax ) => ( $bad = get_term_by( 'name', $name, $tax ) ) && wp_delete_term( $bad->term_id, $tax ), array( 'Buy pills', 'Fake board' ), array( 'roadmap_category', 'roadmap_product' ) );
+wp_delete_user( $member );
+
 // The numbers on the status buttons cover the whole board, not one page.
 $board = wp_insert_term( 'Count check', 'roadmap_product' )['term_id'];
 $made  = array();

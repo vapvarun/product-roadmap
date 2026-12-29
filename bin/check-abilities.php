@@ -177,7 +177,7 @@ foreach ( Roadmap_Settings_Registry::sections() as $section ) {
 	$shown = array_merge( $shown, $names[1] );
 }
 remove_filter( 'option_roadmap_global_settings', $suggest );
-$shown = array_diff( array_unique( $shown ), array( 'roadmap_global_settings[_tab]' ) );
+$shown = array_diff( array_unique( $shown ), array( 'roadmap_global_settings[_tab]', 'roadmap_pro_enable_guest_suggestions' ) ); // The second is "Who Can Suggest Ideas" shown again.
 $report( count( $rows ) . ' settings match the settings screens', ! array_diff( $shown, $rows ) && ! array_diff( $rows, $shown ), array( array_diff( $shown, $rows ), array_diff( $rows, $shown ) ) );
 
 // Everything the site holds, to prove what changes and what does not.
