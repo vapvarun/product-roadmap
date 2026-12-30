@@ -112,8 +112,16 @@ class Roadmap_Demo {
 			'notes'     => $note ? array( $note ) : array(),
 		);
 
+		if ( ! $dry_run ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+			if ( ! WP_Upgrader::create_lock( 'roadmap_demo', 5 * MINUTE_IN_SECONDS ) ) {
+				return new WP_Error( 'roadmap_demo_busy', __( 'The demo is being added right now. Try again in a moment.', 'product-roadmap' ), array( 'status' => 409 ) );
+			}
+		}
+
 		$state = self::state();
 		if ( $state['present'] ) {
+			$dry_run || WP_Upgrader::release_lock( 'roadmap_demo' );
 			return $answer( array( 'items' => array(), 'changelogs' => array() ), $state['notes'][0] ?? __( 'Already seeded: demo content is on this site. Nothing was added.', 'product-roadmap' ) );
 		}
 		if ( $dry_run ) {
@@ -121,16 +129,13 @@ class Roadmap_Demo {
 			return $answer( array( 'items' => array(), 'changelogs' => array() ), sprintf( __( 'Would add %1$d roadmap items with votes and comments, and %2$d changelog entries.', 'product-roadmap' ), count( $content['items'] ), count( $content['changelogs'] ) ) );
 		}
 
-		// add_option() fails for the second of two requests at once.
 		$build = strtolower( wp_generate_password( 8, false ) );
-		delete_option( self::OPTION );
-		if ( ! add_option( self::OPTION, $build, '', false ) ) {
-			return new WP_Error( 'roadmap_demo_busy', __( 'The demo is being added right now. Try again in a moment.', 'product-roadmap' ), array( 'status' => 409 ) );
-		}
+		update_option( self::OPTION, $build, false );
 		update_option( 'roadmap_setup_notice_dismissed', true );
 
 		$content = self::reword( $content, (array) ( $input['profile'] ?? array() ) );
 		$created = self::quietly( static fn() => self::create( $content, $build, $start, $people ) );
+		WP_Upgrader::release_lock( 'roadmap_demo' );
 
 		return $answer( $created, '' );
 	}

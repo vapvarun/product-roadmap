@@ -170,6 +170,12 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Dark mode: buttons and active filters have white text on a deeper shade of your color.
 * Fix      - Emails show "&" in titles and in the site name as typed.
 * Fix      - The assigned person's name stays inside the card on narrow board columns.
+* Fix      - Most Voted lists items by their votes; an item nobody voted on no longer jumps to the top.
+* Fix      - A status you deleted stays deleted after an update or a new suggestion.
+* Fix      - The down arrow on an item page shows only when there is a vote of yours to take back.
+* Fix      - The roadmap shortcode drops a date that does not exist.
+* Fix      - Two demo imports at the same moment add the demo content once.
+* Fix      - HTML typed in a title shows as text in emails.
 * Security - The item window shows the text people typed in a suggestion as text only.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.

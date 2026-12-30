@@ -62,7 +62,7 @@ jQuery(document).ready(function($) {
 
         // Voted state for assistive tech, not just the colour.
         upBtn.attr('aria-pressed', userVote > 0 ? 'true' : 'false');
-        // The down arrow only removes an existing vote, so it is inert without one.
+        // The down arrow only removes an existing vote, so it is hidden without one.
         downBtn.attr('aria-disabled', userVote > 0 ? 'false' : 'true');
 
         currentUserVote = userVote;
@@ -131,6 +131,10 @@ jQuery(document).ready(function($) {
                     showNotification(roadmap_ajax.i18n.vote_removed);
                 } else {
                     showNotification(roadmap_ajax.i18n.vote_submitted);
+                }
+                // The down arrow just pressed is hidden now: keep the keyboard next to it.
+                if (action === 'downvote') {
+                    upBtn.prop('disabled', false).trigger('focus');
                 }
             },
             error: function(xhr) {

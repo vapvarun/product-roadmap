@@ -1174,7 +1174,12 @@ class Roadmap_Settings {
 				return $settings['default_status'];
 			}
 		}
-		return (string) self::get( 'default_status' );
+		$status = (string) self::get( 'default_status' );
+		if ( ! term_exists( $status, 'roadmap_status' ) ) { // Deleted by the owner: use the first one there is.
+			$first  = get_terms( array( 'taxonomy' => 'roadmap_status', 'hide_empty' => false, 'number' => 1 ) );
+			$status = is_array( $first ) && $first ? $first[0]->slug : $status;
+		}
+		return $status;
 	}
 
 	public function get_product_settings( $product_id ) {

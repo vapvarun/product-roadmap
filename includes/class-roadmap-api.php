@@ -504,10 +504,14 @@ class Roadmap_API {
 		// SQL. Added and removed around this one query so nothing else on the
 		// request is affected.
 		$order_by_priority = ! empty( $args['roadmap_order_priority'] );
-		unset( $args['roadmap_order_priority'] );
+		$order_by_votes    = ! empty( $args['roadmap_order_votes'] );
+		unset( $args['roadmap_order_priority'], $args['roadmap_order_votes'] );
 
 		if ( $order_by_priority ) {
 			add_filter( 'posts_orderby', array( $this, 'order_by_priority_rank' ), 10, 2 );
+		}
+		if ( $order_by_votes ) {
+			add_filter( 'posts_orderby', array( $this, 'order_by_votes' ) );
 		}
 
 		/**
@@ -524,6 +528,9 @@ class Roadmap_API {
 
 		if ( $order_by_priority ) {
 			remove_filter( 'posts_orderby', array( $this, 'order_by_priority_rank' ), 10 );
+		}
+		if ( $order_by_votes ) {
+			remove_filter( 'posts_orderby', array( $this, 'order_by_votes' ) );
 		}
 
 		$items = array();
@@ -1016,6 +1023,9 @@ class Roadmap_API {
 
 			// Set status based on settings - use configured default status for all suggestions
 			$default_status = $global_settings['suggestion_default_status'];
+			if ( ! term_exists( $default_status, 'roadmap_status' ) ) { // Deleted by the owner: setting it would create it again.
+				$default_status = Roadmap_Settings::default_status( $request->get_param( 'product' ) );
+			}
 			wp_set_object_terms( $post_id, $default_status, 'roadmap_status' );
 
 			// Set category if provided
@@ -1249,25 +1259,9 @@ class Roadmap_API {
 	private function apply_sort_args( $args, $sort ) {
 		switch ( $sort ) {
 			case 'votes':
-				// meta_key alone is an INNER JOIN, which dropped every item nobody has
-				// voted on yet (no _roadmap_votes row): 2 of 200 on a real board. A
-				// named clause OR'd with NOT EXISTS keeps them, sorted as zero. Nested
-				// so clauses added later (Pro filters) are ANDed, not OR'd, with it.
-				$args['meta_query'][] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- required for vote ordering
-					'relation'      => 'OR',
-					'roadmap_votes' => array(
-						'key'  => '_roadmap_votes',
-						'type' => 'NUMERIC',
-					),
-					array(
-						'key'     => '_roadmap_votes',
-						'compare' => 'NOT EXISTS',
-					),
-				);
-				$args['orderby']      = array(
-					'roadmap_votes' => 'DESC',
-					'date'          => 'DESC',
-				);
+				// Ordered by a posts_orderby filter (see below): a meta query either drops the items nobody
+				// has voted on yet (no _roadmap_votes row) or sorts them by another field's value.
+				$args['roadmap_order_votes'] = true;
 				break;
 
 			case 'comments':
@@ -1297,6 +1291,16 @@ class Roadmap_API {
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Most voted first, an item without votes as zero, newest first among equals.
+	 *
+	 * @return string ORDER BY clause.
+	 */
+	public function order_by_votes() {
+		global $wpdb;
+		return "( SELECT COALESCE( MAX( CAST( pm.meta_value AS SIGNED ) ), 0 ) FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_roadmap_votes' ) DESC, {$wpdb->posts}.post_date DESC";
 	}
 
 	/**
