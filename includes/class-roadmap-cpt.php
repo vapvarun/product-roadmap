@@ -257,7 +257,7 @@ class Roadmap_CPT {
 
 		register_taxonomy( 'roadmap_product', array( 'roadmap_item' ), $product_args );
 
-		// Insert default terms only on activation or version upgrade (not every page load)
+		// Insert default terms only on a new site (not every page load)
 		$this->maybe_insert_default_terms();
 	}
 
@@ -304,9 +304,11 @@ class Roadmap_CPT {
 	private function maybe_insert_default_terms() {
 		$terms_version = get_option( 'roadmap_terms_version', '0' );
 
-		// Only insert terms on first install or version upgrade
 		if ( version_compare( $terms_version, ROADMAP_VERSION, '<' ) ) {
-			$this->insert_default_terms();
+			// On a new site only: an update would bring back the statuses the owner deleted.
+			if ( '0' === (string) $terms_version ) {
+				$this->insert_default_terms();
+			}
 			update_option( 'roadmap_terms_version', ROADMAP_VERSION, false );
 		}
 	}
@@ -314,7 +316,7 @@ class Roadmap_CPT {
 	/**
 	 * Insert default taxonomy terms
 	 *
-	 * Called during activation, version upgrade and setup only.
+	 * Called on a new site and by setup only.
 	 */
 	public function insert_default_terms() {
 		$default_statuses = array(

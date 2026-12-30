@@ -9,6 +9,7 @@
         <select v-model="currentView" class="roadmap-select" :aria-label="i18n.time_period || 'Time period'">
           <option value="current">{{ i18n.current_quarter || 'Current Quarter' }}</option>
           <option value="6months">{{ i18n.next_6_months || 'Next 6 Months' }}</option>
+          <option value="9months">{{ i18n.next_9_months || 'Next 9 Months' }}</option>
           <option value="year">{{ i18n.next_year || 'Next Year' }}</option>
           <option value="all">{{ i18n.all_time || 'All Time' }}</option>
         </select>
@@ -413,9 +414,10 @@ const showComments = computed(() => config.settings?.enable_comments !== false)
 const timelineViewFromSetting = (value) => {
   switch (value) {
     case 'month':
-    case 'quarter':
     case 'current':
       return 'current'
+    case 'quarter':
+      return '9months'
     case '6months':
       return '6months'
     case 'year':
@@ -444,6 +446,8 @@ const viewSpanMonths = computed(() => {
   switch (currentView.value) {
     case '6months':
       return 6
+    case '9months':
+      return 9
     case 'year':
       return 12
     case 'all':

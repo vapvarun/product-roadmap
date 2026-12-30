@@ -93,6 +93,11 @@
     box-shadow: 0 2px 8px color-mix(in srgb, var(--rm-done) 15%, transparent);
 }
 
+/* It only takes back your own vote, so it shows once there is one. The space stays, so nothing jumps. */
+.roadmap-vote-btn.roadmap-vote-down[aria-disabled="true"] {
+    visibility: hidden;
+}
+
 /* Down vote button hover - neutral gray for removing vote */
 .roadmap-vote-btn.roadmap-vote-down:hover {
     border-color: var(--rm-hold);

@@ -259,7 +259,7 @@ class Roadmap_Shortcode {
 				$value = min( max( absint( $value ), $option['min'] ?? 0 ), $option['max'] ?? PHP_INT_MAX );
 			} else {
 				$value = sanitize_text_field( (string) $value );
-				if ( isset( $option['format'] ) && 'date' === $option['format'] && ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ) {
+				if ( isset( $option['format'] ) && 'date' === $option['format'] && true !== Roadmap_API::validate_date( $value, null, 'date' ) ) {
 					$value = '';
 				}
 				// Fixed choice lists are whitelisted; term-based ones stay free-form slugs.
@@ -280,6 +280,15 @@ class Roadmap_Shortcode {
 		// shows the default product; configuration messages go to editors only.
 		$is_pro = defined( 'ROADMAP_PRO_ACTIVE' ) && ROADMAP_PRO_ACTIVE;
 		$notice = '';
+		if ( $is_pro && $atts['product'] ) {
+			// By the slug's own rules, so a pasted curly quote still finds its product.
+			$pinned = get_term_by( 'slug', $atts['product'], 'roadmap_product' );
+			if ( ! $pinned ) {
+				/* translators: %s: product slug from the shortcode */
+				$notice = $this->editor_notice( sprintf( __( 'There is no product "%s", so visitors see the default product. Check the slug under Roadmap > Products.', 'product-roadmap' ), $atts['product'] ) );
+			}
+			$atts['product'] = $pinned ? $pinned->slug : '';
+		}
 		// An explicit product= pins the board to that product; only then is the
 		// product switcher hidden.
 		$product_pinned = ! empty( $atts['product'] );
@@ -1060,6 +1069,7 @@ class Roadmap_Shortcode {
 			'roadmap_timeline' => __( 'Product Roadmap Timeline', 'product-roadmap' ),
 			'current_quarter' => __( 'Current Quarter', 'product-roadmap' ),
 			'next_6_months' => __( 'Next 6 Months', 'product-roadmap' ),
+			'next_9_months' => __( 'Next 9 Months', 'product-roadmap' ),
 			'next_year' => __( 'Next Year', 'product-roadmap' ),
 			'all_time' => __( 'All Time', 'product-roadmap' ),
 			'now' => __( 'Now', 'product-roadmap' ),
