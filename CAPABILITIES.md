@@ -3,6 +3,8 @@
 Buyer-level roll-up of what the free plugin does, verified against code. Status:
 `YES` shipped · `PARTIAL` works with a limit · `NO` not in free (often Pro).
 
+_Reviewed 2026-12-30 for the 1.8.3 follow-up fixes: no capability status changed._
+
 _Reviewed 2026-12-29 for 1.8.3: no capability status changed. Suggestions use the owner's categories and
 products; an unknown one is refused._
 
