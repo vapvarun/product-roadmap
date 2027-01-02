@@ -1874,6 +1874,42 @@
           "line": 138,
           "priority": 10,
           "acceptedArgs": 1
+        },
+        {
+          "type": "action",
+          "hookName": "transition_post_status",
+          "callback": "maybe_flush_for_page",
+          "file": "includes/class-roadmap-cpt.php",
+          "line": 32,
+          "priority": 10,
+          "acceptedArgs": 3
+        },
+        {
+          "type": "action",
+          "hookName": "created_roadmap_product",
+          "callback": "flush_on_next_request",
+          "file": "includes/class-roadmap-cpt.php",
+          "line": 34,
+          "priority": 10,
+          "acceptedArgs": 1
+        },
+        {
+          "type": "action",
+          "hookName": "edited_roadmap_product",
+          "callback": "flush_on_next_request",
+          "file": "includes/class-roadmap-cpt.php",
+          "line": 34,
+          "priority": 10,
+          "acceptedArgs": 1
+        },
+        {
+          "type": "action",
+          "hookName": "delete_roadmap_product",
+          "callback": "flush_on_next_request",
+          "file": "includes/class-roadmap-cpt.php",
+          "line": 34,
+          "priority": 10,
+          "acceptedArgs": 1
         }
       ]
     },
@@ -2039,7 +2075,7 @@
     "generator": "wp-plugin-qa scanner",
     "schema": "v3-functional",
     "reviewed_at": "2027-01-02",
-    "reviewed_note": "1.8.3 fixes of 2 Jan 2027, diff read: no REST route, AJAX action, table, option, shortcode, block or hook added or removed. POST /comment follows WordPress comment approval and roadmap_comment_submitted fires for comments shown at once; POST /items follows User Suggestions for members; uninstall.php removed; abilities register on WordPress 6.9 and later. 1.8.3 follow-up fixes (30 Dec): no REST route, AJAX action, table, option, shortcode, block or fired hook added or removed. 1.8.3: POST /suggest checks category and product against existing terms. Regenerated via write-manifest.mjs. Verified rest(12), ajax(5), shortcodes(2), and tables against ground-truth grep - all exact matches except tables, where the generator also emitted a spurious single-letter \"e\" entry (a parsing artifact, not a real table); removed manually. Only roadmap_votes is a real custom table. 1.8.2 refresh: re-checked rest, ajax, admin pages, shortcodes and fired hooks against the code (unchanged); the only surface change is the single WP-Cron event roadmap_purge_orphan_votes (orphan purge), added to cron. Final 1.8.2 code freeze (final): later commits only add phpcs annotations and (Pro) raise Requires at least to 6.5; no surface change."
+    "reviewed_note": "1.8.3 late fixes of 2 Jan 2027, diff read since 091527d: consumed hooks created_, edited_ and delete_roadmap_product added (product addresses rebuild on the next request, with the existing roadmap_flush_rewrite_rules option); no REST route, AJAX action, table, option, shortcode, block or fired hook added or removed. 1.8.3 fixes of 2 Jan 2027, diff read: no REST route, AJAX action, table, option, shortcode, block or hook added or removed. POST /comment follows WordPress comment approval and roadmap_comment_submitted fires for comments shown at once; POST /items follows User Suggestions for members; uninstall.php removed; abilities register on WordPress 6.9 and later. 1.8.3 follow-up fixes (30 Dec): no REST route, AJAX action, table, option, shortcode, block or fired hook added or removed. 1.8.3: POST /suggest checks category and product against existing terms. Regenerated via write-manifest.mjs. Verified rest(12), ajax(5), shortcodes(2), and tables against ground-truth grep - all exact matches except tables, where the generator also emitted a spurious single-letter \"e\" entry (a parsing artifact, not a real table); removed manually. Only roadmap_votes is a real custom table. 1.8.2 refresh: re-checked rest, ajax, admin pages, shortcodes and fired hooks against the code (unchanged); the only surface change is the single WP-Cron event roadmap_purge_orphan_votes (orphan purge), added to cron. Final 1.8.2 code freeze (final): later commits only add phpcs annotations and (Pro) raise Requires at least to 6.5; no surface change."
   },
   "rest": {
     "namespace": "roadmap/v1",
