@@ -5,7 +5,7 @@
     "version": "1.8.3",
     "textDomain": "product-roadmap",
     "domainPath": "/languages",
-    "requiresWP": "5.8",
+    "requiresWP": "6.5",
     "requiresPHP": "8.1",
     "description": "Create public product roadmaps to share your vision, collect user feedback, and build products your customers actually want.",
     "author": "wbcomdesigns",
@@ -2038,8 +2038,8 @@
   "generated": {
     "generator": "wp-plugin-qa scanner",
     "schema": "v3-functional",
-    "reviewed_at": "2026-12-30",
-    "reviewed_note": "1.8.3 follow-up fixes (30 Dec): no REST route, AJAX action, table, option, shortcode, block or fired hook added or removed. 1.8.3: POST /suggest checks category and product against existing terms. Regenerated via write-manifest.mjs. Verified rest(12), ajax(5), shortcodes(2), and tables against ground-truth grep - all exact matches except tables, where the generator also emitted a spurious single-letter \"e\" entry (a parsing artifact, not a real table); removed manually. Only roadmap_votes is a real custom table. 1.8.2 refresh: re-checked rest, ajax, admin pages, shortcodes and fired hooks against the code (unchanged); the only surface change is the single WP-Cron event roadmap_purge_orphan_votes (orphan purge), added to cron. Final 1.8.2 code freeze (final): later commits only add phpcs annotations and (Pro) raise Requires at least to 6.5; no surface change."
+    "reviewed_at": "2027-01-02",
+    "reviewed_note": "1.8.3 fixes of 2 Jan 2027, diff read: no REST route, AJAX action, table, option, shortcode, block or hook added or removed. POST /comment follows WordPress comment approval and roadmap_comment_submitted fires for comments shown at once; POST /items follows User Suggestions for members; uninstall.php removed; abilities register on WordPress 6.9 and later. 1.8.3 follow-up fixes (30 Dec): no REST route, AJAX action, table, option, shortcode, block or fired hook added or removed. 1.8.3: POST /suggest checks category and product against existing terms. Regenerated via write-manifest.mjs. Verified rest(12), ajax(5), shortcodes(2), and tables against ground-truth grep - all exact matches except tables, where the generator also emitted a spurious single-letter \"e\" entry (a parsing artifact, not a real table); removed manually. Only roadmap_votes is a real custom table. 1.8.2 refresh: re-checked rest, ajax, admin pages, shortcodes and fired hooks against the code (unchanged); the only surface change is the single WP-Cron event roadmap_purge_orphan_votes (orphan purge), added to cron. Final 1.8.2 code freeze (final): later commits only add phpcs annotations and (Pro) raise Requires at least to 6.5; no surface change."
   },
   "rest": {
     "namespace": "roadmap/v1",
@@ -2584,7 +2584,7 @@
         "label": "uninstall.php / uninstall hook",
         "required": true,
         "status": "pass",
-        "detail": "cleanup on delete present"
+        "detail": "none, on purpose: deleting the plugin keeps all data"
       },
       {
         "id": "readme",

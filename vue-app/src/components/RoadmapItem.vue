@@ -166,7 +166,7 @@ const canVote = computed(() => {
   if (!config.settings?.enable_voting) return false
   return config.user ? !!config.user.can_vote : !!config.settings?.allow_guest_voting
 })
-const canComment = computed(() => config.user?.can_comment && config.settings?.enable_comments)
+const canComment = computed(() => config.user?.can_comment && config.settings?.enable_comments && props.item.comments_open !== false)
 // Hide the whole stat, not just disable it, when the feature is off - matches
 // the fix already shipped for the Minimal template (RoadmapMinimal.vue).
 const showVotes = computed(() => config.settings?.enable_voting !== false)

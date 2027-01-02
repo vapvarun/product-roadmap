@@ -47,7 +47,7 @@ Every day, your customers have ideas about how to improve your product. Most bus
 * **Status-Change Emails** - Automatically notify the people who voted or commented when an item moves forward, with a one-click unsubscribe link
 * **Automatic Dark Mode & Theme Colours** - The roadmap adopts your theme's accent colour and follows its light/dark toggle, with zero custom CSS
 * **Simple Shortcodes** - Drop [roadmap] and [roadmap_changelog] onto any page
-* **Developer Friendly** - REST API, 25+ action and filter hooks, and clean uninstall
+* **Developer Friendly** - REST API, 25+ action and filter hooks, and your data stays when you delete the plugin
 
 **Pro Version - For Growing Teams:**
 
@@ -128,6 +128,8 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * New      - Remove the demo content with one click under Settings > General. It now has 12 items and 4 changelog entries.
 * Improve  - The comments API returns up to 100 comments per request, with page and per_page arguments and totals in the X-WP-Total headers.
 * Improve  - Statuses are listed in workflow order, from Under Review to Completed, on boards, filters, settings and reports.
+* Improve  - Comments sent from the board or an app now follow Allow comments on each item and the approval rules in Settings > Discussion, as the item page does. On existing items where comments are closed, the board stops taking them: switch Allow comments on for the items where you want them.
+* Improve  - The comments API answers with approved, and items carry comments_open.
 * Fix      - Roadmap items and changelog entries that are not published stay out of comments, votes and the public API for people who cannot edit them.
 * Fix      - Boards load, and roadmap, product and changelog links open, on sites that use Plain permalinks.
 * Fix      - Timeline view keeps overdue items and the elapsed days of the current quarter, and marks overdue items.
@@ -178,11 +180,15 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - The roadmap shortcode drops a date that does not exist.
 * Fix      - Two demo imports at the same moment add the demo content once.
 * Fix      - HTML typed in a title shows as text in emails.
+* Fix      - On BuddyX, BuddyX Pro and Reign, the roadmap pages line up with the header and your other pages, also when the theme is set wider.
+* Fix      - Members can no longer add items through the API while User Suggestions is off. They can still edit and delete their own items.
 * Security - The item window shows the text people typed in a suggestion as text only.
 * Security - Items and changelog entries with a password keep their text and comments private everywhere until the password is entered.
 * Dev      - Added Roadmap_CPT::archive_url() for the address of a roadmap or changelog page.
 * Dev      - New filter roadmap_status_email changes the subject and text of a status-change email before it is queued.
 * Dev      - REST route GET /items/{id} for a single item, and the command wp product-roadmap demo.
+* Dev      - roadmap_comment_submitted fires only for comments that are shown at once, not for those waiting for approval.
+* Dev      - Removed uninstall.php. It was never part of the download: deleting the plugin keeps your items, votes and settings.
 * Compat   - Aligned with Product Roadmap Pro 1.8.3. Install both updates together.
 
 = 1.8.2 - November 2026 =

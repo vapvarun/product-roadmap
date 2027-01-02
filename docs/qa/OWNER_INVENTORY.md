@@ -140,7 +140,7 @@ Lines in the readme that make a claim the smoke must prove. Confirm the real one
 |---|---|
 | activation hook | 1 |
 | deactivation hook | 1 |
-| uninstall | uninstall.php |
+| uninstall | none: deleting the plugin keeps all data |
 | textdomain load | 1 |
 | pages inserted | 4 |
 | post types | roadmap_changelog, roadmap_item |

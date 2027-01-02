@@ -17,6 +17,9 @@ jobs:
       - name: Check for raw colours outside the token file
         run: bash bin/check-raw-colors.sh
 
+      - name: Check that the app and its styles are from one build
+        run: bash bin/check-app-styles.sh
+
   php-lint:
     name: PHP Lint (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest

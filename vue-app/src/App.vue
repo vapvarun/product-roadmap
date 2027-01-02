@@ -670,18 +670,18 @@ const submitVote = async (itemId, voteValue) => {
 
 const submitComment = async (commentData) => {
   try {
-    await apiCall('/comment', {
+    const response = await apiCall('/comment', {
       method: 'POST',
       body: JSON.stringify(commentData)
     })
     
-    // Update local comment count
+    // A comment that waits for approval is not counted yet
     const item = items.value.find(i => i.id === commentData.item_id)
-    if (item) {
+    if (item && response.approved) {
       item.comment_count++
     }
     
-    showNotification(props.config.i18n.comment_submitted)
+    showNotification(response.approved ? props.config.i18n.comment_submitted : response.message)
     closeCommentModal()
   } catch (err) {
     showNotification(err.message || props.config.i18n.error, 'error')

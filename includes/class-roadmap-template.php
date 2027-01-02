@@ -27,6 +27,31 @@ class Roadmap_Template {
 		return 'no-sidebar';
 	}
 
+	/**
+	 * Attributes for the page wrapper that line the roadmap lists up with our themes' header and
+	 * other pages. Empty on any other theme: the stylesheet's 1200px applies.
+	 *
+	 * @since 1.8.3
+	 *
+	 * @return string
+	 */
+	public static function width_attributes() {
+		$theme = get_template();
+		if ( in_array( $theme, array( 'buddyx', 'reign-theme' ), true ) ) {
+			// Their own container is already around the page, and the board has no card of its own.
+			return ' style="--rm-page-width:none;--rm-page-gutter:0px" data-board="flush"';
+		}
+		if ( 'buddyx-pro' !== $theme ) {
+			return '';
+		}
+		// No container around the page here: mirror the theme's, 1300px unless the owner chose a width.
+		$width = (string) get_theme_mod( 'site_container_width', '' );
+		if ( ! preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vw)$/D', $width ) ) {
+			$width = '1300px';
+		}
+		return ' style="--rm-page-width:' . esc_attr( $width ) . ';--rm-page-gutter:15px"';
+	}
+
 	/** Footer template part, rendered with the header so its scripts are known before wp_head(). */
 	private static $block_footer = '';
 

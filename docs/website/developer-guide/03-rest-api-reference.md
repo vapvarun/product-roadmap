@@ -41,7 +41,7 @@ GET /items/{id}
 POST /items
 ```
 
-Requires the capability to create roadmap items. Body includes `title`, `content`, `status`, `categories`, `priority`, `progress`, and the other [item detail fields](../admin-guide/01-managing-roadmap-items.md#roadmap-item-details-fields).
+Requires the capability to create roadmap items. Members who may only edit their own items can use it while **User Suggestions** is on; when it is off they get status 403, as with `POST /suggest`. Body includes `title`, `content`, `status`, `categories`, `priority`, `progress`, and the other [item detail fields](../admin-guide/01-managing-roadmap-items.md#roadmap-item-details-fields).
 
 A title with nothing in it is refused with status 400, also when updating or suggesting.
 
@@ -88,6 +88,12 @@ POST /comment
 |---|---|---|
 | `item_id` | integer | **Required.** |
 | `content` | string | **Required.** |
+
+The comment follows **Allow comments** on the item and the rules in **Settings > Discussion**, as on the item page:
+
+- Comments closed on the item: status 403, code `comment_closed`. Items carry `comments_open`, so you can hide the form first.
+- The same comment twice: status 409. Too many comments in a short time: status 429.
+- Otherwise status 201, with `approved`: `true` when the comment is shown at once, `false` when it waits for approval.
 
 ### Get an item's comments
 

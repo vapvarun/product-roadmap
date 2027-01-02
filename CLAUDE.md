@@ -8,7 +8,7 @@
 The 2026-07-11 onboarding-audit "headline issues" below were **fixed in 1.7.0**:
 free/pro analytics hook contract, multi-product taxonomy consolidation, votes-table
 indexes + bounded queries, security hardening (nonce/cap, sanitize, rate-limit +
-suggestion honeypot), `uninstall.php`, `load_plugin_textdomain`, a11y labels, enum
+suggestion honeypot), `load_plugin_textdomain`, a11y labels, enum
 consolidation, and the notification per-type toggles. The whole frontend is now
 theme-token-driven and dark-mode-aware (theme toggle only). PHPStan (level 5) and
 the contract audit both pass. Treat the older ⚠️ warnings as historical.
@@ -39,8 +39,10 @@ the contract audit both pass. Treat the older ⚠️ warnings as historical.
 ## Free → Pro extension contract
 Free fired 25 `roadmap_*` hooks at the 2026-07-11 audit (now 33, after 1.8.0's fixes and additions - see the READ FIRST line above for the current count). **See `audit/AUDIT_SUMMARY.md` for the 11 dead-listener / naming-drift breaks found at that audit** where Pro listened for a hook Free never fired (e.g. Pro's analytics listened for `roadmap_item_voted` but Free fired `roadmap_vote_submitted`) - fixed in 1.8.0, see the "1.7.0 status (resolved)" section above. When renaming or adding a `roadmap_*` `do_action`/`apply_filters`, check the Pro side first.
 
+**Deleting the plugin keeps all data** (owner, 2 January 2027): no `uninstall.php`, no uninstall hook.
+
 ## Onboarding audit (2026-07-11) — headline issues
-See `audit/AUDIT_SUMMARY.md`. Top real items: AJAX/nonce+cap on `roadmap_vote` (incl. guest nopriv path), no `uninstall.php` cleanup, missing `sanitize_callback` + 3× direct `$_POST`→`update_option`, no `load_plugin_textdomain()`, a11y (unlabeled inputs, `outline:none` w/o `:focus-visible`), `alert()`/`confirm()` in JS, enum drift on `type`. ~4,900 PHPCS errors are cosmetic/auto-fixable (`phpcbf`).
+See `audit/AUDIT_SUMMARY.md`. Top real items: AJAX/nonce+cap on `roadmap_vote` (incl. guest nopriv path), missing `sanitize_callback` + 3× direct `$_POST`→`update_option`, no `load_plugin_textdomain()`, a11y (unlabeled inputs, `outline:none` w/o `:focus-visible`), `alert()`/`confirm()` in JS, enum drift on `type`. ~4,900 PHPCS errors are cosmetic/auto-fixable (`phpcbf`).
 
 ## CI / tooling state
 - `.github/workflows/ci.yml` present (PHP Lint + PHPStan + WPCS).

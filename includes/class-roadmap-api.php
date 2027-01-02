@@ -611,6 +611,7 @@ class Roadmap_API {
 			'modified'        => $post->post_modified,
 			'votes'           => (int) get_post_meta( $post->ID, '_roadmap_votes', true ),
 			'comment_count'   => (int) $post->comment_count,
+			'comments_open'   => comments_open( $post ),
 			'priority'        => get_post_meta( $post->ID, '_roadmap_priority', true ),
 			'progress'        => (int) get_post_meta( $post->ID, '_roadmap_progress', true ),
 			'completion_notes' => get_post_meta( $post->ID, '_roadmap_completion_notes', true ),
@@ -1622,20 +1623,43 @@ class Roadmap_API {
 			return new WP_Error( 'empty_comment', __( 'Please enter a comment.', 'product-roadmap' ), array( 'status' => 400 ) );
 		}
 
-		// Create the comment
-		$comment_data = array(
-			'comment_post_ID'  => $item_id,
-			'comment_content'  => $content,
-			'comment_type'     => '',
-			'comment_approved' => 1, // Auto-approve for logged-in users
-			'user_id'          => get_current_user_id(),
+		if ( ! comments_open( $item_id ) ) {
+			return new WP_Error( 'comment_closed', __( 'Comments are closed for this item.', 'product-roadmap' ), array( 'status' => 403 ) );
+		}
+
+		// WordPress decides, as on the item page: approval, repeated comments and flooding.
+		$user       = wp_get_current_user();
+		$comment_id = wp_new_comment(
+			wp_slash(
+				array(
+					'comment_post_ID'      => $item_id,
+					'comment_content'      => $content,
+					'comment_type'         => 'comment',
+					'comment_parent'       => 0,
+					'comment_author'       => $user->display_name,
+					'comment_author_email' => $user->user_email,
+					'comment_author_url'   => $user->user_url,
+					'user_id'              => $user->ID,
+				)
+			),
+			true
 		);
 
-		$comment_id = wp_insert_comment( wp_slash( $comment_data ) );
+		if ( is_wp_error( $comment_id ) ) {
+			$comment_id->add_data( array( 'status' => (int) $comment_id->get_error_data() ?: 400 ) );
+			return $comment_id;
+		}
 
-		if ( $comment_id ) {
+		if ( ! $comment_id ) {
+			return new WP_Error( 'comment_failed', __( 'Failed to add comment', 'product-roadmap' ), array( 'status' => 500 ) );
+		}
+
+		$approved = 'approved' === wp_get_comment_status( $comment_id );
+
+		if ( $approved ) {
 			/**
-			 * Fires after a comment is submitted on a roadmap item.
+			 * Fires after a comment that is shown at once is submitted on a roadmap item. A comment
+			 * that waits for approval does not fire it: WordPress tells the moderator.
 			 *
 			 * @param int $comment_id The new comment ID.
 			 * @param int $item_id    The roadmap item post ID.
@@ -1644,15 +1668,14 @@ class Roadmap_API {
 			do_action( 'roadmap_comment_submitted', $comment_id, $item_id, get_current_user_id() );
 		}
 
-		if ( ! $comment_id ) {
-			return new WP_Error( 'comment_failed', __( 'Failed to add comment', 'product-roadmap' ), array( 'status' => 500 ) );
-		}
-
 		return new WP_REST_Response(
 			array(
 				'success'    => true,
 				'comment_id' => $comment_id,
-				'message'    => __( 'Comment added successfully', 'product-roadmap' ),
+				'approved'   => $approved,
+				'message'    => $approved
+					? __( 'Comment added successfully', 'product-roadmap' )
+					: __( 'Thank you. Your comment is waiting for approval.', 'product-roadmap' ),
 			),
 			201
 		);
@@ -1902,13 +1925,14 @@ class Roadmap_API {
 	 * Permission callback for POST /items.
 	 *
 	 * There is no object yet, so this is the one place a capability check is
-	 * legitimately post-type-wide rather than per-object.
+	 * legitimately post-type-wide rather than per-object. A member adds items under
+	 * the same rule as POST /suggest: only while the owner takes suggestions.
 	 *
 	 * @return bool
 	 */
 	public function can_create_item() {
 		return Roadmap_Permissions::can_edit_items()
-			|| current_user_can( 'roadmap_edit_own_items' );
+			|| ( current_user_can( 'roadmap_edit_own_items' ) && $this->can_suggest() );
 	}
 
 	public function can_manage_settings() {

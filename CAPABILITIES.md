@@ -19,8 +19,8 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Show a public roadmap with custom status columns | YES | `roadmap_item` CPT + `roadmap_status` taxonomy; `[roadmap]` shortcode |
 | Let visitors upvote items | YES | `wp_roadmap_votes` table, one vote/user toggle (`class-roadmap-api.php`) |
 | Let logged-out visitors vote | YES | guest voting by IP (`allow_guest_voting` setting) |
-| Let users comment on items | YES | WP comments on roadmap items |
-| Let users suggest new items | YES | `/suggest` REST endpoint, product-scoped, moderation queue (pending review) |
+| Let users comment on items | YES | WP comments on roadmap items; board, app and item page all follow Allow comments and the approval rules in Settings > Discussion |
+| Let users suggest new items | YES | `/suggest` REST endpoint, and `POST /items` for members while User Suggestions is on, product-scoped, moderation queue (pending review) |
 | Throttle vote/suggestion spam | YES | per-user/IP rate limit + suggestion honeypot |
 
 ## Present the roadmap
@@ -30,6 +30,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Filter by status / category, sort, paginate | YES | Vue SPA filters + load-more |
 | Multiple board layouts | PARTIAL | free ships the minimal layout; board/cards/list/timeline are Pro |
 | Adopt the active theme's accent + dark mode | YES | token-driven, theme-toggle dark (1.7.0) |
+| Line up with the theme's page width | YES | BuddyX, BuddyX Pro and Reign: `Roadmap_Template::width_attributes()`; 1200px on other themes |
 | Embed anywhere via shortcode | YES | `[roadmap]`, `[roadmap_changelog]` |
 | Use items and dialogs by keyboard and screen reader | YES | cards open on Enter/Space, dialogs trap focus, close on Escape and return focus (1.8.2) |
 | Gutenberg block | NO | Pro |
@@ -50,7 +51,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Manage items in wp-admin (statuses, categories, drag-drop) | YES | admin menu + board manage mode |
 | Roles / capability control | YES | `class-roadmap-permissions.php` |
 | Setup wizard + removable demo content | YES | `class-roadmap-setup-wizard.php`, `class-roadmap-setup.php`, `Demo/class-roadmap-demo.php` |
-| AI actions (Abilities API, administrators only) | YES | `Abilities/class-roadmap-abilities.php`, `class-roadmap-settings-registry.php` |
+| AI actions (Abilities API, administrators only, WordPress 6.9 and later) | YES | `Abilities/class-roadmap-abilities.php`, `class-roadmap-settings-registry.php` |
 
 ## Platform
 
@@ -58,7 +59,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 |---|---|---|
 | REST API | YES | `roadmap/v1` namespace |
 | Extensible via hooks/filters | YES | 25 `roadmap_*` hooks (see free/pro contract) |
-| Uninstall cleanup + translation-ready | YES | `uninstall.php` + text domain loaded |
+| Data kept when the plugin is deleted + translation-ready | YES | no uninstall routine; text domain loaded |
 | Scale to thousands of items | YES | indexed votes table, bounded queries, pagination |
 
 ## Not in free (Pro)

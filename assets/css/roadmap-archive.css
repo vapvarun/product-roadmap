@@ -3,9 +3,17 @@
  */
 
 .roadmap-archive {
-    max-width: 1200px;
+    max-width: var(--rm-page-width, 1200px);
     margin: 40px auto;
-    padding: 0 20px;
+    padding: 0 var(--rm-page-gutter, 20px);
+}
+
+.roadmap-archive .roadmap-container {
+    max-width: var(--rm-page-width, 1200px);
+}
+
+.roadmap-archive[data-board="flush"] .roadmap-container {
+    padding-inline: 0;
 }
 
 .roadmap-archive-header {

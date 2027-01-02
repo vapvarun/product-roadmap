@@ -60,7 +60,7 @@ For the complete, current attribute list (including the Pro-only filters), see t
 
 ## Page width
 
-A board is a wide layout, so give its page room. If your theme shows a sidebar or a narrow content column on ordinary pages, choose the theme's full-width or no-sidebar page template for the page that holds the shortcode or block (on Reign, set the page layout to Full Width). The plugin's own item and archive pages already use the theme's content area with no sidebar.
+A board is a wide layout, so give its page room. If your theme shows a sidebar or a narrow content column on ordinary pages, choose the theme's full-width or no-sidebar page template for the page that holds the shortcode or block (on Reign, set the page layout to Full Width). The plugin's own item and archive pages already use the theme's content area with no sidebar. On BuddyX, BuddyX Pro and Reign, the roadmap list pages also line up with the header, and on BuddyX Pro they follow the theme's **Max Content Layout Width**.
 
 ## Theming and dark mode
 

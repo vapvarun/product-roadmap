@@ -9,7 +9,7 @@ Every hook Product Roadmap fires is prefixed `roadmap_`. This is the current, co
 | `roadmap_plugin_loaded` | The plugin has finished loading | - |
 | `roadmap_register_api_routes` | REST routes are being registered | `$namespace` |
 | `roadmap_vote_submitted` | A vote is recorded | `$item_id, $user_id, $vote_value` |
-| `roadmap_comment_submitted` | A comment is posted through the REST comment endpoint | `$comment_id, $item_id, $user_id` |
+| `roadmap_comment_submitted` | A comment posted through the REST comment endpoint is shown at once. Not fired while it waits for approval | `$comment_id, $item_id, $user_id` |
 | `roadmap_suggestion_submitted` | A feature suggestion is submitted | `$post_id, $user_id` |
 | `roadmap_status_changed` | An item's status taxonomy term changes | `$item_id, $new_status_name, $old_status_name` |
 | `roadmap_item_viewed` | A single roadmap item page is viewed | `$post_id` |
