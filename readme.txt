@@ -132,6 +132,7 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Improve  - The comments API answers with approved, and items carry comments_open.
 * Improve  - The heading and the link back on a product's page, and the "3 days ago" times on the Roadmap screen, can be translated.
 * Improve  - A product's page (/roadmap/your-product/) opens in the Default Template shown under Settings > Templates. Sites that never saved that tab see Minimal there instead of Board; to keep Board, choose it on that tab and save.
+* Fix      - The page of one product shows its title once, not twice.
 * Fix      - Activating the plugin with WP-CLI no longer stops the next command, and the setup wizard still opens on your first visit to the admin.
 * Fix      - Roadmap items and changelog entries that are not published stay out of comments, votes and the public API for people who cannot edit them.
 * Fix      - Boards load, and roadmap, product and changelog links open, on sites that use Plain permalinks.
