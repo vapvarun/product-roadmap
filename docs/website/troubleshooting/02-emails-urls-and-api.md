@@ -15,7 +15,7 @@
 ## /roadmap/ shows the wrong page or a 404
 
 - **Symptom:** The roadmap archive, a product page or an item returns a 404, or a WordPress Page at `/roadmap/` conflicts with the plugin.
-- **Cause:** Rewrite rules are stale. If a published Page owns the `/roadmap/` slug, the plugin stands down its own `/roadmap/` and `/roadmap/{product}/` rules for that URL, and rules rebuild on the next request after such a Page changes.
+- **Cause:** Rewrite rules are stale. If a published Page owns the `/roadmap/` slug, the plugin stands down its own `/roadmap/` and `/roadmap/{product}/` rules for that URL, and rules rebuild on the next request after such a Page or a product changes.
 - **Fix:** Go to **Settings > Permalinks** and click **Save Changes** to flush rules. If you want the plugin's archive at `/roadmap/`, rename or unpublish the Page. Single items always resolve at `/roadmap/{product}/{item-slug}/`.
 
 ## Changelog URLs or slugs look wrong
