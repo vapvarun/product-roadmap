@@ -49,6 +49,8 @@ The form uses WordPress's normal comment system, so your **Settings > Discussion
 - Spam checks: spam plugins such as Akismet, if active.
 - Replies: threaded replies, if your theme and Discussion settings allow them.
 
+Comments sent through the roadmap REST API follow the same rules. To close comments on one item, edit it and switch **Allow comments** off in the **Discussion** box.
+
 To hide comment counts on one board, use `show_comments="hide"`. See [Board Filters, Search and Sorting](08-board-filters-and-search.md).
 
 ### Moderating
@@ -65,7 +67,7 @@ Only approved comments count toward an item's comment count, and only members wi
 ### Comment notifications
 
 - **WordPress emails:** WordPress sends its normal new-comment and moderation emails, based on **Settings > Discussion**.
-- **Plugin emails:** **Notify on new comment** on the [Notifications page](../settings/02-notifications.md) sends "[Your site] New comment on: Item title" to your notification addresses. It applies to comments sent through the roadmap REST API. Comments typed into the item page form use the WordPress emails above.
+- **Plugin emails:** **Notify on new comment** on the [Notifications page](../settings/02-notifications.md) sends "[Your site] New comment on: Item title" to your notification addresses. It applies to comments sent through the roadmap REST API that are shown at once; for a comment that waits for approval, WordPress emails you. Comments typed into the item page form use the WordPress emails above.
 - **Members who commented** get an email when the item's status changes. See [Move an Item to a New Status](06-changing-an-items-status.md).
 
 ## Feature suggestions

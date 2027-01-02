@@ -58,7 +58,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 |---|---|---|
 | REST API | YES | `roadmap/v1` namespace |
 | Extensible via hooks/filters | YES | 25 `roadmap_*` hooks (see free/pro contract) |
-| Uninstall cleanup + translation-ready | YES | `uninstall.php` + text domain loaded |
+| Data kept when the plugin is deleted + translation-ready | YES | no uninstall routine; text domain loaded |
 | Scale to thousands of items | YES | indexed votes table, bounded queries, pagination |
 
 ## Not in free (Pro)

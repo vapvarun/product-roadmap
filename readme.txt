@@ -3,7 +3,7 @@ Contributors: wbcomdesigns, vapvarun
 Tags: roadmap, feature requests, user feedback, changelog, feature voting
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,7 +47,7 @@ Every day, your customers have ideas about how to improve your product. Most bus
 * **Status-Change Emails** - Automatically notify the people who voted or commented when an item moves forward, with a one-click unsubscribe link
 * **Automatic Dark Mode & Theme Colours** - The roadmap adopts your theme's accent colour and follows its light/dark toggle, with zero custom CSS
 * **Simple Shortcodes** - Drop [roadmap] and [roadmap_changelog] onto any page
-* **Developer Friendly** - REST API, 25+ action and filter hooks, and clean uninstall
+* **Developer Friendly** - REST API, 25+ action and filter hooks, and your data stays when you delete the plugin
 
 **Pro Version - For Growing Teams:**
 
@@ -119,6 +119,17 @@ Multiple product roadmaps are available in the Pro version. Free version support
 8. Settings for product name, item labels, display defaults, notifications and changelog types.
 
 == Changelog ==
+
+= 1.8.4 - January 2027 =
+
+Comments and suggestions follow your settings everywhere. Install it together with Product Roadmap Pro 1.8.4.
+
+* Improve  - Comments sent from the board or an app now follow Allow comments on each item and the approval rules in Settings > Discussion, as the item page does. On existing items where comments are closed, the board stops taking them: switch Allow comments on for the items where you want them.
+* Improve  - The comments API answers with approved, and items carry comments_open.
+* Fix      - Members can no longer add items through the API while User Suggestions is off. They can still edit and delete their own items.
+* Dev      - roadmap_comment_submitted fires only for comments that are shown at once, not for those waiting for approval.
+* Dev      - Removed uninstall.php. It was never part of the download: deleting the plugin keeps your items, votes and settings.
+* Compat   - Aligned with Product Roadmap Pro 1.8.4. Install both updates together.
 
 = 1.8.3 - December 2026 =
 

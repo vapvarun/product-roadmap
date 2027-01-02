@@ -2,7 +2,7 @@
   "header": {
     "name": "Product Roadmap",
     "slug": "product-roadmap",
-    "version": "1.8.3",
+    "version": "1.8.4",
     "textDomain": "product-roadmap",
     "domainPath": "/languages",
     "requiresWP": "5.8",
@@ -2584,7 +2584,7 @@
         "label": "uninstall.php / uninstall hook",
         "required": true,
         "status": "pass",
-        "detail": "cleanup on delete present"
+        "detail": "none, on purpose: deleting the plugin keeps all data"
       },
       {
         "id": "readme",

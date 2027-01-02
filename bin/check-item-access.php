@@ -19,6 +19,7 @@ if ( ! defined( 'ABSPATH' ) || ! class_exists( 'Roadmap_API' ) ) {
 require_once ABSPATH . 'wp-admin/includes/user.php';
 
 add_filter( 'pre_wp_mail', '__return_true' );
+add_filter( 'wp_is_comment_flood', '__return_false', 99 ); // Many comments in one second here.
 add_filter(
 	'option_roadmap_global_settings',
 	static fn( $value ) => array_merge( (array) $value, array( 'enable_voting' => 1, 'allow_guest_voting' => 1, 'enable_comments' => 1 ) )
@@ -117,6 +118,42 @@ foreach ( $users as $who => $user_id ) {
 		$response = $call( 'GET', '/timeline', $range + array( 'per_page' => 1 ) );
 		$report( "$who timeline page size", 1 === count( $response->get_data() ) && (string) ( $editor ? 2 : 1 ) === ( $response->get_headers()['X-WP-Total'] ?? '' ) );
 	}
+}
+
+// The owner's switches: Allow comments on one item, comment approval, and User Suggestions.
+wp_set_current_user( $users['member'] );
+$say = static fn( $text ) => $call( 'POST', '/comment', array( 'item_id' => $posts['published'], 'content' => $text ) );
+$fired = 0;
+add_action( 'roadmap_comment_submitted', static function () use ( &$fired ) { ++$fired; } );
+add_filter( 'pre_option_comment_moderation', static fn() => '1' );
+$held = $say( 'Hold me' );
+$report( 'approval on: the comment waits', 201 === $held->get_status() && false === $held->get_data()['approved'] && 'unapproved' === wp_get_comment_status( $held->get_data()['comment_id'] ), wp_json_encode( $held->get_data() ) );
+$report( 'approval on: nobody is told it was posted', 0 === $fired, $fired );
+remove_all_filters( 'pre_option_comment_moderation' );
+add_filter( 'pre_option_comment_previously_approved', static fn() => '0' );
+$shown = $say( 'Show me' );
+$report( 'approval off: shown at once, with the name', 201 === $shown->get_status() && true === $shown->get_data()['approved'] && '' !== get_comment( $shown->get_data()['comment_id'] )->comment_author && 1 === $fired, wp_json_encode( $shown->get_data() ) );
+$report( 'the same comment twice is refused', 409 === $say( 'Show me' )->get_status() );
+wp_update_post( array( 'ID' => $posts['published'], 'comment_status' => 'closed' ) );
+$got = $say( 'Too late' );
+$report( 'Allow comments off: refused', 403 === $got->get_status() && 'comment_closed' === $got->get_data()['code'], $got->get_status() );
+$report( 'the board knows comments are closed', false === $call( 'GET', '/items/' . $posts['published'] )->get_data()['comments_open'] );
+wp_update_post( array( 'ID' => $posts['published'], 'comment_status' => 'open' ) );
+foreach ( array( 1, 0 ) as $on ) {
+	$switch = static fn( $value ) => array_merge( (array) $value, array( 'enable_suggestions' => $on ) );
+	add_filter( 'option_roadmap_global_settings', $switch, 99 );
+	foreach ( array( 'member' => $on ? 201 : 403, 'editor' => 201 ) as $who => $want ) {
+		wp_set_current_user( $users[ $who ] );
+		$got = $call( 'POST', '/items', array( 'title' => "Added by $who", 'content' => 'x' ) );
+		$report( "suggestions $on: $who adds an item", $want === $got->get_status(), $got->get_status() );
+		if ( 201 === $got->get_status() ) {
+			$posts[ "added-$who-$on" ] = $got->get_data()['id'];
+		}
+	}
+	wp_set_current_user( $users['member'] );
+	$got = $call( 'PUT', '/items/' . $posts['own'], array( 'title' => "Own item $on" ) )->get_status();
+	$report( "suggestions $on: a member edits their own item", 200 === $got, $got );
+	remove_filter( 'option_roadmap_global_settings', $switch, 99 );
 }
 
 // Password: the title may be read, the text, the comments and the list of changes may not.
