@@ -93,7 +93,7 @@ $statuses = get_terms(
 $current_status = isset( $_GET['status'] ) ? sanitize_text_field( $_GET['status'] ) : '';
 ?>
 
-<div class="roadmap-archive-wrapper">
+<div class="roadmap-archive-wrapper"<?php echo Roadmap_Template::width_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the method. ?>>
 	<header class="roadmap-archive-header">
 		<h1 class="roadmap-archive-title">
 			<?php esc_html_e( 'Product Roadmap', 'product-roadmap' ); ?>
@@ -188,9 +188,9 @@ $current_status = isset( $_GET['status'] ) ? sanitize_text_field( $_GET['status'
 <style>
 /* Roadmap Archive Page Styles */
 .roadmap-archive-wrapper {
-	max-width: 1200px;
+	max-width: var(--rm-page-width, 1200px);
 	margin: 0 auto;
-	padding: 40px 20px;
+	padding: 40px var(--rm-page-gutter, 20px);
 }
 
 .roadmap-archive-header {

@@ -126,6 +126,7 @@ Comments and suggestions follow your settings everywhere. Install it together wi
 
 * Improve  - Comments sent from the board or an app now follow Allow comments on each item and the approval rules in Settings > Discussion, as the item page does. On existing items where comments are closed, the board stops taking them: switch Allow comments on for the items where you want them.
 * Improve  - The comments API answers with approved, and items carry comments_open.
+* Fix      - On BuddyX, BuddyX Pro and Reign, the roadmap pages line up with the header and your other pages, also when the theme is set wider.
 * Fix      - Members can no longer add items through the API while User Suggestions is off. They can still edit and delete their own items.
 * Dev      - roadmap_comment_submitted fires only for comments that are shown at once, not for those waiting for approval.
 * Dev      - Removed uninstall.php. It was never part of the download: deleting the plugin keeps your items, votes and settings.

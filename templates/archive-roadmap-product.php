@@ -36,7 +36,7 @@ $pro_templates = get_option('roadmap_pro_templates', []);
 $default_template = isset($pro_templates['default_template']) ? $pro_templates['default_template'] : 'board';
 ?>
 
-<div class="roadmap-archive">
+<div class="roadmap-archive"<?php echo Roadmap_Template::width_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the method. ?>>
     <div class="roadmap-archive-header">
         <h1><?php echo esc_html($roadmap_product_term->name); ?> Roadmap</h1>
         <?php if ($roadmap_product_term->description) : ?>
