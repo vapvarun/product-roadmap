@@ -51,7 +51,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Manage items in wp-admin (statuses, categories, drag-drop) | YES | admin menu + board manage mode |
 | Roles / capability control | YES | `class-roadmap-permissions.php` |
 | Setup wizard + removable demo content | YES | `class-roadmap-setup-wizard.php`, `class-roadmap-setup.php`, `Demo/class-roadmap-demo.php` |
-| AI actions (Abilities API, administrators only) | YES | `Abilities/class-roadmap-abilities.php`, `class-roadmap-settings-registry.php` |
+| AI actions (Abilities API, administrators only, WordPress 6.9 and later) | YES | `Abilities/class-roadmap-abilities.php`, `class-roadmap-settings-registry.php` |
 
 ## Platform
 
