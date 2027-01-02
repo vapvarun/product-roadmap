@@ -31,6 +31,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 | Multiple board layouts | PARTIAL | free ships the minimal layout; board/cards/list/timeline are Pro |
 | Adopt the active theme's accent + dark mode | YES | token-driven, theme-toggle dark (1.7.0) |
 | Line up with the theme's page width | YES | BuddyX, BuddyX Pro and Reign: `Roadmap_Template::width_attributes()`; 1200px on other themes |
+| A page per product at `/roadmap/<product>/`, next to your own page at `/roadmap/` | YES | `templates/archive-roadmap-product.php`, `class-roadmap-cpt.php` (`add_rewrite_rules`) |
 | Embed anywhere via shortcode | YES | `[roadmap]`, `[roadmap_changelog]` |
 | Use items and dialogs by keyboard and screen reader | YES | cards open on Enter/Space, dialogs trap focus, close on Escape and return focus (1.8.2) |
 | Gutenberg block | NO | Pro |
@@ -39,7 +40,6 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 
 | Can it… | Status | Delivered by |
 |---|---|---|
-| A page per product at `/roadmap/<product>/`, next to your own page at `/roadmap/` | YES | `templates/archive-roadmap-product.php`, `class-roadmap-cpt.php` (`add_rewrite_rules`) |
 | Publish a changelog / release notes | YES | `roadmap_changelog` CPT, single + archive templates, `[roadmap_changelog]` |
 | Configurable release-type badge colours | YES | Settings → Changelog Types (live preview, AJAX save) |
 | Per-product changelog | NO | Pro |
