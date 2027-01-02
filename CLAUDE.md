@@ -15,7 +15,7 @@ the contract audit both pass. Treat the older ⚠️ warnings as historical.
 
 ## Quick reference
 - **Main file**: `product-roadmap.php`
-- **Version**: `1.8.4` (readme Stable tag: 1.8.4 ✓; paired with Pro 1.8.4, `ROADMAP_MIN_PRO_VERSION` 1.8.0)
+- **Version**: `1.8.3` (readme Stable tag: 1.8.3 ✓; paired with Pro 1.8.3, `ROADMAP_MIN_PRO_VERSION` 1.8.0)
 - **Namespace**: none (class prefix `Roadmap_*`, main class `RoadmapPlugin`)
 - **Text domain**: `product-roadmap`
 - **Constant**: `ROADMAP_VERSION` (Pro detects Free via this constant / `RoadmapPlugin` class)

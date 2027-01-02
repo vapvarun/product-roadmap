@@ -31,7 +31,7 @@ class Roadmap_Template {
 	 * Attributes for the page wrapper that line the roadmap lists up with our themes' header and
 	 * other pages. Empty on any other theme: the stylesheet's 1200px applies.
 	 *
-	 * @since 1.8.4
+	 * @since 1.8.3
 	 *
 	 * @return string
 	 */
