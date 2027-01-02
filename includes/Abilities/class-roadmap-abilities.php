@@ -41,6 +41,10 @@ class Roadmap_Abilities {
 	}
 
 	private function __construct() {
+		// WordPress 6.9 and later.
+		if ( ! function_exists( 'wp_register_ability' ) || ! function_exists( 'wp_register_ability_category' ) ) {
+			return;
+		}
 		add_action( 'wp_abilities_api_categories_init', array( $this, 'register_category' ) );
 		add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
 	}
