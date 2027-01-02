@@ -31,25 +31,25 @@ Roadmap_Template::get_header();
 // Enqueue archive styles
 wp_enqueue_style('roadmap-archive', ROADMAP_PLUGIN_URL . 'assets/css/roadmap-archive.css', [ 'roadmap-tokens' ], ROADMAP_VERSION);
 
-// Get default template from Pro settings (stored in roadmap_pro_templates array)
-$pro_templates = get_option('roadmap_pro_templates', []);
-$default_template = isset($pro_templates['default_template']) ? $pro_templates['default_template'] : 'board';
 ?>
 
 <div class="roadmap-archive"<?php echo Roadmap_Template::width_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the method. ?>>
     <div class="roadmap-archive-header">
-        <h1><?php echo esc_html($roadmap_product_term->name); ?> Roadmap</h1>
+        <h1><?php
+        /* translators: %s: product name. */
+        echo esc_html( sprintf( __( '%s Roadmap', 'product-roadmap' ), $roadmap_product_term->name ) );
+        ?></h1>
         <?php if ($roadmap_product_term->description) : ?>
             <p class="roadmap-product-description"><?php echo esc_html($roadmap_product_term->description); ?></p>
         <?php endif; ?>
     </div>
 
     <div class="roadmap-archive-content">
-        <?php echo do_shortcode('[roadmap product="' . esc_attr($roadmap_product_slug) . '" template="' . esc_attr($default_template) . '"]'); ?>
+        <?php echo do_shortcode('[roadmap product="' . esc_attr($roadmap_product_slug) . '" template="' . esc_attr( Roadmap_Shortcode::get_default_template() ) . '"]'); ?>
     </div>
     
     <div class="roadmap-archive-footer">
-        <p><a href="<?php echo esc_url(home_url()); ?>">&laquo; Back to Home</a></p>
+        <p><a href="<?php echo esc_url(home_url()); ?>">&laquo; <?php esc_html_e( 'Back to Home', 'product-roadmap' ); ?></a></p>
     </div>
 </div>
 

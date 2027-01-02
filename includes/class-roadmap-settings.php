@@ -410,7 +410,10 @@ class Roadmap_Settings {
 										<?php echo esc_html( $item->post_title ); ?>
 									<?php endif; ?>
 									<span class="roadmap-item-date">
-										<?php echo esc_html( human_time_diff( strtotime( $item->post_date ), current_time( 'timestamp' ) ) . ' ago' ); ?>
+										<?php
+										/* translators: %s: how long ago, such as "3 days". */
+										echo esc_html( sprintf( __( '%s ago', 'product-roadmap' ), human_time_diff( strtotime( $item->post_date ), current_time( 'timestamp' ) ) ) );
+										?>
 									</span>
 								</li>
 							<?php endforeach; ?>
