@@ -1,158 +1,260 @@
 {
- "mode": "combo",
- "release_version": "1.8.3",
- "pro_version": "1.8.3",
- "ran_at": "2026-12-29T08:49:01Z",
- "commits": {
-  "free": "8e5ad47fbae07f27b5178adf49d7ff9f39b1db10",
-  "pro": "94e6072bb7e3d292713090cd5688264e2ea542d5"
- },
- "sections": {
-  "A_fresh_install": {
-   "pass": 3,
-   "fail": 0,
-   "skipped": 0
+  "mode": "combo",
+  "release_version": "1.8.3",
+  "pro_version": "1.8.3",
+  "ran_at": "2027-01-02T04:36:57Z",
+  "commits": {
+    "free": "8e5ad47fbae07f27b5178adf49d7ff9f39b1db10",
+    "pro": "94e6072bb7e3d292713090cd5688264e2ea542d5"
   },
-  "B_upgrade": {
-   "pass": 1,
-   "fail": 0,
-   "skipped": 0
+  "sections": {
+    "A_fresh_install": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0
+    },
+    "B_upgrade": {
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0
+    },
+    "C_core_flows": {
+      "pass": 10,
+      "fail": 0,
+      "skipped": 1
+    },
+    "D_regression_guards": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 8
+    },
+    "E_pro_smoke": {
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "E2_environment": {
+      "pass": 6,
+      "fail": 0,
+      "skipped": 2
+    },
+    "F_cross_browser": {
+      "pass": 2,
+      "fail": 0,
+      "skipped": 3
+    },
+    "G_post_release": {
+      "pass": 0,
+      "fail": 0,
+      "skipped": 0
+    }
   },
-  "C_core_flows": {
-   "pass": 10,
-   "fail": 0,
-   "skipped": 1
+  "hard_fails": [],
+  "untested": [
+    {
+      "id": "C.admin.crud",
+      "reason": "create, edit, reorder and delete of products, statuses and categories were not walked as one flow; saving settings keeps the other settings, checked on the update from 1.8.2",
+      "needs": "one walk over the three term screens"
+    },
+    {
+      "id": "D.3",
+      "reason": "block options were not changed one by one; the block itself was viewed in light and dark",
+      "needs": "block editor walk"
+    },
+    {
+      "id": "D.4",
+      "reason": "CSV rows with errors are refused with a reason (passed); Quick Edit and bulk Move to product were not walked",
+      "needs": "list table walk"
+    },
+    {
+      "id": "D.5",
+      "reason": "dark mode was checked on the boards, changelog and profile page; admin screens and the product Theme Color were not",
+      "needs": "colour walk"
+    },
+    {
+      "id": "D.9",
+      "reason": "owner sort order in List and IdeaBox was not checked",
+      "needs": "one board with a set sort order"
+    },
+    {
+      "id": "D.11",
+      "reason": "not every admin action of this row was clicked",
+      "needs": "walk of the listed admin actions"
+    },
+    {
+      "id": "D.12",
+      "reason": "guest and member votes agree on board and item page with guest voting on; guest voting off was not checked",
+      "needs": "switch guest voting off"
+    },
+    {
+      "id": "D.15",
+      "reason": "settings are read correctly after saving in the checks that were run; the row was not walked from end to end",
+      "needs": "settings walk"
+    },
+    {
+      "id": "D.16",
+      "reason": "toast contrast was not measured",
+      "needs": "contrast check of both toasts in light and dark"
+    },
+    {
+      "id": "E2.cache",
+      "reason": "env: no page cache or object cache on the test site",
+      "needs": "site with both"
+    },
+    {
+      "id": "E2.multisite",
+      "reason": "env: single site only",
+      "needs": "multisite scratch site"
+    },
+    {
+      "id": "F.a11y",
+      "reason": "keyboard was checked for the feedback widget and text contrast on the viewed pages; focus rings and labels of all controls were not",
+      "needs": "full keyboard walk"
+    },
+    {
+      "id": "F.firefox-desktop",
+      "reason": "env: Chromium only",
+      "needs": "manual pass"
+    },
+    {
+      "id": "F.safari-ios",
+      "reason": "env: Chromium only",
+      "needs": "manual pass"
+    }
+  ],
+  "coverage": {
+    "multisite": "deferred: single site only",
+    "rtl": "run: Arabic locale, default board at 1440 and 390 and the item dialog at 390, mirrored, no overflow; the other views were not opened in Arabic",
+    "concurrency": "partial: quick deletes with Load More, two demo imports at once",
+    "uninstall": "run: uninstall.php works from the repository files, but the release zips do not contain it, so deleting the plugin on a customer site keeps all settings, votes and tables. Same in 1.8.2",
+    "user_management": "na: no per-user admin surface"
   },
-  "D_regression_guards": {
-   "pass": 11,
-   "fail": 0,
-   "skipped": 8
+  "layer1_delta": [
+    "Walked over several commits of 1.8.3; after each fix only the changed behaviour was tested again, unchanged code keeps its earlier pass. The commits above are the last ones tested",
+    "Fresh install: activation opens the wizard, all four steps with demo import, then board, item and changelog pages answer 200 with pretty and plain permalinks. Free was walked alone before Pro was added",
+    "Switching the plugins off and on, one by one and both in one step, keeps all item and changelog links working",
+    "Update from 1.8.2: settings, items, votes and roles kept",
+    "Free 1.8.2 with Pro 1.8.3: site works, Pro is paused with a notice. Free 1.8.3 with Pro 1.8.2: site works",
+    "Themes: BuddyX light and dark, Reign dark, Twenty Twenty-Five; not every page was opened in each theme",
+    "D.6: a board with an unknown product shows a working empty board. With Pro there is no extra notice for editors, as agreed for 1.8.0; the wording of the row is out of date",
+    "D.18: timeline.js is no longer in the package; hiding Timeline by the setting was not checked",
+    "Digest: an item, a vote and a status change of 20 hours are counted and of 30 hours are not, with the site in Brisbane, Los Angeles and UTC",
+    "PHP 8.5 with WP_DEBUG on",
+    "Release zips: clean install with WP_DEBUG off, every file compared with the commits; suggest, vote and item dialog, all admin screens, Arabic at 1440 and 390, known and unknown product addresses. No new log lines"
+  ],
+  "failures": [],
+  "debug_log_issues": [],
+  "manual_required": [
+    "Firefox pass",
+    "Safari on iOS pass"
+  ],
+  "walk_findings": [
+    "Medium, not new in 1.8.3, not blocking: uninstall.php is missing from both release zips, while the FAQ says deleting the plugin removes settings and votes"
+  ],
+  "opus_reverify": [],
+  "later_commits": {
+    "free": "e7a619bee29743eec3a89596ce2f81f142104599",
+    "free_last_walked": "7934490",
+    "pro_last_walked": "78e2a18"
   },
-  "E_pro_smoke": {
-   "pass": 11,
-   "fail": 0,
-   "skipped": 0
-  },
-  "E2_environment": {
-   "pass": 6,
-   "fail": 0,
-   "skipped": 2
-  },
-  "F_cross_browser": {
-   "pass": 2,
-   "fail": 0,
-   "skipped": 3
-  },
-  "G_post_release": {
-   "pass": 0,
-   "fail": 0,
-   "skipped": 0
-  }
- },
- "hard_fails": [],
- "untested": [
-  {
-   "id": "C.admin.crud",
-   "reason": "create, edit, reorder and delete of products, statuses and categories were not walked as one flow; saving settings keeps the other settings, checked on the update from 1.8.2",
-   "needs": "one walk over the three term screens"
-  },
-  {
-   "id": "D.3",
-   "reason": "block options were not changed one by one; the block itself was viewed in light and dark",
-   "needs": "block editor walk"
-  },
-  {
-   "id": "D.4",
-   "reason": "CSV rows with errors are refused with a reason (passed); Quick Edit and bulk Move to product were not walked",
-   "needs": "list table walk"
-  },
-  {
-   "id": "D.5",
-   "reason": "dark mode was checked on the boards, changelog and profile page; admin screens and the product Theme Color were not",
-   "needs": "colour walk"
-  },
-  {
-   "id": "D.9",
-   "reason": "owner sort order in List and IdeaBox was not checked",
-   "needs": "one board with a set sort order"
-  },
-  {
-   "id": "D.11",
-   "reason": "not every admin action of this row was clicked",
-   "needs": "walk of the listed admin actions"
-  },
-  {
-   "id": "D.12",
-   "reason": "guest and member votes agree on board and item page with guest voting on; guest voting off was not checked",
-   "needs": "switch guest voting off"
-  },
-  {
-   "id": "D.15",
-   "reason": "settings are read correctly after saving in the checks that were run; the row was not walked from end to end",
-   "needs": "settings walk"
-  },
-  {
-   "id": "D.16",
-   "reason": "toast contrast was not measured",
-   "needs": "contrast check of both toasts in light and dark"
-  },
-  {
-   "id": "E2.cache",
-   "reason": "env: no page cache or object cache on the test site",
-   "needs": "site with both"
-  },
-  {
-   "id": "E2.multisite",
-   "reason": "env: single site only",
-   "needs": "multisite scratch site"
-  },
-  {
-   "id": "F.a11y",
-   "reason": "keyboard was checked for the feedback widget and text contrast on the viewed pages; focus rings and labels of all controls were not",
-   "needs": "full keyboard walk"
-  },
-  {
-   "id": "F.firefox-desktop",
-   "reason": "env: Chromium only",
-   "needs": "manual pass"
-  },
-  {
-   "id": "F.safari-ios",
-   "reason": "env: Chromium only",
-   "needs": "manual pass"
-  }
- ],
- "coverage": {
-  "multisite": "deferred: single site only",
-  "rtl": "run: Arabic locale, default board at 1440 and 390 and the item dialog at 390, mirrored, no overflow; the other views were not opened in Arabic",
-  "concurrency": "partial: quick deletes with Load More, two demo imports at once",
-  "uninstall": "run: uninstall.php works from the repository files, but the release zips do not contain it, so deleting the plugin on a customer site keeps all settings, votes and tables. Same in 1.8.2",
-  "user_management": "na: no per-user admin surface"
- },
- "layer1_delta": [
-  "Walked over several commits of 1.8.3; after each fix only the changed behaviour was tested again, unchanged code keeps its earlier pass. The commits above are the last ones tested",
-  "Fresh install: activation opens the wizard, all four steps with demo import, then board, item and changelog pages answer 200 with pretty and plain permalinks. Free was walked alone before Pro was added",
-  "Switching the plugins off and on, one by one and both in one step, keeps all item and changelog links working",
-  "Update from 1.8.2: settings, items, votes and roles kept",
-  "Free 1.8.2 with Pro 1.8.3: site works, Pro is paused with a notice. Free 1.8.3 with Pro 1.8.2: site works",
-  "Themes: BuddyX light and dark, Reign dark, Twenty Twenty-Five; not every page was opened in each theme",
-  "D.6: a board with an unknown product shows a working empty board. With Pro there is no extra notice for editors, as agreed for 1.8.0; the wording of the row is out of date",
-  "D.18: timeline.js is no longer in the package; hiding Timeline by the setting was not checked",
-  "Digest: an item, a vote and a status change of 20 hours are counted and of 30 hours are not, with the site in Brisbane, Los Angeles and UTC",
-  "PHP 8.5 with WP_DEBUG on",
-  "Release zips: clean install with WP_DEBUG off, every file compared with the commits; suggest, vote and item dialog, all admin screens, Arabic at 1440 and 390, known and unknown product addresses. No new log lines"
- ],
- "failures": [],
- "debug_log_issues": [],
- "manual_required": [
-  "Firefox pass",
-  "Safari on iOS pass"
- ],
- "walk_findings": [
-  "Low, not blocking: two demo imports sent at the same instant add the demo twice; Remove Demo Content removes both",
-  "Low, not blocking: the REST export has fewer columns than the export button",
-  "Medium, not new in 1.8.3, not blocking: a deleted default status returns after an update or a new suggestion",
-  "Medium, not new in 1.8.3, not blocking: uninstall.php is missing from both release zips, while the FAQ says deleting the plugin removes settings and votes"
- ],
- "opus_reverify": []
+  "later_checks_note": "ran_at is when the last difference was read, not a walk. The last browser walk was at 7934490, verdict 2 January 2027, 04:31 UTC. 7934490 to e7a619be: only merge commits and a security note in audit/security, which is not in the zip (difference read). Only what changed was tested; earlier passes stand as recorded because their code did not change. sections, commits and layer1_delta still describe the walk of 29 December 2026.",
+  "later_checks": [
+    {
+      "card": "10643179847",
+      "check": "Most Voted order",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "Visitor, 1440: top three right on Minimal, List, Cards, Board and Timeline; 300 items over REST in the right order, none twice, none missing."
+    },
+    {
+      "card": "10643070409",
+      "check": "Deleted statuses stay deleted",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "After the stored version was set back to 1.8.2, and after member, guest and admin items."
+    },
+    {
+      "card": "10643180706",
+      "check": "Dates that do not exist are dropped in the shortcode",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "Seen on a real page as visitor."
+    },
+    {
+      "card": "10643070388",
+      "check": "Demo imports at the same moment",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "Four requests at once, three rounds: 12 items each time."
+    },
+    {
+      "card": "10643165169",
+      "check": "Vote removal arrow on the item page",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "Guest at 1440, subscriber at 390."
+    },
+    {
+      "card": "10643070594",
+      "check": "Typed tags in a guest title stay text in HTML mails",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "Three mails read."
+    },
+    {
+      "card": "10643144311",
+      "check": "Timeline Scale Quarterly and Monthly differ",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "Visitor, 1440."
+    },
+    {
+      "card": "10643180635",
+      "check": "Unknown product shows the default board, with a hint for the administrator",
+      "result": "pass",
+      "ran_on": "Free 22cb31e, Pro 78e2a18",
+      "evidence": "BuddyX, 1440."
+    },
+    {
+      "card": "10643070418",
+      "check": "REST export equals the button export",
+      "result": "pass",
+      "ran_on": "Pro 78e2a18",
+      "evidence": "Same file byte for byte. Visitor 401, subscriber 403."
+    },
+    {
+      "card": "10643099817",
+      "check": "CSV import of an empty file says so",
+      "result": "pass",
+      "ran_on": "Pro 78e2a18",
+      "evidence": "Import form as administrator."
+    },
+    {
+      "card": "10643160351",
+      "check": "Internal webhook addresses are refused",
+      "result": "pass",
+      "ran_on": "Pro 78e2a18",
+      "evidence": "Real requests as administrator, saving and testing. A redirect to an internal address was read only."
+    },
+    {
+      "card": "10642804265",
+      "check": "Delete asks for a second click in all six views",
+      "result": "pass",
+      "ran_on": "Free 2a22cfa with Pro",
+      "evidence": "BuddyX, administrator, Manage Mode: first click sends nothing, second click sends one delete; keyboard on the Board. The 5 second reset was waited for in the default view and List only. 390 in dark: five views; the Board was done on 7934490."
+    },
+    {
+      "card": "10651201136",
+      "check": "Board: the title stays readable while Delete asks",
+      "result": "pass",
+      "ran_on": "Free 7934490 with Pro",
+      "evidence": "BuddyX, 1440 and 390, light and dark, left to right and right to left: title 136px and 128px wide, no sideways scroll."
+    }
+  ],
+  "walk_findings_note": "The demo import, REST export and deleted status findings of 29 December are fixed and tested: see later_checks. The uninstall finding was not tested again.",
+  "later_untested": [
+    "BuddyX Pro and Reign for the two delete fixes",
+    "the template and RTL stylesheet refresh 615cdd4 on its own",
+    "the final zip: file check and clean install follow when it is built"
+  ]
 }

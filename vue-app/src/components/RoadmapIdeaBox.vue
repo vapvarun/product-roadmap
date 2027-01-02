@@ -112,15 +112,14 @@
               <path fill="currentColor" d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828zM15 4l1 1-8.5 8.5H6v-1.5L14.5 3.5 15 4z"/>
             </svg>
           </button>
-          <button
-            @click.stop="$emit('delete-item', item.id)"
+          <RoadmapDeleteButton
+            @delete="$emit('delete-item', item.id)"
             class="roadmap-ideabox-action-btn roadmap-ideabox-action-danger"
-            :title="i18n.delete || 'Delete'"
           >
             <svg viewBox="0 0 20 20" width="16" height="16">
               <path fill="currentColor" d="M6 2l2-2h4l2 2h4v2H2V2h4zM3 6h14l-1 14H4L3 6zm5 2v10h1V8H8zm3 0v10h1V8h-1z"/>
             </svg>
-          </button>
+          </RoadmapDeleteButton>
         </div>
       </div>
 
@@ -137,6 +136,7 @@
 </template>
 
 <script setup>
+import RoadmapDeleteButton from './RoadmapDeleteButton.vue'
 import { ref, computed, inject } from 'vue'
 
 const props = defineProps({
@@ -479,7 +479,9 @@ const formatDate = (item) => {
 }
 
 .roadmap-ideabox-action-btn {
-  width: 36px;
+  min-width: 36px;
+  padding: 0 9px; // Grows for "Confirm delete".
+  white-space: nowrap;
   height: 36px;
   border: 1px solid var(--rm-control-border);
   background: var(--rm-surface);

@@ -32,17 +32,13 @@
         >
           <span aria-hidden="true">✏️</span>
         </button>
-        <!-- Two-step delete: the first click arms it, a second within 5 seconds deletes. -->
-        <button
+        <RoadmapDeleteButton
           v-if="mode === 'manage'"
-          @click.stop="onDelete"
+          @delete="$emit('delete')"
           class="roadmap-btn roadmap-btn-sm roadmap-btn-icon roadmap-btn-danger"
-          :title="confirmingDelete ? i18n.confirm_delete : (i18n.delete || 'Delete')"
-          :aria-label="confirmingDelete ? i18n.confirm_delete_label : (i18n.delete || 'Delete')"
         >
-          <span v-if="confirmingDelete">{{ i18n.confirm_delete_label || 'Confirm delete' }}</span>
-          <span v-else aria-hidden="true">🗑️</span>
-        </button>
+          <span aria-hidden="true">🗑️</span>
+        </RoadmapDeleteButton>
       </div>
     </div>
     
@@ -133,7 +129,8 @@
 </template>
 
 <script setup>
-import { computed, inject, ref, onBeforeUnmount } from 'vue'
+import RoadmapDeleteButton from './RoadmapDeleteButton.vue'
+import { computed, inject } from 'vue'
 
 const props = defineProps({
   item: {
@@ -159,20 +156,6 @@ const emit = defineEmits(['update', 'delete', 'vote', 'comment', 'dragstart', 'c
 // Inject config
 const config = inject('$roadmapConfig', {})
 const i18n = config?.i18n || {}
-
-const confirmingDelete = ref(false)
-let deleteTimer = null
-const onDelete = () => {
-  if (confirmingDelete.value) {
-    clearTimeout(deleteTimer)
-    confirmingDelete.value = false
-    emit('delete')
-    return
-  }
-  confirmingDelete.value = true
-  deleteTimer = setTimeout(() => { confirmingDelete.value = false }, 5000)
-}
-onBeforeUnmount(() => clearTimeout(deleteTimer))
 
 // Computed
 // A guest has no config.user, so can_vote (computed server-side only for a
@@ -241,8 +224,10 @@ const handleItemClick = (event) => {
   
   &-header {
     display: flex;
+    flex-wrap: wrap; // "Confirm delete" moves below the title instead of squeezing it.
     align-items: flex-start;
     justify-content: space-between;
+    gap: 4px 12px;
     margin-bottom: 12px;
   }
   
@@ -251,13 +236,13 @@ const handleItemClick = (event) => {
     font-size: 16px;
     font-weight: 600;
     line-height: 1.4;
-    flex: 1;
+    flex: 1 1 60px;
   }
   
   &-actions {
     display: flex;
     gap: 4px;
-    margin-left: 12px;
+    margin-inline-start: auto;
   }
   
   &-content {
