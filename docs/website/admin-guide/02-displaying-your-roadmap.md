@@ -48,6 +48,10 @@ With no attributes, this shows your default product's board using the Minimal la
 - **Page builders:** use your builder's shortcode/raw HTML element (Elementor's Shortcode widget, WPBakery's Raw HTML, Beaver Builder's HTML module, Divi's Code module).
 - **Widget areas:** add a Custom HTML (or Shortcode) widget under **Appearance > Widgets** and paste the shortcode there.
 
+## The page of one product
+
+Every product also has its own page at `yoursite.com/roadmap/your-product/`, for example `/roadmap/main/`. It needs no shortcode. On Free it uses the Minimal layout. With Pro it uses the **Default Template** chosen under **Roadmap > Settings > Templates**, which is Minimal until you save another one.
+
 ## The changelog shortcode
 
 `[roadmap_changelog]` displays your changelog on its own page. See [Changelog](04-changelog.md).

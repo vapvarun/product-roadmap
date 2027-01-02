@@ -33,7 +33,7 @@ class Roadmap_API {
 					'product'  => array(
 						'required'          => true,
 						'sanitize_callback' => 'sanitize_text_field',
-						'description'       => 'Product slug to filter roadmap items',
+						'description'       => __( 'Product slug to filter roadmap items', 'product-roadmap' ),
 					),
 					'status'   => array(
 						'sanitize_callback' => 'sanitize_text_field',
@@ -56,17 +56,17 @@ class Roadmap_API {
 					),
 					'search'   => array(
 						'sanitize_callback' => 'sanitize_text_field',
-						'description'       => 'Free-text search across title and content.',
+						'description'       => __( 'Free-text search across title and content.', 'product-roadmap' ),
 					),
 					'sort'     => array(
 						'default'           => '',
 						'sanitize_callback' => 'sanitize_key',
-						'description'       => 'One of: votes, recent, comments, priority, title.',
+						'description'       => __( 'One of: votes, recent, comments, priority, title.', 'product-roadmap' ),
 					),
 					'status_counts' => array(
 						'default'           => false,
 						'sanitize_callback' => 'rest_sanitize_boolean',
-						'description'       => 'Add the number of matching items per status, over all pages.',
+						'description'       => __( 'Add the number of matching items per status, over all pages.', 'product-roadmap' ),
 					),
 				),
 			)
@@ -438,7 +438,7 @@ class Roadmap_API {
 		$product_filter = $params['product'];
 
 		if ( ! $product_filter ) {
-			return new WP_Error( 'missing_product', 'Product parameter is required', array( 'status' => 400 ) );
+			return new WP_Error( 'missing_product', __( 'Product parameter is required', 'product-roadmap' ), array( 'status' => 400 ) );
 		}
 
 		// Accept either a slug or a term id and normalise to a slug here, before

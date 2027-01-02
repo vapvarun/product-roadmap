@@ -41,10 +41,10 @@ class Roadmap_Setup_Wizard {
             return;
         }
 
-        // Don't consume the flag on AJAX/heartbeat, network admin, or bulk
-        // activation - otherwise a background heartbeat request clears it before
-        // the real admin page load gets a chance to redirect.
-        if (wp_doing_ajax() || is_network_admin() || isset($_GET['activate-multi'])) {
+        // Don't consume the flag on AJAX/heartbeat, WP-CLI, network admin, or bulk
+        // activation - otherwise a background request clears it before the real
+        // admin page load gets a chance to redirect.
+        if (wp_doing_ajax() || (defined('WP_CLI') && WP_CLI) || is_network_admin() || isset($_GET['activate-multi'])) {
             return;
         }
 
