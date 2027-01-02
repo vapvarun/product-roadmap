@@ -224,8 +224,10 @@ const handleItemClick = (event) => {
   
   &-header {
     display: flex;
+    flex-wrap: wrap; // "Confirm delete" moves below the title instead of squeezing it.
     align-items: flex-start;
     justify-content: space-between;
+    gap: 4px 12px;
     margin-bottom: 12px;
   }
   
@@ -234,13 +236,13 @@ const handleItemClick = (event) => {
     font-size: 16px;
     font-weight: 600;
     line-height: 1.4;
-    flex: 1;
+    flex: 1 1 60px;
   }
   
   &-actions {
     display: flex;
     gap: 4px;
-    margin-left: 12px;
+    margin-inline-start: auto;
   }
   
   &-content {
