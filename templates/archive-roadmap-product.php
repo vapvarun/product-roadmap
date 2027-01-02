@@ -45,7 +45,7 @@ wp_enqueue_style('roadmap-archive', ROADMAP_PLUGIN_URL . 'assets/css/roadmap-arc
     </div>
 
     <div class="roadmap-archive-content">
-        <?php echo do_shortcode('[roadmap product="' . esc_attr($roadmap_product_slug) . '" template="' . esc_attr( Roadmap_Shortcode::get_default_template() ) . '" show_title="false"]'); ?>
+        <?php echo do_shortcode('[roadmap product="' . esc_attr( $roadmap_product_term->slug ) . '" template="' . esc_attr( Roadmap_Shortcode::get_default_template() ) . '" show_title="false"]'); ?>
     </div>
     
     <div class="roadmap-archive-footer">
