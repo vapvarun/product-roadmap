@@ -128,13 +128,10 @@
           >
             ✏️ {{ i18n.edit || 'Edit' }}
           </button>
-          <button
-            @click.stop="$emit('delete-item', item.id)"
+          <RoadmapDeleteButton
+            @delete="$emit('delete-item', item.id)"
             class="roadmap-btn roadmap-btn-sm roadmap-btn-danger"
-            :title="i18n.delete || 'Delete'"
-          >
-            🗑️ {{ i18n.delete || 'Delete' }}
-          </button>
+          />
         </div>
       </div>
     </div>
@@ -142,6 +139,7 @@
 </template>
 
 <script setup>
+import RoadmapDeleteButton from './RoadmapDeleteButton.vue'
 import { ref, computed, inject } from 'vue'
 
 const config = inject('$roadmapConfig', {})
