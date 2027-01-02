@@ -143,6 +143,7 @@ Fixes for sites on Plain permalinks, the list and timeline views, keyboard acces
 * Fix      - Icons sit centred in the Manage All Types, Add Item and Remove buttons.
 * Fix      - The unfilled part of progress bars is visible in dark mode, on every view and in the item window.
 * Fix      - Delete asks for a second click in every view. Before, only the board asked.
+* Fix      - On a narrow board column the title of an item stays readable while Delete asks for the second click.
 * Fix      - An item needs a title to be saved, and two quick clicks on Save add it once.
 * Fix      - Timeline view puts every item under the month it is due; items without a date come last.
 * Fix      - Dates on boards use the date format from the WordPress settings, and counts read 1 comment and 1 vote.
