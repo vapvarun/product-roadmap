@@ -39,6 +39,7 @@ tokens, block-theme and classic-theme page wrappers) and removed one setting tha
 
 | Can it… | Status | Delivered by |
 |---|---|---|
+| A page per product at `/roadmap/<product>/`, next to your own page at `/roadmap/` | YES | `templates/archive-roadmap-product.php`, `class-roadmap-cpt.php` (`add_rewrite_rules`) |
 | Publish a changelog / release notes | YES | `roadmap_changelog` CPT, single + archive templates, `[roadmap_changelog]` |
 | Configurable release-type badge colours | YES | Settings → Changelog Types (live preview, AJAX save) |
 | Per-product changelog | NO | Pro |
