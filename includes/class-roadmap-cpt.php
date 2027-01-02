@@ -30,6 +30,9 @@ class Roadmap_CPT {
 		add_action( 'init', array( $this, 'add_rewrite_rules' ) );
 		add_action( 'wp_loaded', array( $this, 'maybe_flush_pending_rules' ) );
 		add_action( 'transition_post_status', array( $this, 'maybe_flush_for_page' ), 10, 3 );
+		foreach ( array( 'created', 'edited', 'delete' ) as $change ) {
+			add_action( $change . '_roadmap_product', array( $this, 'flush_on_next_request' ) );
+		}
 		add_filter( 'query_vars', array( $this, 'add_query_vars' ) );
 		add_action( 'pre_get_posts', array( $this, 'filter_roadmap_by_product' ) );
 
@@ -866,7 +869,7 @@ class Roadmap_CPT {
 				continue;
 			}
 			add_rewrite_rule(
-				'^roadmap/(' . preg_quote( $product_slug, '/' ) . ')/?$',
+				'^roadmap/((?i:' . preg_quote( $product_slug, '/' ) . '))/?$', // Browsers send %D0 for the %d0 of a stored slug.
 				'index.php?roadmap_product=$matches[1]&post_type=roadmap_item',
 				'top'
 			);
@@ -887,14 +890,20 @@ class Roadmap_CPT {
 		}
 		$uri = get_page_uri( $post );
 		if ( 'roadmap' === $uri || 0 === strpos( $uri, 'roadmap/' ) ) {
-			// Rules are registered at init, before this change was saved, so
-			// rebuild them on the next request rather than now.
-			update_option( 'roadmap_flush_rewrite_rules', 1, false );
+			$this->flush_on_next_request();
 		}
 	}
 
 	/**
-	 * Rebuild rewrite rules once after a Page under /roadmap/ changed.
+	 * Ask for a rebuild of the rewrite rules. They are registered at init, before
+	 * the change was saved, so they are rebuilt on the next request, not now.
+	 */
+	public function flush_on_next_request() {
+		update_option( 'roadmap_flush_rewrite_rules', 1, false );
+	}
+
+	/**
+	 * Rebuild rewrite rules once after a product or a Page under /roadmap/ changed.
 	 */
 	public function maybe_flush_pending_rules() {
 		if ( get_option( 'roadmap_flush_rewrite_rules' ) ) {
