@@ -9,15 +9,15 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T15:56:33+00:00\n"
+"POT-Creation-Date: 2027-01-02T16:05:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: product-roadmap\n"
 
 #. Plugin Name of the plugin
 #: product-roadmap.php
-#: includes/Abilities/class-roadmap-abilities.php:57
-#: includes/Abilities/class-roadmap-abilities.php:499
+#: includes/Abilities/class-roadmap-abilities.php:61
+#: includes/Abilities/class-roadmap-abilities.php:503
 #: templates/archive-roadmap_item.php:99
 msgid "Product Roadmap"
 msgstr ""
@@ -259,25 +259,25 @@ msgstr ""
 msgid "Show an Undo button for a few seconds after deleting something, and keep deleted entries in a bin for 30 days."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:58
+#: includes/Abilities/class-roadmap-abilities.php:62
 msgid "Set up and manage the roadmap, its changelog, settings and demo content."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:100
+#: includes/Abilities/class-roadmap-abilities.php:104
 msgid "Only check the input and say what would happen. Nothing is changed."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:107
+#: includes/Abilities/class-roadmap-abilities.php:111
 msgid "Must be true. Ask the owner first."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:146
+#: includes/Abilities/class-roadmap-abilities.php:150
 msgid "Ask the owner, then send confirm: true."
 msgstr ""
 
 #. translators: 1: field name, 2: list of values
 #. translators: 1: setting name, 2: list of values
-#: includes/Abilities/class-roadmap-abilities.php:306
+#: includes/Abilities/class-roadmap-abilities.php:310
 #: includes/class-roadmap-api.php:356
 #: includes/class-roadmap-settings-registry.php:277
 #, php-format
@@ -285,370 +285,370 @@ msgid "%1$s must be one of: %2$s."
 msgstr ""
 
 #. translators: %s: product slug
-#: includes/Abilities/class-roadmap-abilities.php:325
+#: includes/Abilities/class-roadmap-abilities.php:329
 #, php-format
 msgid "There is no product \"%s\"."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:375
+#: includes/Abilities/class-roadmap-abilities.php:379
 msgid "Item ID, from list-items."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:379
+#: includes/Abilities/class-roadmap-abilities.php:383
 msgid "Status slug, from list-statuses."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:382
+#: includes/Abilities/class-roadmap-abilities.php:386
 msgid "Category IDs, from list-categories."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:394
+#: includes/Abilities/class-roadmap-abilities.php:398
 msgid "YYYY-MM-DD, or empty for none."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:395
-#: includes/Abilities/class-roadmap-abilities.php:396
+#: includes/Abilities/class-roadmap-abilities.php:399
+#: includes/Abilities/class-roadmap-abilities.php:400
 msgid "YYYY-MM-DD. Used by the Pro timeline."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:397
+#: includes/Abilities/class-roadmap-abilities.php:401
 msgid "Shown when the item is done."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:398
+#: includes/Abilities/class-roadmap-abilities.php:402
 msgid "A web address with more information."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:399
+#: includes/Abilities/class-roadmap-abilities.php:403
 msgid "How much work it is, in your own words. Shown with Pro."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:400
+#: includes/Abilities/class-roadmap-abilities.php:404
 msgid "Address of the GitHub issue. Shown with Pro."
 msgstr ""
 
 #. translators: %d: category ID
-#: includes/Abilities/class-roadmap-abilities.php:406
+#: includes/Abilities/class-roadmap-abilities.php:410
 #, php-format
 msgid "There is no category %d. Use list-categories."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:412
+#: includes/Abilities/class-roadmap-abilities.php:416
 msgid "Entry ID, from list-changelogs."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:415
+#: includes/Abilities/class-roadmap-abilities.php:419
 msgid "A short summary of the release."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:416
+#: includes/Abilities/class-roadmap-abilities.php:420
 msgid "For example 2.5.0."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:417
+#: includes/Abilities/class-roadmap-abilities.php:421
 msgid "YYYY-MM-DD."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:424
+#: includes/Abilities/class-roadmap-abilities.php:428
 msgid "The changes. type is a slug: new-feature, enhancement, fix, security or one the owner added."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:435
-#: includes/Abilities/class-roadmap-abilities.php:700
+#: includes/Abilities/class-roadmap-abilities.php:439
+#: includes/Abilities/class-roadmap-abilities.php:704
 msgid "Product slug. Empty means the default product."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:440
+#: includes/Abilities/class-roadmap-abilities.php:444
 msgid "List statuses"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:440
+#: includes/Abilities/class-roadmap-abilities.php:444
 msgid "The statuses, which are the columns of the board, in workflow order."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:440
+#: includes/Abilities/class-roadmap-abilities.php:444
 msgid "Create a status"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:440
+#: includes/Abilities/class-roadmap-abilities.php:444
 msgid "Add a status. The board shows it as a new column after the active ones."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:441
+#: includes/Abilities/class-roadmap-abilities.php:445
 msgid "List categories"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:441
+#: includes/Abilities/class-roadmap-abilities.php:445
 msgid "The categories items can have."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:441
+#: includes/Abilities/class-roadmap-abilities.php:445
 msgid "Create a category"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:441
+#: includes/Abilities/class-roadmap-abilities.php:445
 msgid "Add a category for items."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:468
+#: includes/Abilities/class-roadmap-abilities.php:472
 msgid "Optional."
 msgstr ""
 
 #. translators: %s: name
-#: includes/Abilities/class-roadmap-abilities.php:475
+#: includes/Abilities/class-roadmap-abilities.php:479
 #, php-format
 msgid "\"%s\" already exists."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:485
+#: includes/Abilities/class-roadmap-abilities.php:489
 msgid "Describe Product Roadmap"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:486
+#: includes/Abilities/class-roadmap-abilities.php:490
 msgid "What the product is for, its version, whether Pro is active, and what can be seeded and configured."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:500
+#: includes/Abilities/class-roadmap-abilities.php:504
 msgid "A public roadmap where visitors vote, comment and suggest ideas, with a changelog of what was released."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:510
+#: includes/Abilities/class-roadmap-abilities.php:514
 msgid "Roadmap items with votes and comments"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:515
+#: includes/Abilities/class-roadmap-abilities.php:519
 msgid "Changelog entries"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:533
+#: includes/Abilities/class-roadmap-abilities.php:537
 msgid "Get settings"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:534
+#: includes/Abilities/class-roadmap-abilities.php:538
 msgid "The settings with their value, default and choices. Search in plain words, or ask for one section."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:537
+#: includes/Abilities/class-roadmap-abilities.php:541
 msgid "Words to look for, for example \"guest votes\"."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:538
+#: includes/Abilities/class-roadmap-abilities.php:542
 msgid "Section ID, from describe."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:552
+#: includes/Abilities/class-roadmap-abilities.php:556
 msgid "Update settings"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:553
+#: includes/Abilities/class-roadmap-abilities.php:557
 msgid "Change settings by ID. When one value is wrong, nothing is changed. The answer has the old values, so a change can be put back."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:559
+#: includes/Abilities/class-roadmap-abilities.php:563
 msgid "Setting ID => new value, with the IDs from get-settings."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:572
+#: includes/Abilities/class-roadmap-abilities.php:576
 msgid "Get setup state"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:573
+#: includes/Abilities/class-roadmap-abilities.php:577
 msgid "Whether the roadmap is ready to use, step by step, with what is missing and where to fix it."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:581
+#: includes/Abilities/class-roadmap-abilities.php:585
 msgid "Run setup"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:582
+#: includes/Abilities/class-roadmap-abilities.php:586
 msgid "Do what the setup wizard does: name the product, and create the missing statuses, product and page. What the owner already set is kept."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:586
+#: includes/Abilities/class-roadmap-abilities.php:590
 msgid "For example the name of the app. Empty means the site title."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:587
+#: includes/Abilities/class-roadmap-abilities.php:591
 #: includes/class-roadmap-settings-registry.php:69
 #: includes/class-roadmap-settings.php:624
 msgid "e.g., Feature, Task, Story"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:588
+#: includes/Abilities/class-roadmap-abilities.php:592
 #: includes/class-roadmap-settings-registry.php:76
 #: includes/class-roadmap-settings.php:630
 msgid "e.g., Features, Tasks, Stories"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:597
+#: includes/Abilities/class-roadmap-abilities.php:601
 msgid "Get demo state"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:598
+#: includes/Abilities/class-roadmap-abilities.php:602
 msgid "Whether demo content is on the site, and how much."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:607
+#: includes/Abilities/class-roadmap-abilities.php:611
 msgid "Add demo content"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:608
+#: includes/Abilities/class-roadmap-abilities.php:612
 msgid "Add realistic roadmap items with votes and comments, and changelog entries. Sends no email. A second run adds nothing."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:626
+#: includes/Abilities/class-roadmap-abilities.php:630
 msgid "Passed to the wbcom_demo_content filter, which can rewrite the words."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:632
+#: includes/Abilities/class-roadmap-abilities.php:636
 msgid "User IDs to use as authors, voters and commenters."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:636
+#: includes/Abilities/class-roadmap-abilities.php:640
 msgid "First day of the demo, YYYY-MM-DD. Default 90 days ago."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:637
+#: includes/Abilities/class-roadmap-abilities.php:641
 msgid "next_step of the previous answer. This demo needs one step, so it is never set."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:647
+#: includes/Abilities/class-roadmap-abilities.php:651
 msgid "Remove demo content"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:648
+#: includes/Abilities/class-roadmap-abilities.php:652
 msgid "Delete the demo items and changelog entries for good, with every vote and comment on them. The owner's own content stays. A demo from before 1.8.3 has no mark and is deleted by hand."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:658
+#: includes/Abilities/class-roadmap-abilities.php:662
 msgid "Would be removed."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:662
+#: includes/Abilities/class-roadmap-abilities.php:666
 msgid "Get site overview"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:663
+#: includes/Abilities/class-roadmap-abilities.php:667
 msgid "How many published items, items waiting for review, votes, comments and changelog entries there are."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:696
+#: includes/Abilities/class-roadmap-abilities.php:700
 msgid "List roadmap items"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:697
+#: includes/Abilities/class-roadmap-abilities.php:701
 msgid "Published items of one product. Filter by status, category or words, and sort by votes, comments, priority or date."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:701
+#: includes/Abilities/class-roadmap-abilities.php:705
 msgid "Status slug."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:702
+#: includes/Abilities/class-roadmap-abilities.php:706
 msgid "Category slug."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:703
+#: includes/Abilities/class-roadmap-abilities.php:707
 msgid "Words in the title or text."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:716
+#: includes/Abilities/class-roadmap-abilities.php:720
 msgid "Get a roadmap item"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:717
+#: includes/Abilities/class-roadmap-abilities.php:721
 msgid "One item with all its details, published or not."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:728
+#: includes/Abilities/class-roadmap-abilities.php:732
 msgid "Create a roadmap item"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:729
+#: includes/Abilities/class-roadmap-abilities.php:733
 msgid "Publish a new item. Without a status it gets the one from the Default Status setting."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:740
+#: includes/Abilities/class-roadmap-abilities.php:744
 msgid "Update a roadmap item"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:741
+#: includes/Abilities/class-roadmap-abilities.php:745
 msgid "Change the fields you send and keep the rest. A new status emails the people who follow the item, when notifications are on. The answer has the old item too."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:762
+#: includes/Abilities/class-roadmap-abilities.php:766
 msgid "Delete a roadmap item"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:763
+#: includes/Abilities/class-roadmap-abilities.php:767
 msgid "Move an item to the Trash. Its votes and comments stay with it until the Trash is emptied."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:771
+#: includes/Abilities/class-roadmap-abilities.php:775
 msgid "This item is already in the Trash."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:777
+#: includes/Abilities/class-roadmap-abilities.php:781
 msgid "List items waiting for review"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:778
+#: includes/Abilities/class-roadmap-abilities.php:782
 msgid "Suggestions from members that are not published yet, newest first."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:798
+#: includes/Abilities/class-roadmap-abilities.php:802
 msgid "Publish an item waiting for review"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:799
+#: includes/Abilities/class-roadmap-abilities.php:803
 msgid "Approve a suggestion, so visitors see it on the roadmap."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:802
+#: includes/Abilities/class-roadmap-abilities.php:806
 msgid "Item ID, from list-pending-items."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:808
+#: includes/Abilities/class-roadmap-abilities.php:812
 msgid "No item with this ID is waiting for review."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:820
+#: includes/Abilities/class-roadmap-abilities.php:824
 msgid "List changelog entries"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:821
+#: includes/Abilities/class-roadmap-abilities.php:825
 msgid "Published releases, newest first."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:831
+#: includes/Abilities/class-roadmap-abilities.php:835
 msgid "Get a changelog entry"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:832
+#: includes/Abilities/class-roadmap-abilities.php:836
 msgid "One release with its list of changes."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:843
+#: includes/Abilities/class-roadmap-abilities.php:847
 msgid "Create a changelog entry"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:844
+#: includes/Abilities/class-roadmap-abilities.php:848
 msgid "Publish a release. Without a release date it gets today."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:855
+#: includes/Abilities/class-roadmap-abilities.php:859
 msgid "Update a changelog entry"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:856
+#: includes/Abilities/class-roadmap-abilities.php:860
 msgid "Change the fields you send and keep the rest; items replaces the whole list. The answer has the old entry too."
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:875
+#: includes/Abilities/class-roadmap-abilities.php:879
 msgid "Delete a changelog entry"
 msgstr ""
 
-#: includes/Abilities/class-roadmap-abilities.php:876
+#: includes/Abilities/class-roadmap-abilities.php:880
 msgid "Move a release to the Trash."
 msgstr ""
 
